@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""arsenic-river audio bed: ffmpeg-synthesized music + SFX + ambience, NO voice yet.
-Output: assets/audio/bed.wav (stereo 48 kHz, -18 LUFS so a voice-over can sit on top later).
-Event times are global seconds and follow scripts/build-video.mjs (scene starts 0 5 12 19 27 36 44 50 58;
-every scene after the first slides in 0.6 s before its start)."""
+"""arsenic-river audio: voice-over + ffmpeg-synthesized SFX, ambience and music (ducked under the voice).
+Voice: assets/audio/arsenic-river.wav, placed at VO. Beats and scene starts come from assets/audio/cues.json,
+written by scripts/build-video.mjs, so every sound lands on the same frame as its picture.
+Output: assets/audio/mix.wav (stereo 48 kHz, -16 LUFS)."""
 import json, os, subprocess, tempfile, hashlib
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CUES = json.load(open(os.path.join(ROOT, "assets/audio/cues.json"), encoding="utf-8"))
+VOICE = os.path.join(ROOT, "assets/audio/arsenic-river.wav")
 SR = 48000
-TOTAL = 64.0
+TOTAL = float(CUES["total"]); VO = float(CUES["vo"]); OV = float(CUES["ov"])
+SCN = CUES["scenes"]; B = CUES["beats"]
+def sc(i): return float(SCN[f"s{i}"])
+def bt(name): return float(B[name])
 CACHE = os.path.join(tempfile.gettempdir(), "arsenic-sfx-cache"); os.makedirs(CACHE, exist_ok=True)
 
 def ff(graph, dur):
@@ -62,44 +67,48 @@ def add(name, t, db=-14, pan=0.0):
     g = 10 ** (db / 20); x = S[name]
     put(L, x, t, g * (1 if pan <= 0 else (1 - pan) ** 0.5)); put(R, x, t, g * (1 if pan >= 0 else (1 + pan) ** 0.5))
 
-# ambience beds (looped noise with fades)
+# ambience beds (looped noise with fades), one per place
 def amb(color, chain, t0, t1, db, seed):
     d = t1 - t0; x = noise(color, d, chain, seed); x = norm(x * env(len(x), 0.6, 0.6), 0.5)
     g = 10 ** (db / 20); put(L, x, t0, g); put(R, x, t0, g)
-amb("pink", "bandpass=f=900:width_type=h:w=1400,tremolo=f=0.4:d=0.5", 0, 5.2, -26, 31)
-amb("brown", "lowpass=f=350,tremolo=f=0.25:d=0.4", 4.6, 36.2, -24, 32)
-amb("brown", "lowpass=f=140", 35.6, 44.2, -24, 33)
-amb("brown", "lowpass=f=90", 43.6, 50.2, -22, 34)
-amb("white", "highpass=f=1500,lowpass=f=7000,tremolo=f=0.3:d=0.3", 49.4, 58.3, -24, 35)
-amb("pink", "bandpass=f=900:width_type=h:w=1400,tremolo=f=0.4:d=0.5", 57.6, 64, -27, 36)
+amb("pink", "bandpass=f=900:width_type=h:w=1400,tremolo=f=0.4:d=0.5", 0, sc(2) + 0.2, -26, 31)
+amb("brown", "lowpass=f=350,tremolo=f=0.25:d=0.4", sc(2) - 0.4, sc(6) + 0.2, -24, 32)
+amb("brown", "lowpass=f=140", sc(6) - 0.6, sc(7) + 0.2, -24, 33)
+amb("brown", "lowpass=f=90", sc(7) - 0.6, sc(8) + 0.2, -22, 34)
+amb("white", "highpass=f=1500,lowpass=f=7000,tremolo=f=0.3:d=0.3", sc(8) - 0.6, sc(9) + 0.3, -24, 35)
+amb("pink", "bandpass=f=900:width_type=h:w=1400,tremolo=f=0.4:d=0.5", sc(9) - 0.4, TOTAL, -27, 36)
 
 # scene transitions (each next scene slides up)
-for t0 in (4.4, 11.4, 18.4, 26.4, 35.4, 43.4, 49.4, 57.4): add("swoosh_up", t0 - 0.05, -17)
+for i in range(2, 10): add("swoosh_up", sc(i) - OV - 0.05, -17)
 # 1 hook
-add("whoosh", 0.1, -20); add("pop", 0.55, -16); add("boing", 0.9, -15); add("pop", 2.1, -17, 0.3)
+add("whoosh", 0.1, -20); add("pop", bt("s1.t2"), -16); add("boing", bt("s1.arz"), -15); add("pop", bt("s1.st"), -17, 0.3)
 # 2 day 1
-add("whoosh", 5.15, -15, 0.2); add("splash", 5.55, -10)
-for i, (t0, p) in enumerate([(5.75, -0.3), (5.9, 0.4), (6.1, -0.1), (6.3, 0.5), (6.6, -0.4), (6.95, 0.2)]): add("blip", t0, -22, p)
-add("pop", 7.6, -17, -0.2)
+add("whoosh", bt("s2.dive") - 0.05, -15, 0.2); add("splash", bt("s2.splash"), -10)
+for dt, p in [(0.2, -0.3), (0.35, 0.4), (0.55, -0.1), (0.75, 0.5), (1.05, -0.4), (1.4, 0.2)]: add("blip", bt("s2.splash") + dt, -22, p)
+add("pop", bt("s2.st"), -17, -0.2)
 # 3 week 1
-add("ting", 12.3, -18, 0.2); add("pop", 13.6, -17, 0.4); add("thud", 16.15, -12)
+add("ting", bt("s3.st") - 0.15, -18, 0.2); add("pop", bt("s3.st"), -17, 0.4); add("thud", bt("s3.land"), -12)
 # 4 month 6
-add("whoosh", 20.4, -15, 0.6); add("chomp", 21.0, -10); add("shimmer", 21.0, -16); add("pop", 21.6, -17)
+add("whoosh", bt("s4.fish"), -15, 0.6); add("chomp", bt("s4.eat"), -10); add("shimmer", bt("s4.eat"), -16); add("pop", bt("s4.st"), -17)
 # 5 year 10
-add("pop", 28.0, -17); add("fizz", 29.6, -18); add("riser", 29.6, -16); add("boom", 31.0, -8); add("crunch", 31.0, -13); add("pop", 31.7, -16)
+add("pop", bt("s5.st1"), -17); add("fizz", bt("s5.melt"), -18); add("riser", bt("s5.burst") - 1.4, -16)
+add("boom", bt("s5.burst"), -8); add("crunch", bt("s5.burst"), -13); add("pop", bt("s5.st2"), -16)
 # 6 year 50
-for t0 in (36.1, 37.05, 38.0, 38.95): add("clank", t0, -18, 0.15)
-t0 = 35.4
-while t0 < 44.0: add("plink", t0 + 0.7, -24, -0.3); t0 += 0.85
-add("pop", 38.6, -17)
+for dt in (0.0, 0.95, 1.9, 2.85): add("clank", bt("s6.climb") + dt, -18, 0.15)
+t0 = sc(6) - OV
+while t0 < sc(7) - 0.4: add("plink", t0 + 0.7, -24, -0.3); t0 += 0.85
+add("pop", bt("s6.st"), -17)
 # 7 a million years
-add("pop", 44.6, -17); add("thud", 44.9, -16); add("thud", 45.4, -18); add("crunch", 46.0, -12); add("boom", 46.0, -16)
+add("pop", bt("s7.st"), -17); add("thud", bt("s7.press"), -16); add("thud", bt("s7.press") + 0.5, -18)
+add("crunch", bt("s7.stone"), -12); add("boom", bt("s7.stone"), -16)
 # 8 forever
-add("thunder", 49.5, -10); add("crack", 51.0, -12); add("crack", 51.5, -10); add("shatter", 51.9, -10)
-add("whoosh", 52.0, -16); add("splash", 52.65, -11); add("whoosh", 52.6, -19); add("boom", 54.4, -7)
-add("riser", 54.95, -20); add("ching", 56.4, -15)
+add("thunder", sc(8) - 0.5, -10); add("crack", bt("s8.shake1"), -12); add("crack", bt("s8.shake2"), -10); add("shatter", bt("s8.brk"), -10)
+add("whoosh", bt("s8.brk") + 0.1, -16); add("splash", bt("s8.splash"), -11); add("whoosh", bt("s8.splash") - 0.05, -19)
+add("ching", bt("s8.loop") + 1.0, -15); add("pop", bt("s8.st"), -17)
+SLAM = bt("s8.slam") + 0.35
+add("riser", SLAM - 1.4, -20); add("boom", SLAM, -7)
 # 9 close
-add("pop", 59.4, -16); add("pop", 59.8, -16, 0.3); add("ching", 63.0, -22)
+add("pop", bt("s9.st1"), -16); add("pop", bt("s9.st2"), -16, 0.3)
 
 # ---------------- music: A minor, 92 BPM, curious plucks ----------------
 BPM = 92; beat = 60 / BPM
@@ -127,29 +136,42 @@ def section(t0, t1, kick=True, hats=False, snap=False, bassg=0.3, plk=0.18, oct=
             if eighth_bass: put(mus, bass(root, 0.3), tb + beat / 2, bassg * 0.7)
             put(mus, pluck(ch[mel[(bar * 4 + k) % 8]] * oct), tb + (beat / 2 if k % 2 else 0), plk)
         t += 4 * beat; bar += 1
-section(0.0, 12.0, kick=False, bassg=0.22)
-section(12.0, 27.0, hats=True)
-section(27.0, 36.0, hats=True, snap=True, bassg=0.36, eighth_bass=True)
-put(mus, pad([55.0, 82.41, 110.0], 9.0), 27.0, 0.12)
-section(36.0, 44.0, hats=True, snap=True)
-for i, f in enumerate([659.25, 523.25, 440.0, 329.63, 440.0, 523.25]): put(mus, bell(f, 1.6), 44.0 + i * 1.0, 0.14)
-put(mus, pad([110.0, 130.81, 164.81], 6.4), 43.8, 0.1)
-section(50.0, 54.0, kick=True, bassg=0.25, plk=0.14)
-section(54.4, 58.0, hats=True, snap=True, bassg=0.38, oct=2)
-for i, f in enumerate([440.0, 523.25, 659.25, 880.0]): put(mus, bell(f, 2.5), 58.2 + i * 0.5, 0.15)
-put(mus, pad([110.0, 164.81, 220.0], 5.8), 58.0, 0.1)
-for f in (220.0, 261.63, 329.63, 440.0): put(mus, pluck(f, 2.5, 1.4), 62.0, 0.16)
+section(0.0, sc(3), kick=False, bassg=0.22)
+section(sc(3), sc(5), hats=True)
+section(sc(5), sc(6), hats=True, snap=True, bassg=0.36, eighth_bass=True)
+put(mus, pad([55.0, 82.41, 110.0], sc(6) - sc(5)), sc(5), 0.12)
+section(sc(6), sc(7), hats=True, snap=True)
+for i, f in enumerate([659.25, 523.25, 440.0, 329.63, 440.0, 523.25]): put(mus, bell(f, 1.6), sc(7) + i * 1.2, 0.14)
+put(mus, pad([110.0, 130.81, 164.81], sc(8) - sc(7) + 0.4), sc(7) - 0.2, 0.1)
+section(sc(8), SLAM - 0.4, kick=True, bassg=0.25, plk=0.14)
+section(SLAM, sc(9), hats=True, snap=True, bassg=0.38, oct=2)
+for i, f in enumerate([440.0, 523.25, 659.25, 880.0]): put(mus, bell(f, 2.5), sc(9) + 0.2 + i * 0.5, 0.15)
+put(mus, pad([110.0, 164.81, 220.0], TOTAL - sc(9)), sc(9), 0.1)
+for f in (220.0, 261.63, 329.63, 440.0): put(mus, pluck(f, 2.5, 1.4), TOTAL - 2.2, 0.16)
 fade = int(1.2 * SR); e = int(TOTAL * SR); mus[e - fade:e] *= np.linspace(1, 0, fade); mus[e:] = 0
 
-music_level = 10 ** (-17 / 20) / (np.sqrt(np.mean(mus[:e] ** 2)) + 1e-9) * 0.12
+# ---------------- voice + ducking ----------------
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+voice = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+v = np.zeros(N); i0 = int(VO * SR); nv = min(len(voice), N - i0); v[i0:i0 + nv] = voice[:nv]
+win = int(0.03 * SR); rms = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, mode="same"))
+act = np.clip((20 * np.log10(rms + 1e-9) + 45) / 20, 0, 1)
+step = 240; a = act[::step]; sm = np.zeros_like(a); att = 1 - np.exp(-step / (0.03 * SR)); rel = 1 - np.exp(-step / (0.35 * SR)); c = 0
+for i, x in enumerate(a): c += (x - c) * (att if x > c else rel); sm[i] = c
+duck = np.repeat(sm, step)[:N]; duck = np.pad(duck, (0, N - len(duck)))
+mus_g = 10 ** ((-1.0 - 9.0 * duck) / 20)    # music about -10 dB under speech
+sfx_g = 10 ** (-4.0 * duck / 20)            # sfx about -4 dB under speech
+music_level = 10 ** (-15 / 20) / (np.sqrt(np.mean(mus[:e] ** 2)) + 1e-9) * 0.12
+vref = np.sqrt(np.mean(v[np.abs(v) > 1e-4] ** 2)) + 1e-9
+vg = 0.2 / vref                              # voice sits well above the bed
 n = int(TOTAL * SR)
-mix = np.stack([(L + mus * music_level)[:n], (R + mus * music_level)[:n]], axis=1)
+bedL = L * sfx_g + mus * music_level * mus_g; bedR = R * sfx_g + mus * music_level * mus_g
+mix = np.stack([(bedL + v * vg)[:n], (bedR + v * vg)[:n]], axis=1)
 pk = np.max(np.abs(mix)); mix = mix * (0.95 / pk if pk > 0.95 else 1)
 pre = os.path.join(CACHE, "premix.f32"); mix.astype(np.float32).tofile(pre)
-os.makedirs(os.path.join(ROOT, "assets/audio"), exist_ok=True)
-out = os.path.join(ROOT, "assets/audio/bed.wav")
-m = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", pre, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+out = os.path.join(ROOT, "assets/audio/mix.wav")
+m = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", pre, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 js = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-af = f"loudnorm=I=-18:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
+af = f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", pre, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out], check=True)
 print("->", out, "premix I", js["input_i"])

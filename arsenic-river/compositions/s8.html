@@ -11,7 +11,7 @@
     svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
   </style>
   <div data-hf-id="hf-s8" id="root" data-composition-id="s8" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
-    <div data-hf-id="hf-s8-clip" id="s8-clip" class="clip" data-start="0" data-duration="8.6" data-track-index="1">
+    <div data-hf-id="hf-s8-clip" id="s8-clip" class="clip" data-start="0" data-duration="11.5" data-track-index="1">
       <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
         <defs>
   <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7a"/><stop offset=".45" stop-color="#f2b38a"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
@@ -109,6 +109,10 @@
     <circle cx="330" cy="-880" r="44" fill="#a9bccd" stroke="#12232e" stroke-width="10"/></g></g></g>
   </g></g>
   <g id="s8splash" opacity="0"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><ellipse cx="610" cy="1560" rx="260" ry="40"/><path d="M450 1530 l-60 -100 M560 1510 l-20 -130 M680 1510 l30 -120 M790 1530 l60 -90"/></g></g>
+  <g id="s8st" opacity="0"><g transform="translate(560 600) rotate(-3)">
+    <rect x="-219.2" y="-28.8" width="454.4" height="73.5" rx="28.3" fill="#12232e"/>
+    <rect x="-227.2" y="-36.8" width="454.4" height="73.5" rx="28.3" fill="#c8f04a" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="15.1" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="42" fill="#12232e" opacity="1">ธาตุ · ย่อยสลายไม่ได้</text></g></g>
   <g id="s8t1" opacity="0"><text x="560" y="180" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="84" fill="#f3ead8" opacity="1" stroke="#12232e" stroke-width="18" paint-order="stroke" stroke-linejoin="round">คำตอบคือ…</text></g><g id="s8t2" opacity="0"><text x="560" y="276.6" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="94.08000000000001" fill="#c8f04a" opacity="1" stroke="#12232e" stroke-width="18" paint-order="stroke" stroke-linejoin="round">ไม่มีวัน</text></g></g></g></g>
       </svg>
     </div>
@@ -117,27 +121,29 @@
   (() => {
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s8cam", { y: 1920 }, { y: 0, duration: 0.6, ease: "power3.inOut" }, 0);
-tl.to("#s8cam", { y: -260, duration: 0.6, ease: "power3.inOut" }, 8);
-tl.fromTo("#s8rain", { y: 0 }, { y: 1920, duration: 1.1, ease: "none", repeat: 8 }, 0);
-  tl.fromTo("#m8a", { x: 0, y: 0 }, { keyframes: [{ x: -8, y: 4.8 }, { x: 6.4, y: -4 }, { x: -4, y: 2.4 }, { x: 2.4, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 1.6);
-  tl.fromTo("#s8crack", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.65);
-  tl.fromTo("#m8a", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7.199999999999999 }, { x: 9.600000000000001, y: -6 }, { x: -6, y: 3.5999999999999996 }, { x: 3.5999999999999996, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 2.1);
-  tl.set("#m8a, #s8crack", { opacity: 0 }, 2.5);
-  tl.fromTo("#s8c0", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "520 1100" }, { x: -260, y: -300, rotation: -80, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.fromTo("#s8c1", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "760 1050" }, { x: 300, y: -360, rotation: 120, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.fromTo("#s8c2", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "480 1350" }, { x: -340, y: 40, rotation: -140, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.fromTo("#s8c3", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "800 1320" }, { x: 320, y: 60, rotation: 160, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.fromTo("#s8c4", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "640 900" }, { x: 40, y: -460, rotation: 60, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.fromTo("#s8c5", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "600 1450" }, { x: -120, y: 120, rotation: -40, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.5);
-  tl.set("#m8b, #s8rub", { opacity: 1 }, 2.5);
-  tl.fromTo("#m8b", { y: 0 }, { keyframes: [{ y: -240, duration: 0.35, ease: "power2.out" }, { y: 40, duration: 0.4, ease: "power2.in" }, { y: 0, duration: 0.3, ease: "sine.out" }], immediateRender: false }, 2.5);
-  tl.fromTo("#s8splash", { opacity: 1, scale: 0.4, svgOrigin: "610 1560" }, { opacity: 0, scale: 1.4, duration: 0.8, ease: "power2.out" }, 3.25);
-  tl.to("#m8b-armL", { attr: { transform: "rotate(18)" }, duration: 0.28, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.6);tl.to("#m8b-armR", { attr: { transform: "rotate(-18)" }, duration: 0.28, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.6);
-  tl.to("#m8b", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "610 1640", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.6);
-  tl.fromTo("#s8t1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.2);
-  tl.fromTo("#s8t2", { opacity: 0, scale: 2.4, svgOrigin: "560 300" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.in" }, 5);
-  tl.fromTo("#s8world", { x: 0, y: 0 }, { keyframes: [{ x: -20, y: 12 }, { x: 16, y: -10 }, { x: -10, y: 6 }, { x: 6, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 5.3);
-  tl.to("#m8b-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 6.6);
+tl.to("#s8cam", { y: -260, duration: 0.6, ease: "power3.inOut" }, 10.9);
+tl.fromTo("#s8rain", { y: 0 }, { y: 1920, duration: 1.1, ease: "none", repeat: 11 }, 0);
+  tl.fromTo("#m8a", { x: 0, y: 0 }, { keyframes: [{ x: -8, y: 4.8 }, { x: 6.4, y: -4 }, { x: -4, y: 2.4 }, { x: 2.4, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 1.4);
+  tl.fromTo("#s8crack", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.45);
+  tl.fromTo("#m8a", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 7.199999999999999 }, { x: 9.600000000000001, y: -6 }, { x: -6, y: 3.5999999999999996 }, { x: 3.5999999999999996, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 2);
+  tl.set("#m8a, #s8crack", { opacity: 0 }, 2.6);
+  tl.fromTo("#s8c0", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "520 1100" }, { x: -260, y: -300, rotation: -80, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.fromTo("#s8c1", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "760 1050" }, { x: 300, y: -360, rotation: 120, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.fromTo("#s8c2", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "480 1350" }, { x: -340, y: 40, rotation: -140, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.fromTo("#s8c3", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "800 1320" }, { x: 320, y: 60, rotation: 160, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.fromTo("#s8c4", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "640 900" }, { x: 40, y: -460, rotation: 60, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.fromTo("#s8c5", { opacity: 1, x: 0, y: 0, rotation: 0, svgOrigin: "600 1450" }, { x: -120, y: 120, rotation: -40, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, 2.6);
+  tl.set("#m8b, #s8rub", { opacity: 1 }, 2.6);
+  tl.fromTo("#m8b", { y: 0 }, { keyframes: [{ y: -240, duration: 0.35, ease: "power2.out" }, { y: 40, duration: 0.4, ease: "power2.in" }, { y: 0, duration: 0.3, ease: "sine.out" }], immediateRender: false }, 2.6);
+  tl.fromTo("#s8splash", { opacity: 1, scale: 0.4, svgOrigin: "610 1560" }, { opacity: 0, scale: 1.4, duration: 0.8, ease: "power2.out" }, 3.35);
+  tl.to("#m8b-armL", { attr: { transform: "rotate(18)" }, duration: 0.28, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.7);tl.to("#m8b-armR", { attr: { transform: "rotate(-18)" }, duration: 0.28, ease: "sine.inOut", yoyo: true, repeat: 7 }, 3.7);
+  tl.to("#m8b", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "610 1640", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 11 }, 3.7);
+  tl.fromTo("#s8st", { scale: 0, opacity: 0, svgOrigin: "560 600" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 5.6);
+  tl.to("#s8st", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 8.9);
+  tl.fromTo("#s8t1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.2);
+  tl.fromTo("#s8t2", { opacity: 0, scale: 2.4, svgOrigin: "560 300" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.in" }, 10.049999999999999);
+  tl.fromTo("#s8world", { x: 0, y: 0 }, { keyframes: [{ x: -20, y: 12 }, { x: 16, y: -10 }, { x: -10, y: 6 }, { x: 6, y: 0 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 10.4);
+  tl.to("#m8b-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 6.6);tl.to("#m8b-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 8.4);
     window.__timelines = window.__timelines || {};
     window.__timelines["s8"] = tl;
   })();

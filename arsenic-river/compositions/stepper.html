@@ -11,7 +11,7 @@
     svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
   </style>
   <div data-hf-id="hf-stepper" id="root" data-composition-id="stepper" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
-    <div data-hf-id="hf-stepper-clip" id="stepper-clip" class="clip" data-start="0" data-duration="58" data-track-index="1">
+    <div data-hf-id="hf-stepper-clip" id="stepper-clip" class="clip" data-start="0" data-duration="88.9" data-track-index="1">
       <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
         <defs>
   <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7a"/><stop offset=".45" stop-color="#f2b38a"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
@@ -107,44 +107,44 @@
   (() => {
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#stp", { opacity: 0, x: -140 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.6);
-tl.to("#nd0", { opacity: 0, duration: 0.2 }, 4.8);
-    tl.fromTo("#na0", { opacity: 0, scale: 0.6, svgOrigin: "80 430" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 4.8);
-    tl.fromTo("#nr0", { scale: 1, opacity: 0.8, svgOrigin: "80 430" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 5 }, 5.1);
-    tl.to("#coreClipR", { attr: { height: 4 }, duration: 0.5, ease: "power2.inOut" }, 4.8);
-tl.to("#nd1", { opacity: 0, duration: 0.2 }, 11.8);
-    tl.fromTo("#na1", { opacity: 0, scale: 0.6, svgOrigin: "80 608" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 11.8);
-    tl.fromTo("#nr1", { scale: 1, opacity: 0.8, svgOrigin: "80 608" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 5 }, 12.1);
-    tl.to("#coreClipR", { attr: { height: 182 }, duration: 0.5, ease: "power2.inOut" }, 11.8);
-tl.to("#na0", { opacity: 0, duration: 0.2 }, 11.8); tl.to("#nn0", { opacity: 1, duration: 0.25 }, 11.8);
-tl.to("#nd2", { opacity: 0, duration: 0.2 }, 18.9);
-    tl.fromTo("#na2", { opacity: 0, scale: 0.6, svgOrigin: "80 786" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 18.9);
-    tl.fromTo("#nr2", { scale: 1, opacity: 0.8, svgOrigin: "80 786" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 6 }, 19.2);
-    tl.to("#coreClipR", { attr: { height: 360 }, duration: 0.5, ease: "power2.inOut" }, 18.9);
-tl.to("#na1", { opacity: 0, duration: 0.2 }, 18.9); tl.to("#nn1", { opacity: 1, duration: 0.25 }, 18.9);
-tl.to("#nd3", { opacity: 0, duration: 0.2 }, 26.9);
-    tl.fromTo("#na3", { opacity: 0, scale: 0.6, svgOrigin: "80 964" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 26.9);
-    tl.fromTo("#nr3", { scale: 1, opacity: 0.8, svgOrigin: "80 964" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 6 }, 27.2);
-    tl.to("#coreClipR", { attr: { height: 538 }, duration: 0.5, ease: "power2.inOut" }, 26.9);
-tl.to("#na2", { opacity: 0, duration: 0.2 }, 26.9); tl.to("#nn2", { opacity: 1, duration: 0.25 }, 26.9);
-tl.to("#nd4", { opacity: 0, duration: 0.2 }, 35.9);
-    tl.fromTo("#na4", { opacity: 0, scale: 0.6, svgOrigin: "80 1142" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 35.9);
-    tl.fromTo("#nr4", { scale: 1, opacity: 0.8, svgOrigin: "80 1142" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 6 }, 36.2);
-    tl.to("#coreClipR", { attr: { height: 716 }, duration: 0.5, ease: "power2.inOut" }, 35.9);
-tl.to("#na3", { opacity: 0, duration: 0.2 }, 35.9); tl.to("#nn3", { opacity: 1, duration: 0.25 }, 35.9);
-tl.to("#nd5", { opacity: 0, duration: 0.2 }, 43.9);
-    tl.fromTo("#na5", { opacity: 0, scale: 0.6, svgOrigin: "80 1320" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 43.9);
-    tl.fromTo("#nr5", { scale: 1, opacity: 0.8, svgOrigin: "80 1320" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 4 }, 44.2);
-    tl.to("#coreClipR", { attr: { height: 894 }, duration: 0.5, ease: "power2.inOut" }, 43.9);
-tl.to("#na4", { opacity: 0, duration: 0.2 }, 43.9); tl.to("#nn4", { opacity: 1, duration: 0.25 }, 43.9);
-tl.to("#nd6", { opacity: 0, duration: 0.2 }, 49.9);
-    tl.fromTo("#na6", { opacity: 0, scale: 0.6, svgOrigin: "80 1498" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 49.9);
-    tl.fromTo("#nr6", { scale: 1, opacity: 0.8, svgOrigin: "80 1498" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 5 }, 50.2);
-    tl.to("#coreClipR", { attr: { height: 1072 }, duration: 0.5, ease: "power2.inOut" }, 49.9);
-tl.to("#na5", { opacity: 0, duration: 0.2 }, 49.9); tl.to("#nn5", { opacity: 1, duration: 0.25 }, 49.9);
-tl.to("#loopClipR", { attr: { y: 400, height: 1138 }, duration: 1.0, ease: "power2.inOut" }, 55.4);
-  tl.fromTo("#nflash", { opacity: 0, scale: 0.6, svgOrigin: "80 430" }, { opacity: 0.9, scale: 1.5, duration: 0.25, ease: "power2.out" }, 56.4);
-  tl.to("#nflash", { opacity: 0, scale: 2, duration: 0.5, ease: "power1.out" }, 56.65);
-  tl.to("#stp", { opacity: 0, x: -140, duration: 0.45, ease: "power2.in" }, 57.3);
+tl.to("#nd0", { opacity: 0, duration: 0.2 }, 10);
+    tl.fromTo("#na0", { opacity: 0, scale: 0.6, svgOrigin: "80 430" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 10);
+    tl.fromTo("#nr0", { scale: 1, opacity: 0.8, svgOrigin: "80 430" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 7 }, 10.3);
+    tl.to("#coreClipR", { attr: { height: 4 }, duration: 0.5, ease: "power2.inOut" }, 10);
+tl.to("#nd1", { opacity: 0, duration: 0.2 }, 20);
+    tl.fromTo("#na1", { opacity: 0, scale: 0.6, svgOrigin: "80 608" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 20);
+    tl.fromTo("#nr1", { scale: 1, opacity: 0.8, svgOrigin: "80 608" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 7 }, 20.3);
+    tl.to("#coreClipR", { attr: { height: 182 }, duration: 0.5, ease: "power2.inOut" }, 20);
+tl.to("#na0", { opacity: 0, duration: 0.2 }, 20); tl.to("#nn0", { opacity: 1, duration: 0.25 }, 20);
+tl.to("#nd2", { opacity: 0, duration: 0.2 }, 29.8);
+    tl.fromTo("#na2", { opacity: 0, scale: 0.6, svgOrigin: "80 786" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 29.8);
+    tl.fromTo("#nr2", { scale: 1, opacity: 0.8, svgOrigin: "80 786" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 10 }, 30.1);
+    tl.to("#coreClipR", { attr: { height: 360 }, duration: 0.5, ease: "power2.inOut" }, 29.8);
+tl.to("#na1", { opacity: 0, duration: 0.2 }, 29.8); tl.to("#nn1", { opacity: 1, duration: 0.25 }, 29.8);
+tl.to("#nd3", { opacity: 0, duration: 0.2 }, 42.4);
+    tl.fromTo("#na3", { opacity: 0, scale: 0.6, svgOrigin: "80 964" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 42.4);
+    tl.fromTo("#nr3", { scale: 1, opacity: 0.8, svgOrigin: "80 964" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 12 }, 42.7);
+    tl.to("#coreClipR", { attr: { height: 538 }, duration: 0.5, ease: "power2.inOut" }, 42.4);
+tl.to("#na2", { opacity: 0, duration: 0.2 }, 42.4); tl.to("#nn2", { opacity: 1, duration: 0.25 }, 42.4);
+tl.to("#nd4", { opacity: 0, duration: 0.2 }, 57.1);
+    tl.fromTo("#na4", { opacity: 0, scale: 0.6, svgOrigin: "80 1142" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 57.1);
+    tl.fromTo("#nr4", { scale: 1, opacity: 0.8, svgOrigin: "80 1142" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 10 }, 57.4);
+    tl.to("#coreClipR", { attr: { height: 716 }, duration: 0.5, ease: "power2.inOut" }, 57.1);
+tl.to("#na3", { opacity: 0, duration: 0.2 }, 57.1); tl.to("#nn3", { opacity: 1, duration: 0.25 }, 57.1);
+tl.to("#nd5", { opacity: 0, duration: 0.2 }, 70.5);
+    tl.fromTo("#na5", { opacity: 0, scale: 0.6, svgOrigin: "80 1320" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 70.5);
+    tl.fromTo("#nr5", { scale: 1, opacity: 0.8, svgOrigin: "80 1320" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 5 }, 70.8);
+    tl.to("#coreClipR", { attr: { height: 894 }, duration: 0.5, ease: "power2.inOut" }, 70.5);
+tl.to("#na4", { opacity: 0, duration: 0.2 }, 70.5); tl.to("#nn4", { opacity: 1, duration: 0.25 }, 70.5);
+tl.to("#nd6", { opacity: 0, duration: 0.2 }, 77.8);
+    tl.fromTo("#na6", { opacity: 0, scale: 0.6, svgOrigin: "80 1498" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 77.8);
+    tl.fromTo("#nr6", { scale: 1, opacity: 0.8, svgOrigin: "80 1498" }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power1.out", repeat: 8 }, 78.1);
+    tl.to("#coreClipR", { attr: { height: 1072 }, duration: 0.5, ease: "power2.inOut" }, 77.8);
+tl.to("#na5", { opacity: 0, duration: 0.2 }, 77.8); tl.to("#nn5", { opacity: 1, duration: 0.25 }, 77.8);
+tl.to("#loopClipR", { attr: { y: 400, height: 1138 }, duration: 1.0, ease: "power2.inOut" }, 81.2);
+  tl.fromTo("#nflash", { opacity: 0, scale: 0.6, svgOrigin: "80 430" }, { opacity: 0.9, scale: 1.5, duration: 0.25, ease: "power2.out" }, 82.2);
+  tl.to("#nflash", { opacity: 0, scale: 2, duration: 0.5, ease: "power1.out" }, 82.5);
+  tl.to("#stp", { opacity: 0, x: -140, duration: 0.45, ease: "power2.in" }, 88.3);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["stepper"] = tl;

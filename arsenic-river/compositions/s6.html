@@ -11,7 +11,7 @@
     svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
   </style>
   <div data-hf-id="hf-s6" id="root" data-composition-id="s6" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
-    <div data-hf-id="hf-s6-clip" id="s6-clip" class="clip" data-start="0" data-duration="8.6" data-track-index="1">
+    <div data-hf-id="hf-s6-clip" id="s6-clip" class="clip" data-start="0" data-duration="14.1" data-track-index="1">
       <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
         <defs>
   <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7a"/><stop offset=".45" stop-color="#f2b38a"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
@@ -97,14 +97,14 @@
   (() => {
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s6cam", { y: 1920 }, { y: 0, duration: 0.6, ease: "power3.inOut" }, 0);
-tl.to("#s6cam", { y: -260, duration: 0.6, ease: "power3.inOut" }, 8);
+tl.to("#s6cam", { y: -260, duration: 0.6, ease: "power3.inOut" }, 13.5);
 tl.fromTo("#m6", { y: 560 }, { keyframes: [{ y: 420, duration: 0.6, ease: "power2.inOut" }, { y: 420, duration: 0.35 }, { y: 280, duration: 0.6, ease: "power2.inOut" }, { y: 280, duration: 0.35 }, { y: 140, duration: 0.6, ease: "power2.inOut" }, { y: 140, duration: 0.35 }, { y: 0, duration: 0.6, ease: "power2.inOut" }] }, 0.7);
   tl.to("#m6-armL", { attr: { transform: "rotate(-14)" }, duration: 0.43, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0.7);
   tl.fromTo("#m6-armR", { attr: { transform: "rotate(0)" } }, { attr: { transform: "rotate(14)" }, duration: 0.43, ease: "sine.inOut", yoyo: true, repeat: 7, immediateRender: false }, 1.13);
-  tl.fromTo("#s6drip", { y: 0, opacity: 1 }, { y: 80, opacity: 0, duration: 0.7, ease: "power2.in", repeat: 10, repeatDelay: 0.15 }, 0);
-  tl.fromTo("#s6st", { scale: 0, opacity: 0, svgOrigin: "560 150" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 3.2);
-  tl.to("#m6", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "640 1600", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 5 }, 5);
-  tl.to("#m6-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 5.8);
+  tl.fromTo("#s6drip", { y: 0, opacity: 1 }, { y: 80, opacity: 0, duration: 0.7, ease: "power2.in", repeat: 16, repeatDelay: 0.15 }, 0);
+  tl.fromTo("#s6st", { scale: 0, opacity: 0, svgOrigin: "560 150" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 4.5);
+  tl.to("#m6", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "640 1600", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 13 }, 5);
+  tl.to("#m6-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 5.8);tl.to("#m6-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 9.2);tl.to("#m6-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 12.4);
     window.__timelines = window.__timelines || {};
     window.__timelines["s6"] = tl;
   })();

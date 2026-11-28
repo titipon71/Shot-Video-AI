@@ -7,6 +7,7 @@
     "video": "node scripts/build-video.mjs && python scripts/make-audio.py",
     "dev": "npx --yes hyperframes@0.8.226 preview",
     "check": "npx --yes hyperframes@0.8.226 check",
-    "render": "npx --yes hyperframes@0.8.226 render -o renders/arsenic-river-v1.mp4 -f 30 --quiet"
+    "render": "npx --yes hyperframes@0.8.226 render -o renders/arsenic-river-v2.mp4 -f 30 --quiet",
+    "cover": "node scripts/make-cover.mjs"
   }
 }

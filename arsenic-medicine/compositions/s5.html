@@ -1,0 +1,216 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 400; font-display: block; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; font-family: Kanit, sans-serif; }
+    .clip { position: absolute; inset: 0; }
+    svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  </style>
+  <div data-hf-id="hf-s5" id="root" data-composition-id="s5" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-s5-clip" id="s5-clip" class="clip" data-start="0" data-duration="20.5" data-track-index="1">
+      <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <defs>
+  <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7a"/><stop offset=".45" stop-color="#f2b38a"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+  <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8c0"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+  <linearGradient id="skyStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26383f"/><stop offset="1" stop-color="#6f8a88"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6b8"/><stop offset=".45" stop-color="#1f8a8a"/><stop offset="1" stop-color="#0d3b4a"/></linearGradient>
+  <linearGradient id="deepWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6f78"/><stop offset="1" stop-color="#071f2a"/></linearGradient>
+  <linearGradient id="riverTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6b8"/><stop offset="1" stop-color="#1f8a8a"/></linearGradient>
+  <linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a35"/><stop offset="1" stop-color="#1e1510"/></linearGradient>
+  <linearGradient id="bodySilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8ef"/><stop offset="1" stop-color="#7f93a8"/></linearGradient>
+  <linearGradient id="bodyPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2bcff"/><stop offset="1" stop-color="#7a4ee0"/></linearGradient>
+  <linearGradient id="bodyRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa3ae"/><stop offset="1" stop-color="#d81f45"/></linearGradient>
+  <linearGradient id="bodyStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a999"/><stop offset="1" stop-color="#6f675d"/></linearGradient>
+  <radialGradient id="limeGlow"><stop offset="0" stop-color="#c8f04a" stop-opacity=".55"/><stop offset="1" stop-color="#c8f04a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="purpleGlow"><stop offset="0" stop-color="#9b6bff" stop-opacity=".6"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="redGlow"><stop offset="0" stop-color="#ff3d5a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3d5a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="plasma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a0c20"/><stop offset="1" stop-color="#b8324d"/></linearGradient>
+  <linearGradient id="mintRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f6ef"/><stop offset="1" stop-color="#a6dcc9"/></linearGradient>
+  <linearGradient id="violetRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170d29"/><stop offset="1" stop-color="#3a2160"/></linearGradient>
+  <linearGradient id="nightWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14263d"/><stop offset="1" stop-color="#2f5577"/></linearGradient>
+  <linearGradient id="bottleGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#4b2a8a"/></linearGradient>
+  <filter id="silhouette"><feColorMatrix type="matrix" values="0 0 0 0 0.61  0 0 0 0 0.42  0 0 0 0 1  0 0 0 1 0"/></filter>
+  <pattern id="dotsInk" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#12232e"/><circle cx="14" cy="14" r="3.2" fill="#12232e"/></pattern>
+  <pattern id="dotsPaper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.5" fill="#f3ead8"/><circle cx="17" cy="17" r="3.5" fill="#f3ead8"/></pattern>
+  <pattern id="coreBands" width="36" height="96" patternUnits="userSpaceOnUse">
+    <rect width="36" height="96" fill="#c8f04a"/><rect y="0" width="36" height="22" fill="#a7c93a"/><rect y="48" width="36" height="12" fill="#8faf2c"/><rect y="74" width="36" height="8" fill="#e2ff8a"/></pattern>
+  <clipPath id="cliffClip"><path d="M520 520 L590 470 L650 500 L730 430 L820 470 L900 410 L990 450 L1080 420 L1080 1520 L560 1520 L620 1300 L540 1100 L600 900 L520 700 Z"/></clipPath>
+  <marker id="arrowLime" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c8f04a" stroke="#12232e" stroke-width="1"/></marker>
+  <marker id="arrowInk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#f3ead8" stroke="#12232e" stroke-width="1"/></marker>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+        <g id="s5cam"><rect x="0" y="-34" width="1080" height="34" fill="#12232e"/><rect x="0" y="-26" width="1080" height="26" fill="#c8f04a"/>
+  <clipPath id="s5clip"><rect x="-60" y="0" width="1200" height="1980"/></clipPath>
+  <g clip-path="url(#s5clip)"><g id="s5world"><rect width="1080" height="1920" fill="#d6e0dc"/><g stroke="#b4c4bf" stroke-width="3"><path d="M0 0 V1300 M0 0 H1080"/><path d="M90 0 V1300 M0 100 H1080"/><path d="M180 0 V1300 M0 200 H1080"/><path d="M270 0 V1300 M0 300 H1080"/><path d="M360 0 V1300 M0 400 H1080"/><path d="M450 0 V1300 M0 500 H1080"/><path d="M540 0 V1300 M0 600 H1080"/><path d="M630 0 V1300 M0 700 H1080"/><path d="M720 0 V1300 M0 800 H1080"/><path d="M810 0 V1300 M0 900 H1080"/><path d="M900 0 V1300 M0 1000 H1080"/><path d="M990 0 V1300 M0 1100 H1080"/><path d="M1080 0 V1300 M0 1200 H1080"/></g>
+  <rect x="70" y="220" width="560" height="380" rx="10" fill="#24403a" stroke="#7a5232" stroke-width="16"/>
+  <text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">606</text>
+  <path d="M120 300 h60 M120 330 h40 M120 360 h70 M440 300 l40 30 l-40 30 M500 300 h80 M500 360 h60" stroke="#f3ead8" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+  <path d="M440 500 L600 380" stroke="#c8f04a" stroke-width="8" stroke-linecap="round" opacity=".9"/><circle cx="604" cy="376" r="10" fill="#c8f04a"/>
+  <rect x="730" y="220" width="290" height="460" rx="8" fill="#a8d8ea" stroke="#7a5232" stroke-width="16"/>
+  <path d="M875 220 V680 M730 450 H1020" stroke="#7a5232" stroke-width="12"/>
+  <rect y="1290" width="1080" height="630" fill="#5a4636"/><rect y="1290" width="1080" height="630" fill="url(#dotsInk)" opacity=".18"/>
+  <rect x="-10" y="1276" width="1100" height="40" fill="#1f2a2e" stroke="#12232e" stroke-width="8" stroke-linejoin="round"/>
+  <g transform="translate(150 1278) scale(1)">
+    <path d="M-30 -210 L30 -210 L30 -140 L96 -14 Q104 0 84 0 L-84 0 Q-104 0 -96 -14 L-30 -140 Z" fill="#e8fbff" fill-opacity=".8" stroke="#12232e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-70 -50 L70 -50 L92 -12 Q98 -3 84 -3 L-84 -3 Q-98 -3 -92 -12 Z" fill="#d9a0ff" opacity=".85"/>
+    <rect x="-38" y="-228" width="76" height="24" rx="6" fill="#c9d2d8" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/></g>
+  <rect x="760" y="1250" width="290" height="30" rx="6" fill="#8a5632" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/><rect x="774" y="1110" width="32" height="170" rx="16" fill="#e8fbff" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="778" y="1210" width="24" height="66" rx="12" fill="#d9a0ff"/>
+      <text x="790" y="1098" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="20" fill="#12232e" opacity="1">602</text><rect x="830" y="1110" width="32" height="170" rx="16" fill="#e8fbff" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="834" y="1210" width="24" height="66" rx="12" fill="#d9a0ff"/>
+      <text x="846" y="1098" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="20" fill="#12232e" opacity="1">603</text><rect x="886" y="1110" width="32" height="170" rx="16" fill="#e8fbff" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="890" y="1210" width="24" height="66" rx="12" fill="#d9a0ff"/>
+      <text x="902" y="1098" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="20" fill="#12232e" opacity="1">604</text><rect x="942" y="1110" width="32" height="170" rx="16" fill="#e8fbff" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="946" y="1210" width="24" height="66" rx="12" fill="#d9a0ff"/>
+      <text x="958" y="1098" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="20" fill="#12232e" opacity="1">605</text><rect x="998" y="1110" width="32" height="170" rx="16" fill="#e8fbff" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="1002" y="1180" width="24" height="96" rx="12" fill="#c8f04a"/>
+      <text x="1014" y="1098" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="20" fill="#3f7a1a" opacity="1">606</text>
+  <g id="s5cover"><rect x="110" y="362" width="320" height="172" fill="#24403a"/><g id="s5n0" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">1</text></g><g id="s5n1" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">18</text></g><g id="s5n2" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">57</text></g><g id="s5n3" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">94</text></g><g id="s5n4" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">148</text></g><g id="s5n5" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">203</text></g><g id="s5n6" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">277</text></g><g id="s5n7" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">341</text></g><g id="s5n8" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">418</text></g><g id="s5n9" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">502</text></g><g id="s5n10" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">577</text></g><g id="s5n11" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">604</text></g><g id="s5n12" opacity="0"><text x="270" y="500" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="170" fill="#f3ead8" opacity="0.92">605</text></g></g>
+  <g id="s5tg" opacity="0"><circle cx="1014" cy="1200" r="110" fill="url(#limeGlow)"/></g>
+  <g id="s5bub"><circle cx="140" cy="1180" r="12" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="5" stroke-opacity=".7"/><circle cx="135.8" cy="1175.8" r="2.64" fill="#fff" opacity=".8"/><circle cx="165" cy="1130" r="8" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="5" stroke-opacity=".7"/><circle cx="162.2" cy="1127.2" r="1.76" fill="#fff" opacity=".8"/><circle cx="130" cy="1090" r="10" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="5" stroke-opacity=".7"/><circle cx="126.5" cy="1086.5" r="2.2" fill="#fff" opacity=".8"/><circle cx="160" cy="1040" r="7" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="5" stroke-opacity=".7"/><circle cx="157.55" cy="1037.55" r="1.54" fill="#fff" opacity=".8"/></g>
+  <g id="s5st0" opacity="0"><g transform="translate(640 140) rotate(-2)">
+    <rect x="-297.6" y="-23.5" width="611.3" height="63" rx="24.2" fill="#12232e"/>
+    <rect x="-305.6" y="-31.5" width="611.3" height="63" rx="24.2" fill="#f3ead8" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="13" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="36" fill="#12232e" opacity="1">ห้องแล็บของพอล เออร์ลิช · เยอรมนี</text></g></g>
+  <g id="s5st1" opacity="0"><g transform="translate(640 140) rotate(-3)">
+    <rect x="-253.2" y="-27" width="522.4" height="70" rx="26.9" fill="#12232e"/>
+    <rect x="-261.2" y="-35" width="522.4" height="70" rx="26.9" fill="#c8f04a" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="14.4" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="40" fill="#12232e" opacity="1">สาร 606 · ฆ่าเชื้อซิฟิลิสได้</text></g></g>
+  <g id="s5st2" opacity="0"><g transform="translate(600 730) rotate(3)">
+    <rect x="-230" y="-30.5" width="476.1" height="77" rx="29.6" fill="#12232e"/>
+    <rect x="-238" y="-38.5" width="476.1" height="77" rx="29.6" fill="#c8f04a" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="15.8" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="44" fill="#12232e" opacity="1">ซัลวาร์ซาน · ปี 1910</text></g></g>
+  <g id="s5st3" opacity="0"><g transform="translate(600 850) rotate(-2)">
+    <rect x="-247.2" y="-23.5" width="510.5" height="63" rx="24.2" fill="#12232e"/>
+    <rect x="-255.2" y="-31.5" width="510.5" height="63" rx="24.2" fill="#f3ead8" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="13" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="36" fill="#12232e" opacity="1">ยาเคมีบำบัดตัวแรก ๆ ของโลก</text></g></g>
+  <g id="s5st4" opacity="0"><g transform="translate(600 730) rotate(-3)">
+    <rect x="-264.4" y="-27" width="544.8" height="70" rx="26.9" fill="#12232e"/>
+    <rect x="-272.4" y="-35" width="544.8" height="70" rx="26.9" fill="#ffd84a" stroke="#12232e" stroke-width="6"/>
+    <text x="0" y="14.4" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="40" fill="#12232e" opacity="1">ยุค 1940 · เพนิซิลลินมาแทน</text></g></g>
+  <g id="s5pen" opacity="0"><g transform="translate(960 1060) scale(0.8)">
+    <rect x="-52" y="-200" width="104" height="200" rx="18" fill="#e8fbff" fill-opacity=".85" stroke="#12232e" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="-46" y="-110" width="92" height="104" rx="14" fill="#ffd84a" opacity=".85"/>
+    <rect x="-60" y="-236" width="120" height="46" rx="10" fill="#c9d2d8" stroke="#12232e" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="-46" y="-178" width="92" height="56" rx="8" fill="#f3ead8" stroke="#12232e" stroke-width="5" stroke-linejoin="round"/>
+    <text x="0" y="-138" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="26" fill="#12232e" opacity="1">PEN</text></g></g>
+  <g id="m5a"><g transform="translate(520 1700) rotate(0) scale(0.92)">
+    <circle cx="0" cy="-500" r="560" fill="url(#limeGlow)"/>
+    <ellipse cx="0" cy="8" rx="250" ry="34" fill="#12232e" opacity=".3"/>
+    
+    <rect x="-126" y="-170" width="72" height="150" rx="30" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+      <ellipse cx="-108" cy="-14" rx="72" ry="34" fill="#a9bccd" stroke="#12232e" stroke-width="10"/><rect x="54" y="-170" width="72" height="150" rx="30" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+      <ellipse cx="108" cy="-14" rx="72" ry="34" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+    <path d="M-150 -860 L150 -860 L250 -740 L250 -260 L160 -140 L-160 -140 L-250 -260 L-250 -740 Z" fill="url(#bodySilver)" stroke="#12232e" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M-150 -860 L150 -860 L250 -740 L-250 -740 Z" fill="#fff" opacity=".3"/>
+    <path d="M190 -740 L250 -740 L250 -260 L190 -260 Z" fill="#12232e" opacity=".12"/>
+    <path d="M-250 -260 L250 -260 L160 -140 L-160 -140 Z" fill="url(#dotsInk)" opacity=".7"/>
+    <path d="M-200 -720 L-200 -560" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+    
+    
+    <rect x="-112" y="-450" width="224" height="224" rx="20" fill="#f3ead8" stroke="#12232e" stroke-width="9"/>
+    <text x="-92" y="-404" text-anchor="start" font-family="Kanit, sans-serif" font-weight="700" font-size="38" fill="#12232e" opacity="1">33</text>
+    <text x="0" y="-300" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="122" fill="#12232e" opacity="1">As</text>
+    <text x="0" y="-246" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="600" font-size="30" fill="#12232e" opacity="1">Arsenic</text>
+    <ellipse cx="-168" cy="-572" rx="32" ry="17" fill="#ff8fa3" opacity=".55"/><ellipse cx="168" cy="-572" rx="32" ry="17" fill="#ff8fa3" opacity=".55"/>
+    <g id="m5a-eyes" transform="translate(0 -650) scale(1 1) translate(0 650)"><ellipse cx="-90" cy="-650" rx="56" ry="66" fill="#fff" stroke="#12232e" stroke-width="9"/>
+    <circle cx="-102" cy="-650" r="27" fill="#12232e"/><circle cx="-93" cy="-660" r="9" fill="#fff"/><ellipse cx="90" cy="-650" rx="56" ry="66" fill="#fff" stroke="#12232e" stroke-width="9"/>
+    <circle cx="78" cy="-650" r="27" fill="#12232e"/><circle cx="87" cy="-660" r="9" fill="#fff"/></g><path d="M-145 -748 Q-92 -782 -38 -752" stroke="#12232e" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M42 -738 L142 -734" stroke="#12232e" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M-34 -532 Q0 -514 34 -532" stroke="#12232e" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M-246 -808 Q0 -838 246 -808" stroke="#12232e" stroke-width="30" fill="none"/><path d="M-246 -808 Q0 -838 246 -808" stroke="#5a4a3a" stroke-width="16" fill="none"/><circle cx="-86" cy="-830" r="40" fill="#9fe3d0" fill-opacity=".9" stroke="#12232e" stroke-width="10"/>
+        <path d="M-106 -846 Q-94 -860 -78 -858" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="86" cy="-830" r="40" fill="#9fe3d0" fill-opacity=".9" stroke="#12232e" stroke-width="10"/>
+        <path d="M66 -846 Q78 -860 94 -858" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    
+    <g transform="translate(-240 -560)"><g id="m5a-armL" transform="rotate(0)"><g transform="translate(240 560)"><path d="M-240 -560 Q-345 -470 -330 -330" stroke="#12232e" stroke-width="62" fill="none" stroke-linecap="round"/>
+    <path d="M-240 -560 Q-345 -470 -330 -330" stroke="#a9bccd" stroke-width="42" fill="none" stroke-linecap="round"/>
+    <circle cx="-330" cy="-330" r="44" fill="#a9bccd" stroke="#12232e" stroke-width="10"/></g></g></g><g transform="translate(240 -600)"><g id="m5a-armR" transform="rotate(0)"><g transform="translate(-240 600)"><path d="M240 -600 Q360 -640 440 -740" stroke="#12232e" stroke-width="62" fill="none" stroke-linecap="round"/>
+    <path d="M240 -600 Q360 -640 440 -740" stroke="#a9bccd" stroke-width="42" fill="none" stroke-linecap="round"/>
+    <circle cx="440" cy="-740" r="44" fill="#a9bccd" stroke="#12232e" stroke-width="10"/></g></g></g>
+  </g></g>
+  <g id="m5b" opacity="0"><g transform="translate(520 1700) rotate(0) scale(0.92)">
+    <circle cx="0" cy="-500" r="560" fill="url(#limeGlow)"/>
+    <ellipse cx="0" cy="8" rx="250" ry="34" fill="#12232e" opacity=".3"/>
+    
+    <rect x="-126" y="-170" width="72" height="150" rx="30" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+      <ellipse cx="-108" cy="-14" rx="72" ry="34" fill="#a9bccd" stroke="#12232e" stroke-width="10"/><rect x="54" y="-170" width="72" height="150" rx="30" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+      <ellipse cx="108" cy="-14" rx="72" ry="34" fill="#a9bccd" stroke="#12232e" stroke-width="10"/>
+    <path d="M-150 -860 L150 -860 L250 -740 L250 -260 L160 -140 L-160 -140 L-250 -260 L-250 -740 Z" fill="url(#bodySilver)" stroke="#12232e" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M-150 -860 L150 -860 L250 -740 L-250 -740 Z" fill="#fff" opacity=".3"/>
+    <path d="M190 -740 L250 -740 L250 -260 L190 -260 Z" fill="#12232e" opacity=".12"/>
+    <path d="M-250 -260 L250 -260 L160 -140 L-160 -140 Z" fill="url(#dotsInk)" opacity=".7"/>
+    <path d="M-200 -720 L-200 -560" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+    
+    
+    <rect x="-112" y="-450" width="224" height="224" rx="20" fill="#f3ead8" stroke="#12232e" stroke-width="9"/>
+    <text x="-92" y="-404" text-anchor="start" font-family="Kanit, sans-serif" font-weight="700" font-size="38" fill="#12232e" opacity="1">33</text>
+    <text x="0" y="-300" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="122" fill="#12232e" opacity="1">As</text>
+    <text x="0" y="-246" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="600" font-size="30" fill="#12232e" opacity="1">Arsenic</text>
+    <ellipse cx="-168" cy="-572" rx="32" ry="17" fill="#ff8fa3" opacity=".55"/><ellipse cx="168" cy="-572" rx="32" ry="17" fill="#ff8fa3" opacity=".55"/>
+    <g id="m5b-eyes" transform="translate(0 -650) scale(1 1) translate(0 650)"><ellipse cx="-90" cy="-650" rx="56" ry="66" fill="#fff" stroke="#12232e" stroke-width="9"/>
+    <circle cx="-90" cy="-640" r="27" fill="#12232e"/><circle cx="-81" cy="-650" r="9" fill="#fff"/><ellipse cx="90" cy="-650" rx="56" ry="66" fill="#fff" stroke="#12232e" stroke-width="9"/>
+    <circle cx="90" cy="-640" r="27" fill="#12232e"/><circle cx="99" cy="-650" r="9" fill="#fff"/></g>
+      <path d="M-62 -552 Q0 -462 62 -552 Z" fill="#12232e"/><path d="M-26 -516 Q0 -498 26 -516 Q0 -508 -26 -516 Z" fill="#ff8fa3"/>
+    <path d="M-246 -808 Q0 -838 246 -808" stroke="#12232e" stroke-width="30" fill="none"/><path d="M-246 -808 Q0 -838 246 -808" stroke="#5a4a3a" stroke-width="16" fill="none"/><circle cx="-86" cy="-830" r="40" fill="#9fe3d0" fill-opacity=".9" stroke="#12232e" stroke-width="10"/>
+        <path d="M-106 -846 Q-94 -860 -78 -858" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="86" cy="-830" r="40" fill="#9fe3d0" fill-opacity=".9" stroke="#12232e" stroke-width="10"/>
+        <path d="M66 -846 Q78 -860 94 -858" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g transform="translate(0 -40) scale(1.25)">
+  <path d="M-30 -210 L30 -210 L30 -140 L96 -14 Q104 0 84 0 L-84 0 Q-104 0 -96 -14 L-30 -140 Z" fill="#e8fbff" fill-opacity=".9" stroke="#12232e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M-62 -66 L62 -66 L92 -12 Q98 -3 84 -3 L-84 -3 Q-98 -3 -92 -12 Z" fill="#c8f04a" opacity=".9"/>
+  <rect x="-38" y="-228" width="76" height="24" rx="6" fill="#c9d2d8" stroke="#12232e" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="-40" y="-130" width="80" height="44" rx="6" fill="#f3ead8" stroke="#12232e" stroke-width="5" stroke-linejoin="round"/><text x="0" y="-98" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="30" fill="#12232e" opacity="1">606</text></g>
+    <g transform="translate(-240 -540)"><g id="m5b-armL" transform="rotate(0)"><g transform="translate(240 540)"><path d="M-240 -540 Q-330 -380 -230 -190" stroke="#12232e" stroke-width="62" fill="none" stroke-linecap="round"/>
+    <path d="M-240 -540 Q-330 -380 -230 -190" stroke="#a9bccd" stroke-width="42" fill="none" stroke-linecap="round"/>
+    <circle cx="-230" cy="-190" r="44" fill="#a9bccd" stroke="#12232e" stroke-width="10"/></g></g></g><g transform="translate(240 -540)"><g id="m5b-armR" transform="rotate(0)"><g transform="translate(-240 540)"><path d="M240 -540 Q330 -380 230 -190" stroke="#12232e" stroke-width="62" fill="none" stroke-linecap="round"/>
+    <path d="M240 -540 Q330 -380 230 -190" stroke="#a9bccd" stroke-width="42" fill="none" stroke-linecap="round"/>
+    <circle cx="230" cy="-190" r="44" fill="#a9bccd" stroke="#12232e" stroke-width="10"/></g></g></g>
+  </g></g>
+  <rect id="s5fl" width="1080" height="1920" fill="#fff" opacity="0"/></g></g></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5cam", { y: 1920 }, { y: 0, duration: 0.6, ease: "power3.inOut" }, 0);
+tl.to("#s5cam", { y: -260, duration: 0.6, ease: "power3.inOut" }, 19.9);
+tl.fromTo("#s5bub", { y: 0, opacity: 1 }, { immediateRender: false, y: -160, opacity: 0, duration: 1.4, ease: "none", repeat: 14 }, 0);
+  tl.fromTo("#s5st0", { scale: 0, opacity: 0, svgOrigin: "640 140" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 1.4);
+  tl.set("#s5n0", { opacity: 1 }, 2.8);
+  tl.set("#s5n1", { opacity: 1 }, 3.2); tl.set("#s5n0", { opacity: 0 }, 3.2);
+  tl.set("#s5n2", { opacity: 1 }, 3.6); tl.set("#s5n1", { opacity: 0 }, 3.6);
+  tl.set("#s5n3", { opacity: 1 }, 4); tl.set("#s5n2", { opacity: 0 }, 4);
+  tl.set("#s5n4", { opacity: 1 }, 4.4); tl.set("#s5n3", { opacity: 0 }, 4.4);
+  tl.set("#s5n5", { opacity: 1 }, 4.8); tl.set("#s5n4", { opacity: 0 }, 4.8);
+  tl.set("#s5n6", { opacity: 1 }, 5.2); tl.set("#s5n5", { opacity: 0 }, 5.2);
+  tl.set("#s5n7", { opacity: 1 }, 5.6); tl.set("#s5n6", { opacity: 0 }, 5.6);
+  tl.set("#s5n8", { opacity: 1 }, 6); tl.set("#s5n7", { opacity: 0 }, 6);
+  tl.set("#s5n9", { opacity: 1 }, 6.4); tl.set("#s5n8", { opacity: 0 }, 6.4);
+  tl.set("#s5n10", { opacity: 1 }, 6.8); tl.set("#s5n9", { opacity: 0 }, 6.8);
+  tl.set("#s5n11", { opacity: 1 }, 7.2); tl.set("#s5n10", { opacity: 0 }, 7.2);
+  tl.set("#s5n12", { opacity: 1 }, 7.6); tl.set("#s5n11", { opacity: 0 }, 7.6);
+  tl.to("#m5a", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "520 1700", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.8);
+  tl.to("#m5a-armR", { attr: { transform: "rotate(-12)" }, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 7 }, 2.8);
+  tl.to("#s5st0", { opacity: 0, y: -24, duration: 0.25, ease: "power2.in" }, 7.5);
+  tl.set("#s5cover", { opacity: 0 }, 7.8);
+  tl.fromTo("#s5fl", { opacity: 0.75 }, { opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, 7.8);
+  tl.fromTo("#s5tg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.8);
+  tl.to("#s5tg", { opacity: 0.4, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 19 }, 8.1);
+  tl.set("#m5a", { opacity: 0 }, 7.8); tl.set("#m5b", { opacity: 1 }, 7.8);
+  tl.fromTo("#m5b", { scaleY: 0.86, scaleX: 1.08, svgOrigin: "520 1700" }, { scaleY: 1, scaleX: 1, duration: 0.45, ease: "back.out(2.5)", immediateRender: false }, 7.8);
+  tl.to("#m5b", { scaleY: 1.022, scaleX: 0.989, svgOrigin: "520 1700", duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 17 }, 8.3);
+  tl.fromTo("#s5st1", { scale: 0, opacity: 0, svgOrigin: "640 140" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 9.4);
+  tl.fromTo("#s5st2", { scale: 0, opacity: 0, svgOrigin: "600 730" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 10.7);
+  tl.fromTo("#s5st3", { scale: 0, opacity: 0, svgOrigin: "600 850" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 14.3);
+  tl.to("#s5st2, #s5st3", { opacity: 0, y: 60, rotation: 8, duration: 0.35, ease: "power2.in" }, 17.5);
+  tl.fromTo("#s5pen", { opacity: 1, x: 400 }, { immediateRender: false, x: 0, duration: 0.5, ease: "back.out(1.6)" }, 17.6);
+  tl.fromTo("#s5st4", { scale: 0, opacity: 0, svgOrigin: "600 730" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.6)" }, 17.9);
+  tl.to("#m5a-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 2.4);tl.to("#m5a-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 5);tl.to("#m5b-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 10.8);tl.to("#m5b-eyes", { attr: { transform: "translate(0 -650) scale(1 0.08) translate(0 650)" }, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1 }, 15.3);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5"] = tl;
+  })();
+  </script>
+</template>

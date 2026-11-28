@@ -1,0 +1,192 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 400; font-display: block; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; font-family: Kanit, sans-serif; }
+    .clip { position: absolute; inset: 0; }
+    svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  </style>
+  <div data-hf-id="hf-overlay" id="root" data-composition-id="overlay" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-overlay-clip" id="overlay-clip" class="clip" data-start="0" data-duration="130" data-track-index="1">
+      <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <defs>
+  <linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7a"/><stop offset=".45" stop-color="#f2b38a"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+  <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8c0"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+  <linearGradient id="skyStorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26383f"/><stop offset="1" stop-color="#6f8a88"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6b8"/><stop offset=".45" stop-color="#1f8a8a"/><stop offset="1" stop-color="#0d3b4a"/></linearGradient>
+  <linearGradient id="deepWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6f78"/><stop offset="1" stop-color="#071f2a"/></linearGradient>
+  <linearGradient id="riverTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6b8"/><stop offset="1" stop-color="#1f8a8a"/></linearGradient>
+  <linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a35"/><stop offset="1" stop-color="#1e1510"/></linearGradient>
+  <linearGradient id="bodySilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8ef"/><stop offset="1" stop-color="#7f93a8"/></linearGradient>
+  <linearGradient id="bodyPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2bcff"/><stop offset="1" stop-color="#7a4ee0"/></linearGradient>
+  <linearGradient id="bodyRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa3ae"/><stop offset="1" stop-color="#d81f45"/></linearGradient>
+  <linearGradient id="bodyStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a999"/><stop offset="1" stop-color="#6f675d"/></linearGradient>
+  <radialGradient id="limeGlow"><stop offset="0" stop-color="#c8f04a" stop-opacity=".55"/><stop offset="1" stop-color="#c8f04a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="purpleGlow"><stop offset="0" stop-color="#9b6bff" stop-opacity=".6"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="redGlow"><stop offset="0" stop-color="#ff3d5a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3d5a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="plasma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a0c20"/><stop offset="1" stop-color="#b8324d"/></linearGradient>
+  <linearGradient id="mintRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f6ef"/><stop offset="1" stop-color="#a6dcc9"/></linearGradient>
+  <linearGradient id="violetRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170d29"/><stop offset="1" stop-color="#3a2160"/></linearGradient>
+  <linearGradient id="nightWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14263d"/><stop offset="1" stop-color="#2f5577"/></linearGradient>
+  <linearGradient id="bottleGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#4b2a8a"/></linearGradient>
+  <filter id="silhouette"><feColorMatrix type="matrix" values="0 0 0 0 0.61  0 0 0 0 0.42  0 0 0 0 1  0 0 0 1 0"/></filter>
+  <pattern id="dotsInk" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#12232e"/><circle cx="14" cy="14" r="3.2" fill="#12232e"/></pattern>
+  <pattern id="dotsPaper" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.5" fill="#f3ead8"/><circle cx="17" cy="17" r="3.5" fill="#f3ead8"/></pattern>
+  <pattern id="coreBands" width="36" height="96" patternUnits="userSpaceOnUse">
+    <rect width="36" height="96" fill="#c8f04a"/><rect y="0" width="36" height="22" fill="#a7c93a"/><rect y="48" width="36" height="12" fill="#8faf2c"/><rect y="74" width="36" height="8" fill="#e2ff8a"/></pattern>
+  <clipPath id="cliffClip"><path d="M520 520 L590 470 L650 500 L730 430 L820 470 L900 410 L990 450 L1080 420 L1080 1520 L560 1520 L620 1300 L540 1100 L600 900 L520 700 Z"/></clipPath>
+  <marker id="arrowLime" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c8f04a" stroke="#12232e" stroke-width="1"/></marker>
+  <marker id="arrowInk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#f3ead8" stroke="#12232e" stroke-width="1"/></marker>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+        <rect width="1080" height="1920" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply"/>
+  <g id="cap0" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">สารหนู เคยเป็นยาพิษ</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่ฉาวที่สุดในประวัติศาสตร์</text></g>
+  <g id="cap1" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แต่รู้ไหมครับว่า วันนี้</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">มันกลายเป็นยารักษามะเร็งเม็ดเลือดขาว</text></g>
+  <g id="cap2" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่รักษาหายได้จริง ๆ</text></g>
+  <g id="cap3" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ย้อนไปกว่า 2,000 ปี</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ตำรายาจีนโบราณ</text></g>
+  <g id="cap4" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ก็บันทึกการใช้แร่ที่มีสารหนู</text></g>
+  <g id="cap5" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">อย่างแร่เรียลการ์สีส้ม</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ไว้เป็นยาแล้ว</text></g>
+  <g id="cap6" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ใช้รักษาแผลและโรคอีกหลายอย่าง</text></g>
+  <g id="cap7" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ทั้งที่ยังไม่มีใครรู้</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ว่ามันออกฤทธิ์ยังไง</text></g>
+  <g id="cap8" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปี 1786 หมอชาวอังกฤษ</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ชื่อโทมัส ฟาวเลอร์</text></g>
+  <g id="cap9" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ทำยาน้ำผสมสารหนูออกมา</text></g>
+  <g id="cap10" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">คนใช้กันแก้สารพัดโรค</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">อยู่เป็นร้อยปี</text></g>
+  <g id="cap11" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปี 1865 มีหมอชาวเยอรมัน</text></g>
+  <g id="cap12" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ลองใช้มันกับผู้ป่วยมะเร็งเม็ดเลือดขาว</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เป็นครั้งแรก</text></g>
+  <g id="cap13" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">อาการดีขึ้น</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แต่ยังไม่หาย</text></g>
+  <g id="cap14" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แถมผลข้างเคียงก็เยอะ</text></g>
+  <g id="cap15" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ห้องแล็บของพอล เออร์ลิช</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่เยอรมนี</text></g>
+  <g id="cap16" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ทดลองสารประกอบสารหนู</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ไปหลายร้อยตัว</text></g>
+  <g id="cap17" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">จนปี 1909</text></g>
+  <g id="cap18" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เจอสารรหัส 606</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่ฆ่าเชื้อซิฟิลิสได้</text></g>
+  <g id="cap19" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปี 1910 มันออกขาย</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ในชื่อซัลวาร์ซาน</text></g>
+  <g id="cap20" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ยาเคมีบำบัดสมัยใหม่</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ตัวแรก ๆ ของโลก</text></g>
+  <g id="cap21" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ก่อนจะถูกเพนิซิลลิน</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แทนที่ในยุค 1940</text></g>
+  <g id="cap22" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ยุค 1970 ทีมแพทย์</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่เมืองฮาร์บิน ประเทศจีน</text></g>
+  <g id="cap23" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ได้สูตรยาที่มีสารหนู</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">มาลองกับผู้ป่วย</text></g>
+  <g id="cap24" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">และพบว่ามันได้ผลดีที่สุด</text></g>
+  <g id="cap25" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">กับมะเร็งเม็ดเลือดขาว</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ชนิดหนึ่งชื่อ APL</text></g>
+  <g id="cap26" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แต่มันได้ผลเพราะอะไร?</text></g>
+  <g id="cap27" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปี 1996 ทีมนักวิจัยที่เซี่ยงไฮ้</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เริ่มไขปริศนานี้</text></g>
+  <g id="cap28" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ในโรค APL เซลล์เม็ดเลือดขาว</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ติดอยู่ในร่างเด็ก โตไม่ได้</text></g>
+  <g id="cap29" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เพราะมีโปรตีนผิดปกติตัวหนึ่ง</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ล็อกมันไว้</text></g>
+  <g id="cap30" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">สารหนูเข้าไปจับโปรตีนตัวนั้น</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">จนมันถูกทำลาย</text></g>
+  <g id="cap31" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เซลล์ร้ายเลยโตต่อได้</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">หรือไม่ก็ตายไปเอง</text></g>
+  <g id="cap32" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปี 2000 องค์การอาหารและยาสหรัฐฯ</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">รับรองให้ใช้เป็นยา</text></g>
+  <g id="cap33" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ต่อมา เมื่อใช้คู่กับยา</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ที่ทำจากวิตามินเอ</text></g>
+  <g id="cap34" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ผู้ป่วยกลุ่มเสี่ยงต่ำถึงปานกลาง</text></g>
+  <g id="cap35" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">กว่า 9 ใน 10 คน</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ปลอดโรคต่อเนื่องหลายปี</text></g>
+  <g id="cap36" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">แล้วสรุป สารหนูเป็นยา</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">หรือยาพิษกันแน่?</text></g>
+  <g id="cap37" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">คำตอบคือ…</text></g>
+  <g id="cap38" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เป็นได้ทั้งสองอย่างครับ</text></g>
+  <g id="cap39" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ตัวสารไม่ได้เปลี่ยนเลย</text></g>
+  <g id="cap40" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">สิ่งที่เปลี่ยนคือความรู้</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ว่าจะใช้มันยังไง</text></g>
+  <g id="cap41" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ยานี้ใช้ในโรงพยาบาล</text></g>
+  <g id="cap42" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ภายใต้การดูแลของแพทย์</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">อย่างใกล้ชิดเท่านั้น</text></g>
+  <g id="cap43" opacity="0"><text x="540" y="1673" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">ห้ามหาสารหนูมาลองกินเอง</text><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">เด็ดขาดนะครับ</text></g>
+  <g id="cap44" opacity="0"><text x="540" y="1735" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="46" fill="#fff" opacity="1" stroke="#12232e" stroke-width="12" paint-order="stroke" stroke-linejoin="round">มันยังเป็นพิษเหมือนเดิม</text></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.4);
+  tl.to("#cap0", { opacity: 0, duration: 0.15 }, 3.9);
+  tl.fromTo("#cap1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 4);
+  tl.to("#cap1", { opacity: 0, duration: 0.15 }, 7.1);
+  tl.fromTo("#cap2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 7.3);
+  tl.to("#cap2", { opacity: 0, duration: 0.15 }, 9.3);
+  tl.fromTo("#cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 10.3);
+  tl.to("#cap3", { opacity: 0, duration: 0.15 }, 12.7);
+  tl.fromTo("#cap4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 12.8);
+  tl.to("#cap4", { opacity: 0, duration: 0.15 }, 14.8);
+  tl.fromTo("#cap5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 14.9);
+  tl.to("#cap5", { opacity: 0, duration: 0.15 }, 17.1);
+  tl.fromTo("#cap6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 17.2);
+  tl.to("#cap6", { opacity: 0, duration: 0.15 }, 19.3);
+  tl.fromTo("#cap7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 19.4);
+  tl.to("#cap7", { opacity: 0, duration: 0.15 }, 22.2);
+  tl.fromTo("#cap8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 22.9);
+  tl.to("#cap8", { opacity: 0, duration: 0.15 }, 26.2);
+  tl.fromTo("#cap9", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 26.3);
+  tl.to("#cap9", { opacity: 0, duration: 0.15 }, 28.2);
+  tl.fromTo("#cap10", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 28.3);
+  tl.to("#cap10", { opacity: 0, duration: 0.15 }, 31);
+  tl.fromTo("#cap11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 31.8);
+  tl.to("#cap11", { opacity: 0, duration: 0.15 }, 34);
+  tl.fromTo("#cap12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 34.1);
+  tl.to("#cap12", { opacity: 0, duration: 0.15 }, 36.6);
+  tl.fromTo("#cap13", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 36.8);
+  tl.to("#cap13", { opacity: 0, duration: 0.15 }, 39.1);
+  tl.fromTo("#cap14", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 39.3);
+  tl.to("#cap14", { opacity: 0, duration: 0.15 }, 40.6);
+  tl.fromTo("#cap15", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 41.7);
+  tl.to("#cap15", { opacity: 0, duration: 0.15 }, 43.5);
+  tl.fromTo("#cap16", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 43.6);
+  tl.to("#cap16", { opacity: 0, duration: 0.15 }, 46.1);
+  tl.fromTo("#cap17", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 46.2);
+  tl.to("#cap17", { opacity: 0, duration: 0.15 }, 47.6);
+  tl.fromTo("#cap18", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 47.8);
+  tl.to("#cap18", { opacity: 0, duration: 0.15 }, 51.4);
+  tl.fromTo("#cap19", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 51.5);
+  tl.to("#cap19", { opacity: 0, duration: 0.15 }, 54.9);
+  tl.fromTo("#cap20", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 55);
+  tl.to("#cap20", { opacity: 0, duration: 0.15 }, 58);
+  tl.fromTo("#cap21", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 58.1);
+  tl.to("#cap21", { opacity: 0, duration: 0.15 }, 60.6);
+  tl.fromTo("#cap22", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 61.5);
+  tl.to("#cap22", { opacity: 0, duration: 0.15 }, 65.1);
+  tl.fromTo("#cap23", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 65.3);
+  tl.to("#cap23", { opacity: 0, duration: 0.15 }, 67.5);
+  tl.fromTo("#cap24", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 67.7);
+  tl.to("#cap24", { opacity: 0, duration: 0.15 }, 69.4);
+  tl.fromTo("#cap25", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 69.6);
+  tl.to("#cap25", { opacity: 0, duration: 0.15 }, 73);
+  tl.fromTo("#cap26", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 73.2);
+  tl.to("#cap26", { opacity: 0, duration: 0.15 }, 75.1);
+  tl.fromTo("#cap27", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 75.3);
+  tl.to("#cap27", { opacity: 0, duration: 0.15 }, 79.6);
+  tl.fromTo("#cap28", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 79.8);
+  tl.to("#cap28", { opacity: 0, duration: 0.15 }, 83.8);
+  tl.fromTo("#cap29", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 84);
+  tl.to("#cap29", { opacity: 0, duration: 0.15 }, 86.8);
+  tl.fromTo("#cap30", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 86.9);
+  tl.to("#cap30", { opacity: 0, duration: 0.15 }, 90.1);
+  tl.fromTo("#cap31", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 90.3);
+  tl.to("#cap31", { opacity: 0, duration: 0.15 }, 93.3);
+  tl.fromTo("#cap32", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 93.5);
+  tl.to("#cap32", { opacity: 0, duration: 0.15 }, 97.6);
+  tl.fromTo("#cap33", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 97.8);
+  tl.to("#cap33", { opacity: 0, duration: 0.15 }, 100.1);
+  tl.fromTo("#cap34", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 100.3);
+  tl.to("#cap34", { opacity: 0, duration: 0.15 }, 102.4);
+  tl.fromTo("#cap35", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 102.6);
+  tl.to("#cap35", { opacity: 0, duration: 0.15 }, 106.3);
+  tl.fromTo("#cap36", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 106.4);
+  tl.to("#cap36", { opacity: 0, duration: 0.15 }, 110.1);
+  tl.fromTo("#cap37", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 110.3);
+  tl.to("#cap37", { opacity: 0, duration: 0.15 }, 111.4);
+  tl.fromTo("#cap38", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 111.6);
+  tl.to("#cap38", { opacity: 0, duration: 0.15 }, 113.3);
+  tl.fromTo("#cap39", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 113.4);
+  tl.to("#cap39", { opacity: 0, duration: 0.15 }, 114.8);
+  tl.fromTo("#cap40", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 115);
+  tl.to("#cap40", { opacity: 0, duration: 0.15 }, 118.3);
+  tl.fromTo("#cap41", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 118.5);
+  tl.to("#cap41", { opacity: 0, duration: 0.15 }, 120.3);
+  tl.fromTo("#cap42", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 120.4);
+  tl.to("#cap42", { opacity: 0, duration: 0.15 }, 123.1);
+  tl.fromTo("#cap43", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 123.3);
+  tl.to("#cap43", { opacity: 0, duration: 0.15 }, 126.1);
+  tl.fromTo("#cap44", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 126.3);
+  tl.to("#cap44", { opacity: 0, duration: 0.15 }, 128.4);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["overlay"] = tl;
+  })();
+  </script>
+</template>

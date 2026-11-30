@@ -1,0 +1,133 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 400; font-display: block; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+
+#root { position: absolute; inset: 0; overflow: hidden; font-family: Kanit, sans-serif; }
+.clip { position: absolute; inset: 0; }
+svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.hc { position: absolute; background: rgba(23,23,35,.92); border: 3px solid #68E8C8; border-radius: 20px; padding: 14px 26px 18px; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 9px; background: #68E8C8; color: #0F151C; font-weight: 600; font-size: 25px; line-height: 1; border-radius: 999px; padding: 6px 16px 8px; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #0F151C; }
+.big { font-weight: 700; font-size: 54px; line-height: 1.12; margin-top: 8px; }
+.big small { font-size: 32px; margin-left: 4px; }
+.sub { font-weight: 500; font-size: 26px; color: #C9CFDB; margin-top: 2px; }
+.m { color: #68E8C8; } .r { color: #E5484D; } .y { color: #F6CF45; } .b { color: #88B8F8; }
+.meter { height: 12px; border-radius: 6px; background: rgba(255,255,255,.14); margin-top: 10px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 6px; transform-origin: 0 50%; }
+.dayc { position: absolute; background: #F7F4EE; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; min-width: 230px; white-space: nowrap; }
+.dayc .top { height: 16px; background: #E5484D; }
+.dayc .dt { font-size: 25px; font-weight: 600; color: #E5484D; padding: 8px 24px 0; }
+.dayc .dn { font-size: 58px; font-weight: 800; color: #1B1D26; padding: 0 24px 12px; line-height: 1.08; }
+.rule { position: absolute; left: 50px; top: 196px; width: 640px; background: linear-gradient(135deg, #F2447A, #E9326C); border: 4px solid #fff; border-radius: 20px; padding: 18px 30px 22px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.35); opacity: 0; }
+.rule .pw { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #E9326C; font-weight: 600; font-size: 24px; border-radius: 999px; padding: 5px 16px 7px; }
+.rule .pw::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #E9326C; }
+.rule .h { font-size: 62px; font-weight: 800; line-height: 1.12; margin-top: 10px; }
+.rule .en { font-size: 20px; font-weight: 600; letter-spacing: 2px; opacity: .92; margin-top: 8px; }
+.stamp { position: absolute; border: 8px solid #2FBF71; color: #2FBF71; font-weight: 900; font-size: 92px; line-height: 1; padding: 10px 30px 18px; border-radius: 18px; background: rgba(255,255,255,.88); opacity: 0; }
+.paper { position: absolute; left: 54px; top: 200px; width: 972px; background: #F5F1EA; border-radius: 24px; box-shadow: 0 22px 50px rgba(0,0,0,.45); padding: 46px 46px 36px; color: #1B1D26; opacity: 0; }
+.paper .clipb { position: absolute; top: -18px; left: 396px; width: 180px; height: 36px; background: #3A3F4D; border-radius: 10px; }
+.paper .h { font-size: 48px; font-weight: 700; }
+.paper .s { font-size: 26px; font-weight: 500; color: #5A5F6B; margin-top: 4px; }
+.pbar { position: relative; height: 38px; border-radius: 19px; background: #DCD6CB; margin-top: 22px; overflow: hidden; }
+.pbar i { position: absolute; inset: 0; border-radius: 19px; background: linear-gradient(90deg, #3DDC84, #F6CF45 55%, #E5484D); transform-origin: 0 50%; }
+.pbar b { position: absolute; right: 20px; top: 0; font-size: 28px; font-weight: 700; line-height: 38px; }
+.tiles { display: flex; align-items: center; gap: 20px; margin-top: 30px; }
+.tile { flex: 1; background: #262A36; border-radius: 22px; color: #fff; text-align: center; padding: 22px 10px 26px; opacity: 0; }
+.tile.nv { background: #17172D; }
+.tile .t { font-size: 30px; font-weight: 600; }
+.tile .n { font-size: 94px; font-weight: 800; line-height: 1.05; }
+.tile .u { font-size: 26px; font-weight: 500; color: #C9CFDB; }
+.vs { font-size: 56px; font-weight: 800; color: #E5484D; opacity: 0; }
+.paper .sum { font-size: 31px; font-weight: 700; margin-top: 28px; opacity: 0; }
+.paper .src, .print .src { font-size: 20px; font-weight: 500; letter-spacing: 1.5px; color: #8A8F9A; margin-top: 10px; opacity: 0; }
+.print { position: absolute; left: 54px; top: 200px; width: 972px; background-color: #10386A; background-image: linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px); background-size: 44px 44px; border: 3px solid rgba(160,200,255,.55); border-radius: 22px; box-shadow: 0 22px 50px rgba(0,0,0,.45); padding: 40px 46px 34px; color: #fff; opacity: 0; }
+.print .h { font-size: 46px; font-weight: 700; }
+.print .l { font-size: 33px; font-weight: 600; margin-top: 6px; }
+.print .src { color: #8FA8CC; }
+.role { position: absolute; left: 40px; top: 190px; }
+.endk { position: absolute; left: 0; width: 1080px; text-align: center; color: #fff; opacity: 0; }
+.chips { position: absolute; left: 0; width: 1080px; top: 760px; display: flex; justify-content: center; gap: 18px; }
+.chip { font-size: 40px; font-weight: 700; color: #fff; padding: 8px 30px 12px; border-radius: 999px; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+
+#root { background: #10131C; }
+  </style>
+  <div data-hf-id="hf-drawer" id="root" data-composition-id="drawer" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-drawer-clip" id="drawer-clip" class="clip" data-start="0" data-duration="2.15" data-track-index="1">
+      <svg data-hf-id="hf-d9e5" class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><defs data-hf-id="hf-mh0t">
+  <linearGradient data-hf-id="hf-nl4u" id="drawerskin" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-5iu1" offset="0" stop-color="#F7D5B5" stop-opacity="1"/><stop data-hf-id="hf-3u55" offset="0.6" stop-color="#EDC09B" stop-opacity="1"/><stop data-hf-id="hf-9ugn" offset="1" stop-color="#DCA781" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ah2h" id="drawerhair" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-k1ch" offset="0" stop-color="#3A3F4D" stop-opacity="1"/><stop data-hf-id="hf-511d" offset="1" stop-color="#15171E" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-hk3v" id="drawerhairB" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-659y" offset="0" stop-color="#6B4A36" stop-opacity="1"/><stop data-hf-id="hf-n73z" offset="1" stop-color="#3B271C" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ory2" id="drawerhairG" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-2yfo" offset="0" stop-color="#A6A8B0" stop-opacity="1"/><stop data-hf-id="hf-l2ko" offset="1" stop-color="#6D7079" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-twhb" id="drawerhood" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-rhi6" offset="0" stop-color="#F0BA4C" stop-opacity="1"/><stop data-hf-id="hf-148t" offset="0.55" stop-color="#E3A63C" stop-opacity="1"/><stop data-hf-id="hf-lk4v" offset="1" stop-color="#BE8427" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-mwfj" id="drawerteal" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-jfsn" offset="0" stop-color="#3FA597" stop-opacity="1"/><stop data-hf-id="hf-a7jj" offset="1" stop-color="#2A7A70" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ppp4" id="drawerrose" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-l0ot" offset="0" stop-color="#E58A9C" stop-opacity="1"/><stop data-hf-id="hf-20ho" offset="1" stop-color="#BF6276" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-wkb0" id="drawernavyTop" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-gkym" offset="0" stop-color="#4D5C86" stop-opacity="1"/><stop data-hf-id="hf-i5jh" offset="1" stop-color="#333F63" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-z6wv" id="drawermomTop" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-11lr" offset="0" stop-color="#7E9DD2" stop-opacity="1"/><stop data-hf-id="hf-trwv" offset="1" stop-color="#5674AE" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-u56p" id="drawerapron" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-7k46" offset="0" stop-color="#F6B4C1" stop-opacity="1"/><stop data-hf-id="hf-r3ei" offset="1" stop-color="#E58FA2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-3u28" id="drawerjeans" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-3sop" offset="0" stop-color="#3B4A6C" stop-opacity="1"/><stop data-hf-id="hf-uvl3" offset="1" stop-color="#263050" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-bhes" id="drawershoe" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-qeos" offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop data-hf-id="hf-78gv" offset="1" stop-color="#D9D4CB" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-bn4f" id="drawerwallNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-42nx" offset="0" stop-color="#34416A" stop-opacity="1"/><stop data-hf-id="hf-cnpd" offset="1" stop-color="#222B48" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ft1k" id="drawerwallNight7" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-com3" offset="0" stop-color="#241F33" stop-opacity="1"/><stop data-hf-id="hf-igxb" offset="1" stop-color="#130F1C" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-mj4b" id="drawerwallDay" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-sawy" offset="0" stop-color="#F1E7DA" stop-opacity="1"/><stop data-hf-id="hf-10di" offset="1" stop-color="#DCCBB7" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-7sfc" id="drawerwallDay3" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-5mm1" offset="0" stop-color="#DAD9D3" stop-opacity="1"/><stop data-hf-id="hf-gt5g" offset="1" stop-color="#BDBBB3" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-gvo0" id="drawerwallLib" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-7nvv" offset="0" stop-color="#D5DEE2" stop-opacity="1"/><stop data-hf-id="hf-ko3x" offset="1" stop-color="#B5C2C9" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-lui4" id="drawerwallHall" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-4d89" offset="0" stop-color="#F4F1EA" stop-opacity="1"/><stop data-hf-id="hf-emdc" offset="1" stop-color="#DED8CC" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ij24" id="drawerwallHome" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-3vm6" offset="0" stop-color="#F0DCC6" stop-opacity="1"/><stop data-hf-id="hf-gutu" offset="1" stop-color="#D8BDA0" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-45lt" id="drawerfloorNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-lhfu" offset="0" stop-color="#2B2534" stop-opacity="1"/><stop data-hf-id="hf-al26" offset="1" stop-color="#16121B" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-v3jc" id="drawerfloorWood" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-nuxv" offset="0" stop-color="#B48D69" stop-opacity="1"/><stop data-hf-id="hf-dm5p" offset="1" stop-color="#8B6646" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-7c2y" id="drawerfloorHall" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-431u" offset="0" stop-color="#D6CEC1" stop-opacity="1"/><stop data-hf-id="hf-dhxc" offset="1" stop-color="#BDB2A2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ugvd" id="drawerwinNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-49gb" offset="0" stop-color="#0F1B33" stop-opacity="1"/><stop data-hf-id="hf-dfm4" offset="1" stop-color="#2C4A72" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-s3ul" id="drawerwinDay" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-1rh1" offset="0" stop-color="#A9D3EE" stop-opacity="1"/><stop data-hf-id="hf-sbyx" offset="1" stop-color="#E6F2F7" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-alu7" id="drawerwinMorning" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-8v7m" offset="0" stop-color="#FFD9A8" stop-opacity="1"/><stop data-hf-id="hf-r20b" offset="1" stop-color="#FBF1E2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-a85w" id="drawerwinDusk" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-a4gn" offset="0" stop-color="#5B4C8C" stop-opacity="1"/><stop data-hf-id="hf-0xr5" offset="0.6" stop-color="#E58A7A" stop-opacity="1"/><stop data-hf-id="hf-ajb5" offset="1" stop-color="#F6C38B" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-twox" id="drawerdeskTop" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-ugio" offset="0" stop-color="#D2A57A" stop-opacity="1"/><stop data-hf-id="hf-99i8" offset="1" stop-color="#B58660" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-v7ku" id="drawerwood" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-vrco" offset="0" stop-color="#A27552" stop-opacity="1"/><stop data-hf-id="hf-t81w" offset="1" stop-color="#7C563A" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-lish" id="drawerwoodDk" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-ougv" offset="0" stop-color="#7E583C" stop-opacity="1"/><stop data-hf-id="hf-qpn7" offset="1" stop-color="#5B3D28" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-zjx3" id="drawerpaper" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-fdtb" offset="0" stop-color="#FAF7F1" stop-opacity="1"/><stop data-hf-id="hf-14b4" offset="1" stop-color="#ECE6DB" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-jl00" id="drawerblanket" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-zbz4" offset="0" stop-color="#4F6FB0" stop-opacity="1"/><stop data-hf-id="hf-ty4l" offset="1" stop-color="#344C86" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-3bj1" id="drawerphone" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-lja8" offset="0" stop-color="#2A2E39" stop-opacity="1"/><stop data-hf-id="hf-ntr2" offset="1" stop-color="#14161D" stop-opacity="1"/></linearGradient>
+  <radialGradient data-hf-id="hf-n8y9" id="drawerlampGlow"><stop data-hf-id="hf-0mqx" offset="0" stop-color="#FFD27A" stop-opacity="0.55"/><stop data-hf-id="hf-uqsu" offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-wzma" id="drawerredGlow"><stop data-hf-id="hf-vj4l" offset="0" stop-color="#FF3B4E" stop-opacity="0.55"/><stop data-hf-id="hf-cwaa" offset="1" stop-color="#FF3B4E" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-0dk3" id="drawerscreenGlow"><stop data-hf-id="hf-2htw" offset="0" stop-color="#A8DAFF" stop-opacity="0.5"/><stop data-hf-id="hf-8kde" offset="1" stop-color="#A8DAFF" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-07j1" id="drawersunGlow"><stop data-hf-id="hf-5eod" offset="0" stop-color="#FFE3B0" stop-opacity="0.55"/><stop data-hf-id="hf-b8ju" offset="1" stop-color="#FFE3B0" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-bf2v" id="drawermintGlow"><stop data-hf-id="hf-6v4s" offset="0" stop-color="#68E8C8" stop-opacity="0.45"/><stop data-hf-id="hf-4ov8" offset="1" stop-color="#68E8C8" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-6tx6" id="drawervig" cx=".5" cy=".45" r=".75"><stop data-hf-id="hf-na1d" offset=".55" stop-color="#000" stop-opacity="0"/><stop data-hf-id="hf-rxn6" offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <filter data-hf-id="hf-ijqt" id="drawerb4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-9nt6" stdDeviation="4"/></filter>
+  <filter data-hf-id="hf-3c0m" id="drawerb10" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-vnhx" stdDeviation="10"/></filter>
+  <filter data-hf-id="hf-2uvu" id="drawerbAnim" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-6ybs" id="drawerbAnimS" stdDeviation="0.01"/></filter>
+  <filter data-hf-id="hf-yh1v" id="drawersoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur data-hf-id="hf-47wd" stdDeviation="18"/></filter>
+  <pattern data-hf-id="hf-x2gt" id="drawergrid" width="44" height="44" patternUnits="userSpaceOnUse"><path data-hf-id="hf-nc2q" d="M44 0 H0 V44" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/></pattern>
+</defs><rect data-hf-id="hf-dxiz" x="0" y="0" width="1080" height="1920" rx="0" fill="#2A2230" />
+      <g data-hf-id="hf-uq0k" id="drbox"><rect data-hf-id="hf-vscw" x="200" y="640" width="680" height="760" rx="10" fill="#3A2A1F" /><rect data-hf-id="hf-5p3w" x="230" y="670" width="620" height="700" rx="6" fill="#2B1F17" /><rect data-hf-id="hf-iyq6" x="230" y="670" width="620" height="30" rx="0" fill="#000" opacity=".25"/>
+        <rect data-hf-id="hf-yq1e" x="250" y="1180" width="140" height="90" rx="6" fill="#C9C2B4" /><rect data-hf-id="hf-korz" x="700" y="1160" width="120" height="160" rx="6" fill="#E5484D" opacity=".8"/>
+        <g data-hf-id="hf-e5p1" transform="translate(540 1000)"><g data-hf-id="hf-5oax" id="drph"><rect data-hf-id="hf-170x" x="-100" y="-200" width="200" height="400" rx="34" fill="url(#drawerphone)" /><rect data-hf-id="hf-i23b" x="-88" y="-188" width="176" height="376" rx="26" fill="#1E2433" /><rect data-hf-id="hf-0zd8" x="-86" y="-120" width="172" height="60" rx="12" fill="#2C3550" /><g data-hf-id="hf-75cp"  transform="translate(70 -170)"><circle data-hf-id="hf-zwdm" r="26" fill="#E5484D"/><circle data-hf-id="hf-gtwq" r="26" fill="none" stroke="#fff" stroke-width="3.6400000000000006"/><text data-hf-id="hf-zia7" x="0" y="9.36" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="800" font-size="26" fill="#fff">52</text></g></g></g>
+        <rect data-hf-id="hf-ac8o" x="170" y="1380" width="740" height="230" rx="14" fill="url(#drawerwoodDk)" /><rect data-hf-id="hf-wrek" x="470" y="1470" width="140" height="26" rx="13" fill="#D9C9A8" /></g>
+      <g data-hf-id="hf-mj61" transform="translate(540 1000)"><g data-hf-id="hf-d8ta" id="drhand"><path data-hf-id="hf-i81w" d="M-120 -560 L-110 -150 Q-100 -110 -60 -120 L60 -130 Q100 -140 104 -180 L120 -560Z" fill="url(#drawerskin)"/><rect data-hf-id="hf-xbug" x="-70" y="-200" width="44" height="120" rx="22" fill="url(#drawerskin)"/><rect data-hf-id="hf-f2z1" x="-20" y="-200" width="44" height="120" rx="22" fill="url(#drawerskin)"/><rect data-hf-id="hf-tyft" x="30" y="-200" width="44" height="120" rx="22" fill="url(#drawerskin)"/></g></g>
+      <rect data-hf-id="hf-rm8w" x="0" y="0" width="1080" height="660" rx="0" fill="url(#drawerdeskTop)" /><rect data-hf-id="hf-jtu0" x="0" y="640" width="1080" height="26" rx="0" fill="#8E6A4A" /><rect data-hf-id="hf-c1pw" x="0" y="660" width="1080" height="20" rx="0" fill="#000" opacity=".25"/>
+      <path data-hf-id="hf-zwe4" d="M120 330 L300 308 L480 330 L470 370 L300 350 L130 370Z" fill="#FBF8F1"/><path data-hf-id="hf-8zlw" d="M300 308 L300 350" stroke="#D5CBB9" stroke-width="3"/>
+  <path data-hf-id="hf-25ix" d="M144 328 L280 312" stroke="#C9D0DC" stroke-width="3"/><path data-hf-id="hf-sfmo" d="M320 312 L456 328" stroke="#C9D0DC" stroke-width="3"/><path data-hf-id="hf-5pu1" d="M144 336 L280 324" stroke="#C9D0DC" stroke-width="3"/><path data-hf-id="hf-fjic" d="M320 324 L456 336" stroke="#C9D0DC" stroke-width="3"/><path data-hf-id="hf-bhhd" d="M144 344 L280 336" stroke="#C9D0DC" stroke-width="3"/><path data-hf-id="hf-aw6k" d="M320 336 L456 344" stroke="#C9D0DC" stroke-width="3"/>
+      <g data-hf-id="hf-wv78" id="drlock" opacity="0"><g data-hf-id="hf-5nld"  transform="translate(540 990) scale(2.2)"><path data-hf-id="hf-u394" d="M-22 -10 L-22 -34 Q-22 -60 0 -60 Q22 -60 22 -34 L22 -10" stroke="#B9BFCB" stroke-width="10" fill="none"/><rect data-hf-id="hf-f0xy" x="-34" y="-14" width="68" height="56" rx="10" fill="#F0B83C" /><circle data-hf-id="hf-i166" cx="0" cy="8" r="8" fill="#7A5A14"/><rect data-hf-id="hf-4w5b" x="-3" y="10" width="6" height="16" rx="2" fill="#7A5A14" /></g></g>
+      <g data-hf-id="hf-lizv" id="drfx" opacity="0"><g data-hf-id="hf-odcu" transform="translate(760 860) rotate(8)"><text data-hf-id="hf-a0sg" x="0" y="0" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="900" font-size="110" fill="#F6CF45" stroke="#fff" stroke-width="17.6" paint-order="stroke" stroke-linejoin="round">แกร๊ก!</text></g></g><rect data-hf-id="hf-l2sy" width="1080" height="1920" fill="url(#drawervig)" data-layout-allow-occlusion/></svg>
+      
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#drph", { y: -560 }, { y: 0, duration: 0.5, ease: "power2.out" }, 0);
+tl.fromTo("#drhand", { y: -560 }, { y: 0, duration: 0.5, ease: "power2.out" }, 0);
+tl.to("#drhand", { y: -900, duration: 0.35, ease: "power2.in" }, 0.55);
+tl.to("#drbox", { y: -560, duration: 0.32, ease: "power3.in" }, 0.85);
+tl.fromTo("#drbox", { x: 0 }, { keyframes: [{ x: -6 }, { x: 4.800000000000001 }, { x: -3 }, { x: 1.7999999999999998 }, { x: 0 }], duration: 0.32, ease: "none", immediateRender: false }, 1.18);
+tl.fromTo("#drlock", { opacity: 0, scale: 1.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.6)" }, 1.3);
+tl.fromTo("#drfx", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.6)" }, 1.35);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["drawer"] = tl;
+  })();
+  </script>
+</template>

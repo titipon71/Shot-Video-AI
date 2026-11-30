@@ -1,0 +1,143 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 400; font-display: block; src: url("assets/fonts/Kanit-Regular.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+
+#root { position: absolute; inset: 0; overflow: hidden; font-family: Kanit, sans-serif; }
+.clip { position: absolute; inset: 0; }
+svg.scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.hc { position: absolute; background: rgba(23,23,35,.92); border: 3px solid #68E8C8; border-radius: 20px; padding: 14px 26px 18px; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 9px; background: #68E8C8; color: #0F151C; font-weight: 600; font-size: 25px; line-height: 1; border-radius: 999px; padding: 6px 16px 8px; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #0F151C; }
+.big { font-weight: 700; font-size: 54px; line-height: 1.12; margin-top: 8px; }
+.big small { font-size: 32px; margin-left: 4px; }
+.sub { font-weight: 500; font-size: 26px; color: #C9CFDB; margin-top: 2px; }
+.m { color: #68E8C8; } .r { color: #E5484D; } .y { color: #F6CF45; } .b { color: #88B8F8; }
+.meter { height: 12px; border-radius: 6px; background: rgba(255,255,255,.14); margin-top: 10px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 6px; transform-origin: 0 50%; }
+.dayc { position: absolute; background: #F7F4EE; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; min-width: 230px; white-space: nowrap; }
+.dayc .top { height: 16px; background: #E5484D; }
+.dayc .dt { font-size: 25px; font-weight: 600; color: #E5484D; padding: 8px 24px 0; }
+.dayc .dn { font-size: 58px; font-weight: 800; color: #1B1D26; padding: 0 24px 12px; line-height: 1.08; }
+.rule { position: absolute; left: 50px; top: 196px; width: 640px; background: linear-gradient(135deg, #F2447A, #E9326C); border: 4px solid #fff; border-radius: 20px; padding: 18px 30px 22px; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.35); opacity: 0; }
+.rule .pw { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #E9326C; font-weight: 600; font-size: 24px; border-radius: 999px; padding: 5px 16px 7px; }
+.rule .pw::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #E9326C; }
+.rule .h { font-size: 62px; font-weight: 800; line-height: 1.12; margin-top: 10px; }
+.rule .en { font-size: 20px; font-weight: 600; letter-spacing: 2px; opacity: .92; margin-top: 8px; }
+.stamp { position: absolute; border: 8px solid #2FBF71; color: #2FBF71; font-weight: 900; font-size: 92px; line-height: 1; padding: 10px 30px 18px; border-radius: 18px; background: rgba(255,255,255,.88); opacity: 0; }
+.paper { position: absolute; left: 54px; top: 200px; width: 972px; background: #F5F1EA; border-radius: 24px; box-shadow: 0 22px 50px rgba(0,0,0,.45); padding: 46px 46px 36px; color: #1B1D26; opacity: 0; }
+.paper .clipb { position: absolute; top: -18px; left: 396px; width: 180px; height: 36px; background: #3A3F4D; border-radius: 10px; }
+.paper .h { font-size: 48px; font-weight: 700; }
+.paper .s { font-size: 26px; font-weight: 500; color: #5A5F6B; margin-top: 4px; }
+.pbar { position: relative; height: 38px; border-radius: 19px; background: #DCD6CB; margin-top: 22px; overflow: hidden; }
+.pbar i { position: absolute; inset: 0; border-radius: 19px; background: linear-gradient(90deg, #3DDC84, #F6CF45 55%, #E5484D); transform-origin: 0 50%; }
+.pbar b { position: absolute; right: 20px; top: 0; font-size: 28px; font-weight: 700; line-height: 38px; }
+.tiles { display: flex; align-items: center; gap: 20px; margin-top: 30px; }
+.tile { flex: 1; background: #262A36; border-radius: 22px; color: #fff; text-align: center; padding: 22px 10px 26px; opacity: 0; }
+.tile.nv { background: #17172D; }
+.tile .t { font-size: 30px; font-weight: 600; }
+.tile .n { font-size: 94px; font-weight: 800; line-height: 1.05; }
+.tile .u { font-size: 26px; font-weight: 500; color: #C9CFDB; }
+.vs { font-size: 56px; font-weight: 800; color: #E5484D; opacity: 0; }
+.paper .sum { font-size: 31px; font-weight: 700; margin-top: 28px; opacity: 0; }
+.paper .src, .print .src { font-size: 20px; font-weight: 500; letter-spacing: 1.5px; color: #8A8F9A; margin-top: 10px; opacity: 0; }
+.print { position: absolute; left: 54px; top: 200px; width: 972px; background-color: #10386A; background-image: linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px); background-size: 44px 44px; border: 3px solid rgba(160,200,255,.55); border-radius: 22px; box-shadow: 0 22px 50px rgba(0,0,0,.45); padding: 40px 46px 34px; color: #fff; opacity: 0; }
+.print .h { font-size: 46px; font-weight: 700; }
+.print .l { font-size: 33px; font-weight: 600; margin-top: 6px; }
+.print .src { color: #8FA8CC; }
+.role { position: absolute; left: 40px; top: 190px; }
+.endk { position: absolute; left: 0; width: 1080px; text-align: center; color: #fff; opacity: 0; }
+.chips { position: absolute; left: 0; width: 1080px; top: 760px; display: flex; justify-content: center; gap: 18px; }
+.chip { font-size: 40px; font-weight: 700; color: #fff; padding: 8px 30px 12px; border-radius: 999px; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+
+#root { background: #10131C; }
+  </style>
+  <div data-hf-id="hf-mom" id="root" data-composition-id="mom" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-mom-clip" id="mom-clip" class="clip" data-start="0" data-duration="2.45" data-track-index="1">
+      <svg data-hf-id="hf-d9e5" class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920"><defs data-hf-id="hf-mh0t">
+  <linearGradient data-hf-id="hf-8s9e" id="momskin" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-5iu1" offset="0" stop-color="#F7D5B5" stop-opacity="1"/><stop data-hf-id="hf-3u55" offset="0.6" stop-color="#EDC09B" stop-opacity="1"/><stop data-hf-id="hf-9ugn" offset="1" stop-color="#DCA781" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-9skl" id="momhair" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-k1ch" offset="0" stop-color="#3A3F4D" stop-opacity="1"/><stop data-hf-id="hf-511d" offset="1" stop-color="#15171E" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ssm7" id="momhairB" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-659y" offset="0" stop-color="#6B4A36" stop-opacity="1"/><stop data-hf-id="hf-n73z" offset="1" stop-color="#3B271C" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-2a3q" id="momhairG" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-2yfo" offset="0" stop-color="#A6A8B0" stop-opacity="1"/><stop data-hf-id="hf-l2ko" offset="1" stop-color="#6D7079" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-6jj7" id="momhood" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-rhi6" offset="0" stop-color="#F0BA4C" stop-opacity="1"/><stop data-hf-id="hf-148t" offset="0.55" stop-color="#E3A63C" stop-opacity="1"/><stop data-hf-id="hf-lk4v" offset="1" stop-color="#BE8427" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-vbk3" id="momteal" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-jfsn" offset="0" stop-color="#3FA597" stop-opacity="1"/><stop data-hf-id="hf-a7jj" offset="1" stop-color="#2A7A70" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-lwpg" id="momrose" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-l0ot" offset="0" stop-color="#E58A9C" stop-opacity="1"/><stop data-hf-id="hf-20ho" offset="1" stop-color="#BF6276" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-04qo" id="momnavyTop" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-gkym" offset="0" stop-color="#4D5C86" stop-opacity="1"/><stop data-hf-id="hf-i5jh" offset="1" stop-color="#333F63" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-phb7" id="mommomTop" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-11lr" offset="0" stop-color="#7E9DD2" stop-opacity="1"/><stop data-hf-id="hf-trwv" offset="1" stop-color="#5674AE" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-rlkl" id="momapron" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-7k46" offset="0" stop-color="#F6B4C1" stop-opacity="1"/><stop data-hf-id="hf-r3ei" offset="1" stop-color="#E58FA2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-87xg" id="momjeans" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-3sop" offset="0" stop-color="#3B4A6C" stop-opacity="1"/><stop data-hf-id="hf-uvl3" offset="1" stop-color="#263050" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-4f3k" id="momshoe" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-qeos" offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop data-hf-id="hf-78gv" offset="1" stop-color="#D9D4CB" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-p1gj" id="momwallNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-42nx" offset="0" stop-color="#34416A" stop-opacity="1"/><stop data-hf-id="hf-cnpd" offset="1" stop-color="#222B48" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-wqx8" id="momwallNight7" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-com3" offset="0" stop-color="#241F33" stop-opacity="1"/><stop data-hf-id="hf-igxb" offset="1" stop-color="#130F1C" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-nq4v" id="momwallDay" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-sawy" offset="0" stop-color="#F1E7DA" stop-opacity="1"/><stop data-hf-id="hf-10di" offset="1" stop-color="#DCCBB7" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-d59g" id="momwallDay3" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-5mm1" offset="0" stop-color="#DAD9D3" stop-opacity="1"/><stop data-hf-id="hf-gt5g" offset="1" stop-color="#BDBBB3" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-9hp0" id="momwallLib" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-7nvv" offset="0" stop-color="#D5DEE2" stop-opacity="1"/><stop data-hf-id="hf-ko3x" offset="1" stop-color="#B5C2C9" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-41uo" id="momwallHall" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-4d89" offset="0" stop-color="#F4F1EA" stop-opacity="1"/><stop data-hf-id="hf-emdc" offset="1" stop-color="#DED8CC" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-08ig" id="momwallHome" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-3vm6" offset="0" stop-color="#F0DCC6" stop-opacity="1"/><stop data-hf-id="hf-gutu" offset="1" stop-color="#D8BDA0" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-ia8l" id="momfloorNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-lhfu" offset="0" stop-color="#2B2534" stop-opacity="1"/><stop data-hf-id="hf-al26" offset="1" stop-color="#16121B" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-f30s" id="momfloorWood" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-nuxv" offset="0" stop-color="#B48D69" stop-opacity="1"/><stop data-hf-id="hf-dm5p" offset="1" stop-color="#8B6646" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-u9j2" id="momfloorHall" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-431u" offset="0" stop-color="#D6CEC1" stop-opacity="1"/><stop data-hf-id="hf-dhxc" offset="1" stop-color="#BDB2A2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-c3dp" id="momwinNight" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-49gb" offset="0" stop-color="#0F1B33" stop-opacity="1"/><stop data-hf-id="hf-dfm4" offset="1" stop-color="#2C4A72" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-nv4x" id="momwinDay" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-1rh1" offset="0" stop-color="#A9D3EE" stop-opacity="1"/><stop data-hf-id="hf-sbyx" offset="1" stop-color="#E6F2F7" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-xptf" id="momwinMorning" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-8v7m" offset="0" stop-color="#FFD9A8" stop-opacity="1"/><stop data-hf-id="hf-r20b" offset="1" stop-color="#FBF1E2" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-x32g" id="momwinDusk" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-a4gn" offset="0" stop-color="#5B4C8C" stop-opacity="1"/><stop data-hf-id="hf-0xr5" offset="0.6" stop-color="#E58A7A" stop-opacity="1"/><stop data-hf-id="hf-ajb5" offset="1" stop-color="#F6C38B" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-bq51" id="momdeskTop" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-ugio" offset="0" stop-color="#D2A57A" stop-opacity="1"/><stop data-hf-id="hf-99i8" offset="1" stop-color="#B58660" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-04oa" id="momwood" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-vrco" offset="0" stop-color="#A27552" stop-opacity="1"/><stop data-hf-id="hf-t81w" offset="1" stop-color="#7C563A" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-g9cl" id="momwoodDk" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-ougv" offset="0" stop-color="#7E583C" stop-opacity="1"/><stop data-hf-id="hf-qpn7" offset="1" stop-color="#5B3D28" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-cjxf" id="mompaper" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-fdtb" offset="0" stop-color="#FAF7F1" stop-opacity="1"/><stop data-hf-id="hf-14b4" offset="1" stop-color="#ECE6DB" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-pzyc" id="momblanket" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-zbz4" offset="0" stop-color="#4F6FB0" stop-opacity="1"/><stop data-hf-id="hf-ty4l" offset="1" stop-color="#344C86" stop-opacity="1"/></linearGradient>
+  <linearGradient data-hf-id="hf-eyh5" id="momphone" x1="0" y1="0" x2="1" y2="0"><stop data-hf-id="hf-lja8" offset="0" stop-color="#2A2E39" stop-opacity="1"/><stop data-hf-id="hf-ntr2" offset="1" stop-color="#14161D" stop-opacity="1"/></linearGradient>
+  <radialGradient data-hf-id="hf-8lop" id="momlampGlow"><stop data-hf-id="hf-0mqx" offset="0" stop-color="#FFD27A" stop-opacity="0.55"/><stop data-hf-id="hf-uqsu" offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-vaii" id="momredGlow"><stop data-hf-id="hf-vj4l" offset="0" stop-color="#FF3B4E" stop-opacity="0.55"/><stop data-hf-id="hf-cwaa" offset="1" stop-color="#FF3B4E" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-plwr" id="momscreenGlow"><stop data-hf-id="hf-2htw" offset="0" stop-color="#A8DAFF" stop-opacity="0.5"/><stop data-hf-id="hf-8kde" offset="1" stop-color="#A8DAFF" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-28gl" id="momsunGlow"><stop data-hf-id="hf-5eod" offset="0" stop-color="#FFE3B0" stop-opacity="0.55"/><stop data-hf-id="hf-b8ju" offset="1" stop-color="#FFE3B0" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-8gjj" id="mommintGlow"><stop data-hf-id="hf-6v4s" offset="0" stop-color="#68E8C8" stop-opacity="0.45"/><stop data-hf-id="hf-4ov8" offset="1" stop-color="#68E8C8" stop-opacity="0"/></radialGradient>
+  <radialGradient data-hf-id="hf-ma44" id="momvig" cx=".5" cy=".45" r=".75"><stop data-hf-id="hf-na1d" offset=".55" stop-color="#000" stop-opacity="0"/><stop data-hf-id="hf-rxn6" offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <filter data-hf-id="hf-unqj" id="momb4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-9nt6" stdDeviation="4"/></filter>
+  <filter data-hf-id="hf-9ouw" id="momb10" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-vnhx" stdDeviation="10"/></filter>
+  <filter data-hf-id="hf-b8e8" id="mombAnim" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur data-hf-id="hf-cq1k" id="mombAnimS" stdDeviation="0.01"/></filter>
+  <filter data-hf-id="hf-35j5" id="momsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur data-hf-id="hf-47wd" stdDeviation="18"/></filter>
+  <pattern data-hf-id="hf-rw17" id="momgrid" width="44" height="44" patternUnits="userSpaceOnUse"><path data-hf-id="hf-nc2q" d="M44 0 H0 V44" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/></pattern>
+</defs><g data-hf-id="hf-kdo3" filter="url(#momb10)"><rect data-hf-id="hf-aubr" x="0" y="0" width="1080" height="1920" rx="0" fill="url(#momwallHome)" /><rect data-hf-id="hf-str8" x="80" y="300" width="520" height="1500" rx="10" fill="#8A6448" /><rect data-hf-id="hf-b5wq" x="110" y="330" width="460" height="1470" rx="0" fill="#E8D4BC" />
+    <rect data-hf-id="hf-8v0x" x="700" y="420" width="180" height="230" rx="8" fill="#6E5240" /><rect data-hf-id="hf-mv78" x="716" y="436" width="148" height="198" rx="0" fill="#9EC3D8" /><rect data-hf-id="hf-dvk3" x="760" y="700" width="220" height="160" rx="8" fill="#6E5240" /><rect data-hf-id="hf-4cbj" x="776" y="716" width="188" height="128" rx="0" fill="#F2C9A0" /></g><rect data-hf-id="hf-go1a" id="modk" width="1080" height="1920" fill="#0B0D14" opacity="0.1" data-layout-allow-occlusion/>
+      <g data-hf-id="hf-oplu" id="mow"><g data-hf-id="hf-t7wq" transform="translate(540 3980) scale(3.2)"><g data-hf-id="hf-zl3h" id="moh"><path data-hf-id="hf-vyfe" d="M-84 -480 L-6 -480 L-12 -36 L-76 -36Z" fill="url(#momjeans)"/><path data-hf-id="hf-spm8" d="M84 -480 L6 -480 L12 -36 L76 -36Z" fill="url(#momjeans)"/>
+    <path data-hf-id="hf-rr0r" d="M-6 -480 L6 -480 L4 -300 L-4 -300Z" fill="#000" opacity=".18"/>
+    <path data-hf-id="hf-nqmw" d="M-82 -40 Q-86 -4 -62 0 L-12 0 Q-4 -6 -10 -40Z" fill="url(#momshoe)"/><path data-hf-id="hf-jmdu" d="M82 -40 Q86 -4 62 0 L12 0 Q4 -6 10 -40Z" fill="url(#momshoe)"/>
+    <path data-hf-id="hf-225u" d="M-86 -6 L-8 -6 M86 -6 L8 -6" stroke="#B9B2A6" stroke-width="6"/><path data-hf-id="hf-qnvs" d="M-108 -792 Q-122 -786 -126 -758 L-116 -500 Q-114 -462 -82 -458 L82 -458 Q114 -462 116 -500 L126 -758 Q122 -786 108 -792 Q60 -810 0 -808 Q-60 -810 -108 -792Z" fill="url(#mommomTop)"/>
+    <path data-hf-id="hf-qh0r" d="M-116 -500 L116 -500 L114 -462 Q112 -455 102 -455 L-102 -455 Q-112 -455 -114 -462Z" fill="#46619A"/>
+    
+    <path data-hf-id="hf-roz8" d="M-74 -720 Q0 -700 74 -720 L80 -470 L-80 -470Z" fill="url(#momapron)"/><path data-hf-id="hf-rc6v" d="M-74 -720 Q-90 -770 -60 -800 M74 -720 Q90 -770 60 -800" stroke="#E58FA2" stroke-width="10" fill="none"/>
+    <rect data-hf-id="hf-9v64" x="-24" y="-846" width="48" height="58" rx="10" fill="#D9A07A"/>
+    <path data-hf-id="hf-8i80" d="M-40 -800 L0 -760 L40 -800" stroke="#46619A" stroke-width="10" fill="none"/>
+    <g data-hf-id="hf-lbve" transform="translate(0 -925)"><g data-hf-id="hf-do9h" class="moh-head"><circle data-hf-id="hf-zn4f" cx="0" cy="-104" r="42" fill="url(#momhairG)"/><circle data-hf-id="hf-2802" cx="-10" cy="-114" r="14" fill="#fff" opacity=".12"/><ellipse data-hf-id="hf-au1v" cx="-69" cy="8" rx="13" ry="20" fill="#D9A07A"/><ellipse data-hf-id="hf-ic8e" cx="69" cy="8" rx="13" ry="20" fill="#D9A07A"/><ellipse data-hf-id="hf-5vzk" cx="0" cy="0" rx="70" ry="84" fill="url(#momskin)"/><ellipse data-hf-id="hf-8s1c" cx="6" cy="64" rx="46" ry="16" fill="#D9A07A" opacity=".22"/><path data-hf-id="hf-9v81" d="M-78 16 Q-88 -74 0 -94 Q88 -74 78 16 Q72 -36 44 -54 Q0 -42 -44 -54 Q-72 -36 -78 16Z" fill="url(#momhairG)"/><path data-hf-id="hf-4o6o" d="M-50 -74 Q0 -92 50 -74" stroke="#fff" stroke-opacity=".18" stroke-width="7" fill="none"/><path data-hf-id="hf-veu1" d="M-44 -34 Q-30 -46 -14 -38" stroke="#5D606A" stroke-width="6.5" fill="none" stroke-linecap="round"/><path data-hf-id="hf-4220" d="M14 -38 Q30 -46 44 -34" stroke="#5D606A" stroke-width="6.5" fill="none" stroke-linecap="round"/><g data-hf-id="hf-phel" class="moh-eyes"><ellipse data-hf-id="hf-skes" cx="-28" cy="4" rx="14" ry="16" fill="#fff"/><g data-hf-id="hf-1w2u" class="moh-iris"><circle data-hf-id="hf-5dbc" cx="-28" cy="4" r="9.5" fill="#1B1D26"/><circle data-hf-id="hf-1ax9" cx="-25" cy="0" r="3.3" fill="#fff"/></g><path data-hf-id="hf-iz4x" d="M-43 5 Q-28 -18 -13 5 Z" fill="#D9A07A"/><path data-hf-id="hf-67vs" d="M-43 5 Q-28 0 -13 5" stroke="#3B2A24" stroke-width="3.5" fill="none"/><ellipse data-hf-id="hf-3xxz" cx="28" cy="4" rx="14" ry="16" fill="#fff"/><g data-hf-id="hf-q59m" class="moh-iris"><circle data-hf-id="hf-xg8p" cx="28" cy="4" r="9.5" fill="#1B1D26"/><circle data-hf-id="hf-uncn" cx="31" cy="0" r="3.3" fill="#fff"/></g><path data-hf-id="hf-pb0g" d="M13 5 Q28 -18 43 5 Z" fill="#D9A07A"/><path data-hf-id="hf-lyzz" d="M13 5 Q28 0 43 5" stroke="#3B2A24" stroke-width="3.5" fill="none"/></g><path data-hf-id="hf-tuoi" d="M3 20 Q-6 34 5 38" stroke="#D9A07A" stroke-width="4.5" fill="none" stroke-linecap="round"/><path data-hf-id="hf-562w" d="M-14 56 L14 56" stroke="#8A3B32" stroke-width="5" fill="none" stroke-linecap="round"/><circle data-hf-id="hf-7fjy" cx="-70" cy="30" r="6" fill="#F6CF45"/><circle data-hf-id="hf-2ovd" cx="70" cy="30" r="6" fill="#F6CF45"/></g></g><g data-hf-id="hf-2f62" class="armL" transform="translate(-112 -778) rotate(6.71)">
+    <rect data-hf-id="hf-1lk1" x="-26" y="-18" width="52" height="196" rx="26" fill="url(#mommomTop)"/>
+    <g data-hf-id="hf-u6x2" transform="translate(0 160) rotate(-6.27)">
+      <rect data-hf-id="hf-wovz" x="-23" y="-12" width="46" height="142" rx="23" fill="url(#mommomTop)"/>
+      <rect data-hf-id="hf-b2jj" x="-22" y="114" width="44" height="20" rx="9" fill="#46619A"/>
+      <ellipse data-hf-id="hf-0btj" cx="0" cy="154" rx="21" ry="25" fill="url(#momskin)"/><ellipse data-hf-id="hf-9v22" cx="-14" cy="148" rx="8" ry="13" fill="#D9A07A" opacity=".55"/>
+    </g></g><g data-hf-id="hf-i2yo" class="armR" transform="translate(112 -778) rotate(-6.71)">
+    <rect data-hf-id="hf-66id" x="-26" y="-18" width="52" height="196" rx="26" fill="url(#mommomTop)"/>
+    <g data-hf-id="hf-kuxj" transform="translate(0 160) rotate(6.27)">
+      <rect data-hf-id="hf-6fpb" x="-23" y="-12" width="46" height="142" rx="23" fill="url(#mommomTop)"/>
+      <rect data-hf-id="hf-s8pr" x="-22" y="114" width="44" height="20" rx="9" fill="#46619A"/>
+      <ellipse data-hf-id="hf-sd07" cx="0" cy="154" rx="21" ry="25" fill="url(#momskin)"/><ellipse data-hf-id="hf-0x0e" cx="-14" cy="148" rx="8" ry="13" fill="#D9A07A" opacity=".55"/>
+    </g></g></g></g></g><rect data-hf-id="hf-wlyw" width="1080" height="1920" fill="url(#momvig)" data-layout-allow-occlusion/></svg>
+      <div data-hf-id="hf-275n" class="hc role" data-layout-allow-occlusion id="mocard"><div data-hf-id="hf-dw8j" class="pill">แม่ · MOM</div><div data-hf-id="hf-ckv5" class="big">คุณแม่ปราณี</div><div data-hf-id="hf-gasy" class="sub">เห็นเหตุการณ์ทั้งหมด</div></div>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mow", { scale: 1, svgOrigin: "540 900" }, { scale: 1.04, svgOrigin: "540 900", duration: 2.45, ease: "none" }, 0);
+tl.fromTo("#mocard", { opacity: 0, scale: 0.9, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.9)" }, 0.1);
+tl.to(".moh-eyes", { scaleY: 0.08, transformOrigin: "50% 50%", duration: 0.06, ease: "power1.in", yoyo: true, repeat: 1 }, 1.3);
+tl.to(".moh-head", { rotation: -5, transformOrigin: "50% 90%", duration: 0.5, ease: "sine.inOut" }, 0.5);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["mom"] = tl;
+  })();
+  </script>
+</template>

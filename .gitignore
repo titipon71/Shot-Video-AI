@@ -1,6 +1,14 @@
 node_modules/
 .hyperframes/
 .cache/
+.thumbnails/
+.waveform-cache/
+renders/
+__pycache__/
+*.pyc
+
+# Regenerable audio mixes & voiceovers
+**/assets/audio/*.wav
 
 # Regenerable by `npm run video` (PNG frames ~4 GB, basemap MP4s ~300 MB per video)
 asia-regions-demo/assets/maps/**/frames-*/

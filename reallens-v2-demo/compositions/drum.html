@@ -1,0 +1,86 @@
+<template>
+  <style>
+
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+@font-face { font-family: "Looped TH"; font-weight: 100 900; font-stretch: 62% 100%; font-display: block; src: url("assets/fonts/NotoSansThaiLooped-VF.ttf") format("truetype"); }
+@font-face { font-family: "Hand TH"; font-weight: 400; font-display: block; src: url("assets/fonts/Itim-Regular.ttf") format("truetype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0B0710; --sk-head: Kanit, sans-serif; --sk-body: Kanit, sans-serif; --sk-digits: Kanit, sans-serif;
+  --sk-looped: "Looped TH", sans-serif; --sk-mono: "IBM Plex Mono", "Looped TH", monospace; --sk-type: "IBM Plex Mono", "Looped TH", monospace; }
+.clip { position: absolute; inset: 0; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.sk-vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 76% 80% at 50% 46%, rgba(4,0,6,0) 38%, rgba(4,0,6,.24) 68%, rgba(4,0,6,.5) 100%); }
+
+  </style>
+  <div data-hf-id="hf-drum" id="root" data-composition-id="drum" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-drum-clip" id="drum-clip" class="clip" data-start="0" data-duration="2.84" data-track-index="1">
+      <div class="cam" id="drum-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="-96 -54 2112 1188" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
+  <linearGradient id="drum-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9B793" stop-opacity="1"/><stop offset="0.55" stop-color="#DCA37F" stop-opacity="1"/><stop offset="1" stop-color="#C38463" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3348" stop-opacity="1"/><stop offset="0.5" stop-color="#1F1A28" stop-opacity="1"/><stop offset="1" stop-color="#120E18" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7480A2" stop-opacity="1"/><stop offset="1" stop-color="#4F5876" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-apron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#353A78" stop-opacity="1"/><stop offset="1" stop-color="#23264F" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2F44" stop-opacity="1"/><stop offset="1" stop-color="#1C1D2C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-wallShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1432" stop-opacity="1"/><stop offset="0.55" stop-color="#2A1F44" stop-opacity="1"/><stop offset="1" stop-color="#3A2644" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-floorShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C1F36" stop-opacity="1"/><stop offset="1" stop-color="#140D1A" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-washer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A7192" stop-opacity="1"/><stop offset="1" stop-color="#454B67" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-washerTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C83A2" stop-opacity="1"/><stop offset="1" stop-color="#5A6080" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E4EE" stop-opacity="1"/><stop offset="0.5" stop-color="#8E93AA" stop-opacity="1"/><stop offset="1" stop-color="#C9CCD8" stop-opacity="1"/></linearGradient>
+  <radialGradient id="drum-glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#3B3658" stop-opacity="1"/><stop offset="0.7" stop-color="#1C1830" stop-opacity="1"/><stop offset="1" stop-color="#0F0C1C" stop-opacity="1"/></radialGradient>
+  <linearGradient id="drum-counterTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A3036" stop-opacity="1"/><stop offset="1" stop-color="#4A1E25" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-counterFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E1820" stop-opacity="1"/><stop offset="1" stop-color="#1E0A10" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A1B22" stop-opacity="1"/><stop offset="1" stop-color="#2E0C12" stop-opacity="1"/></linearGradient>
+  <radialGradient id="drum-redGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF3B26" stop-opacity="0.62"/><stop offset="0.45" stop-color="#FF3B26" stop-opacity="0.217"/><stop offset="1" stop-color="#FF3B26" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-redSoft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8402C" stop-opacity="0.32"/><stop offset="0.45" stop-color="#E8402C" stop-opacity="0.11199999999999999"/><stop offset="1" stop-color="#E8402C" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-amberGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFA040" stop-opacity="0.55"/><stop offset="0.45" stop-color="#FFA040" stop-opacity="0.1925"/><stop offset="1" stop-color="#FFA040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-warmGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD08A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#FFD08A" stop-opacity="0.175"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-coolGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8FB2FF" stop-opacity="0.28"/><stop offset="0.45" stop-color="#8FB2FF" stop-opacity="0.098"/><stop offset="1" stop-color="#8FB2FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-greenGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4BFF8A" stop-opacity="0.7"/><stop offset="0.45" stop-color="#4BFF8A" stop-opacity="0.24499999999999997"/><stop offset="1" stop-color="#4BFF8A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="drum-bulbRed" cx="0.42" cy="0.4" r="0.6"><stop offset="0" stop-color="#FFF0E0" stop-opacity="1"/><stop offset="0.35" stop-color="#FF8A60" stop-opacity="1"/><stop offset="0.8" stop-color="#E0341E" stop-opacity="1"/><stop offset="1" stop-color="#9C2414" stop-opacity="1"/></radialGradient>
+  <radialGradient id="drum-bulbWarm" cx="0.45" cy="0.4" r="0.6"><stop offset="0" stop-color="#FFFBEA" stop-opacity="1"/><stop offset="0.4" stop-color="#FFE0A0" stop-opacity="1"/><stop offset="1" stop-color="#E8A050" stop-opacity="1"/></radialGradient>
+  <linearGradient id="drum-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140E2A" stop-opacity="1"/><stop offset="0.6" stop-color="#2E2356" stop-opacity="1"/><stop offset="1" stop-color="#4A3462" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261C3C" stop-opacity="1"/><stop offset="1" stop-color="#100B18" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-shopGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8E8FF" stop-opacity="1"/><stop offset="1" stop-color="#7E96C8" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-wallLair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E0C22" stop-opacity="1"/><stop offset="0.6" stop-color="#220818" stop-opacity="1"/><stop offset="1" stop-color="#160410" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-metalDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C3040" stop-opacity="1"/><stop offset="1" stop-color="#1E1622" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-chromeDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9AFB8" stop-opacity="1"/><stop offset="0.5" stop-color="#5E5260" stop-opacity="1"/><stop offset="1" stop-color="#9D919C" stop-opacity="1"/></linearGradient>
+  <radialGradient id="drum-amberWindow" cx="0.45" cy="0.42" r="0.62"><stop offset="0" stop-color="#FFD27A" stop-opacity="1"/><stop offset="0.45" stop-color="#F59A3A" stop-opacity="1"/><stop offset="0.85" stop-color="#A9471A" stop-opacity="1"/><stop offset="1" stop-color="#5A1E0E" stop-opacity="1"/></radialGradient>
+  <linearGradient id="drum-copper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A060" stop-opacity="1"/><stop offset="0.5" stop-color="#8A4A26" stop-opacity="1"/><stop offset="1" stop-color="#B86E3C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A5244" stop-opacity="1"/><stop offset="1" stop-color="#2E211C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E2A20" stop-opacity="1"/><stop offset="1" stop-color="#2C140F" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-benchFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E1712" stop-opacity="1"/><stop offset="1" stop-color="#12070A" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C23A26" stop-opacity="1"/><stop offset="1" stop-color="#8E2416" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E2DA" stop-opacity="1"/><stop offset="1" stop-color="#DCC7BC" stop-opacity="1"/></linearGradient>
+  <linearGradient id="drum-printer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2733" stop-opacity="1"/><stop offset="1" stop-color="#121016" stop-opacity="1"/></linearGradient>
+  <filter id="drum-b2" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2"/></filter><filter id="drum-b4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter><filter id="drum-b7" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/></filter><filter id="drum-b12" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter><filter id="drum-b24" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="24"/></filter><filter id="drum-b40" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs><rect x="-96" y="-54" width="2112" height="1188" rx="0" fill="url(#drum-washer)" /><rect x="-96" y="-54" width="2112" height="1188" rx="0" fill="#120A1C" opacity=".45"/>
+    <circle cx="960" cy="560" r="520" fill="#262A3E" /><circle cx="960" cy="560" r="470" fill="none" stroke="url(#drum-chrome)" stroke-width="66"/><circle cx="960" cy="560" r="430" fill="url(#drum-glass)" />
+    <clipPath id="drum-dc"><circle cx="960" cy="560" r="428"/></clipPath>
+    <g clip-path="url(#drum-dc)">
+      <g transform="translate(960 560)"><g id="drum-tumble"><circle r="430" fill="none"/><ellipse cx="-150" cy="-90" rx="150" ry="80" fill="#C9484E" opacity=".62"/><ellipse cx="120" cy="60" rx="170" ry="76" fill="#ECE6DE" opacity=".62"/><ellipse cx="-60" cy="150" rx="140" ry="64" fill="#5D78B8" opacity=".62"/><ellipse cx="170" cy="-150" rx="90" ry="60" fill="#E0B870" opacity=".62"/><ellipse cx="-200" cy="90" rx="90" ry="56" fill="#ECE6DE" opacity=".62"/></g></g>
+      <rect x="520" y="600" width="880" height="420" rx="0" fill="#8FB0E0" opacity=".22"/>
+      <g id="drum-redwater"><rect x="520" y="120" width="880" height="880" rx="0" fill="#B0261A" opacity=".5"/><rect x="520" y="600" width="880" height="420" rx="0" fill="#7A1410" opacity=".45"/></g>
+      <g id="drum-bub"><circle cx="1216.71" cy="417.65" r="11.95" fill="#FFFFFF" opacity="0.25"/><circle cx="585.12" cy="328.37" r="21.4" fill="#FFFFFF" opacity="0.32"/><circle cx="761.95" cy="373.5" r="6.69" fill="#FFFFFF" opacity="0.16"/><circle cx="1015.25" cy="893.72" r="16.71" fill="#FFFFFF" opacity="0.26"/><circle cx="690.47" cy="397.86" r="6.91" fill="#FFFFFF" opacity="0.19"/><circle cx="637.87" cy="307.51" r="8.42" fill="#FFFFFF" opacity="0.32"/><circle cx="1198.62" cy="691.13" r="13.38" fill="#FFFFFF" opacity="0.15"/><circle cx="799.37" cy="872.26" r="7.3" fill="#FFFFFF" opacity="0.26"/><circle cx="823.41" cy="412.33" r="15.76" fill="#FFFFFF" opacity="0.23"/><circle cx="990.84" cy="640.51" r="19.48" fill="#FFFFFF" opacity="0.26"/><circle cx="681.79" cy="936.91" r="15.55" fill="#FFFFFF" opacity="0.3"/><circle cx="657.25" cy="894.34" r="12.56" fill="#FFFFFF" opacity="0.27"/><circle cx="905.42" cy="514.11" r="18.44" fill="#FFFFFF" opacity="0.34"/><circle cx="897.15" cy="240.73" r="6.83" fill="#FFFFFF" opacity="0.21"/><circle cx="1061.87" cy="731.71" r="15.45" fill="#FFFFFF" opacity="0.28"/><circle cx="947.66" cy="552.11" r="12.05" fill="#FFFFFF" opacity="0.19"/><circle cx="1090.15" cy="591.4" r="20.83" fill="#FFFFFF" opacity="0.33"/><circle cx="1280.88" cy="688.06" r="16.23" fill="#FFFFFF" opacity="0.15"/><circle cx="1168.28" cy="405.22" r="21.16" fill="#FFFFFF" opacity="0.18"/><circle cx="696.76" cy="694.57" r="8.36" fill="#FFFFFF" opacity="0.22"/><circle cx="647.47" cy="558.27" r="10.27" fill="#FFFFFF" opacity="0.23"/><circle cx="890.51" cy="181.97" r="11.53" fill="#FFFFFF" opacity="0.19"/><circle cx="675.25" cy="209.76" r="18.72" fill="#FFFFFF" opacity="0.24"/><circle cx="1165.67" cy="493.46" r="15.21" fill="#FFFFFF" opacity="0.33"/><circle cx="832.2" cy="562.32" r="8.3" fill="#FFFFFF" opacity="0.31"/><circle cx="705.51" cy="322.06" r="14.1" fill="#FFFFFF" opacity="0.12"/></g>
+    </g>
+    <path d="M660 370 A360 360 0 0 1 1080 210" stroke="#fff" stroke-width="30" opacity=".16" fill="none" stroke-linecap="round"/>
+    <circle cx="420" cy="160" r="700" fill="url(#drum-redSoft)" opacity="0.55"/></svg></div>
+      <div class="sk-vig" data-layout-allow-occlusion></div>
+      
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#drum-cam", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 2.84, ease: "power1.inOut" }, 0);
+tl.to("#drum-tumble", { rotation: 738.4, transformOrigin: "50% 50%", duration: 2.84, ease: "none" }, 0);
+tl.to("#drum-redwater", { opacity: 0, duration: 1.6, ease: "power1.inOut" }, 0.4);
+tl.to("#drum-bub", { y: -60, duration: 2.84, ease: "none" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["drum"] = tl;
+  })();
+  </script>
+</template>

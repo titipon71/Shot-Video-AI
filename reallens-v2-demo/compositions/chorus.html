@@ -1,0 +1,84 @@
+<template>
+  <style>
+
+@font-face { font-family: Kanit; font-weight: 500; font-display: block; src: url("assets/fonts/Kanit-Medium.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 800; font-display: block; src: url("assets/fonts/Kanit-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 900; font-display: block; src: url("assets/fonts/Kanit-Black.ttf") format("truetype"); }
+@font-face { font-family: "Looped TH"; font-weight: 100 900; font-stretch: 62% 100%; font-display: block; src: url("assets/fonts/NotoSansThaiLooped-VF.ttf") format("truetype"); }
+@font-face { font-family: "Hand TH"; font-weight: 400; font-display: block; src: url("assets/fonts/Itim-Regular.ttf") format("truetype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0B0710; --sk-head: Kanit, sans-serif; --sk-body: Kanit, sans-serif; --sk-digits: Kanit, sans-serif;
+  --sk-looped: "Looped TH", sans-serif; --sk-mono: "IBM Plex Mono", "Looped TH", monospace; --sk-type: "IBM Plex Mono", "Looped TH", monospace; }
+.clip { position: absolute; inset: 0; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.sk-vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 76% 80% at 50% 46%, rgba(4,0,6,0) 38%, rgba(4,0,6,.24) 68%, rgba(4,0,6,.5) 100%); }
+
+  </style>
+  <div data-hf-id="hf-chorus" id="root" data-composition-id="chorus" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div data-hf-id="hf-chorus-clip" id="chorus-clip" class="clip" data-start="0" data-duration="4.59" data-track-index="1">
+      <div class="cam" id="chorus-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="-96 -54 2112 1188" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
+  <linearGradient id="chorus-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9B793" stop-opacity="1"/><stop offset="0.55" stop-color="#DCA37F" stop-opacity="1"/><stop offset="1" stop-color="#C38463" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3348" stop-opacity="1"/><stop offset="0.5" stop-color="#1F1A28" stop-opacity="1"/><stop offset="1" stop-color="#120E18" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7480A2" stop-opacity="1"/><stop offset="1" stop-color="#4F5876" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-apron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#353A78" stop-opacity="1"/><stop offset="1" stop-color="#23264F" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D2F44" stop-opacity="1"/><stop offset="1" stop-color="#1C1D2C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-wallShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1432" stop-opacity="1"/><stop offset="0.55" stop-color="#2A1F44" stop-opacity="1"/><stop offset="1" stop-color="#3A2644" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-floorShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C1F36" stop-opacity="1"/><stop offset="1" stop-color="#140D1A" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-washer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A7192" stop-opacity="1"/><stop offset="1" stop-color="#454B67" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-washerTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C83A2" stop-opacity="1"/><stop offset="1" stop-color="#5A6080" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E4EE" stop-opacity="1"/><stop offset="0.5" stop-color="#8E93AA" stop-opacity="1"/><stop offset="1" stop-color="#C9CCD8" stop-opacity="1"/></linearGradient>
+  <radialGradient id="chorus-glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#3B3658" stop-opacity="1"/><stop offset="0.7" stop-color="#1C1830" stop-opacity="1"/><stop offset="1" stop-color="#0F0C1C" stop-opacity="1"/></radialGradient>
+  <linearGradient id="chorus-counterTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A3036" stop-opacity="1"/><stop offset="1" stop-color="#4A1E25" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-counterFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E1820" stop-opacity="1"/><stop offset="1" stop-color="#1E0A10" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A1B22" stop-opacity="1"/><stop offset="1" stop-color="#2E0C12" stop-opacity="1"/></linearGradient>
+  <radialGradient id="chorus-redGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF3B26" stop-opacity="0.62"/><stop offset="0.45" stop-color="#FF3B26" stop-opacity="0.217"/><stop offset="1" stop-color="#FF3B26" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-redSoft" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8402C" stop-opacity="0.32"/><stop offset="0.45" stop-color="#E8402C" stop-opacity="0.11199999999999999"/><stop offset="1" stop-color="#E8402C" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-amberGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFA040" stop-opacity="0.55"/><stop offset="0.45" stop-color="#FFA040" stop-opacity="0.1925"/><stop offset="1" stop-color="#FFA040" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-warmGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFD08A" stop-opacity="0.5"/><stop offset="0.45" stop-color="#FFD08A" stop-opacity="0.175"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-coolGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8FB2FF" stop-opacity="0.28"/><stop offset="0.45" stop-color="#8FB2FF" stop-opacity="0.098"/><stop offset="1" stop-color="#8FB2FF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-greenGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4BFF8A" stop-opacity="0.7"/><stop offset="0.45" stop-color="#4BFF8A" stop-opacity="0.24499999999999997"/><stop offset="1" stop-color="#4BFF8A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="chorus-bulbRed" cx="0.42" cy="0.4" r="0.6"><stop offset="0" stop-color="#FFF0E0" stop-opacity="1"/><stop offset="0.35" stop-color="#FF8A60" stop-opacity="1"/><stop offset="0.8" stop-color="#E0341E" stop-opacity="1"/><stop offset="1" stop-color="#9C2414" stop-opacity="1"/></radialGradient>
+  <radialGradient id="chorus-bulbWarm" cx="0.45" cy="0.4" r="0.6"><stop offset="0" stop-color="#FFFBEA" stop-opacity="1"/><stop offset="0.4" stop-color="#FFE0A0" stop-opacity="1"/><stop offset="1" stop-color="#E8A050" stop-opacity="1"/></radialGradient>
+  <linearGradient id="chorus-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140E2A" stop-opacity="1"/><stop offset="0.6" stop-color="#2E2356" stop-opacity="1"/><stop offset="1" stop-color="#4A3462" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#261C3C" stop-opacity="1"/><stop offset="1" stop-color="#100B18" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-shopGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8E8FF" stop-opacity="1"/><stop offset="1" stop-color="#7E96C8" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-wallLair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E0C22" stop-opacity="1"/><stop offset="0.6" stop-color="#220818" stop-opacity="1"/><stop offset="1" stop-color="#160410" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-metalDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C3040" stop-opacity="1"/><stop offset="1" stop-color="#1E1622" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-chromeDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9AFB8" stop-opacity="1"/><stop offset="0.5" stop-color="#5E5260" stop-opacity="1"/><stop offset="1" stop-color="#9D919C" stop-opacity="1"/></linearGradient>
+  <radialGradient id="chorus-amberWindow" cx="0.45" cy="0.42" r="0.62"><stop offset="0" stop-color="#FFD27A" stop-opacity="1"/><stop offset="0.45" stop-color="#F59A3A" stop-opacity="1"/><stop offset="0.85" stop-color="#A9471A" stop-opacity="1"/><stop offset="1" stop-color="#5A1E0E" stop-opacity="1"/></radialGradient>
+  <linearGradient id="chorus-copper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A060" stop-opacity="1"/><stop offset="0.5" stop-color="#8A4A26" stop-opacity="1"/><stop offset="1" stop-color="#B86E3C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A5244" stop-opacity="1"/><stop offset="1" stop-color="#2E211C" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E2A20" stop-opacity="1"/><stop offset="1" stop-color="#2C140F" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-benchFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E1712" stop-opacity="1"/><stop offset="1" stop-color="#12070A" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C23A26" stop-opacity="1"/><stop offset="1" stop-color="#8E2416" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E2DA" stop-opacity="1"/><stop offset="1" stop-color="#DCC7BC" stop-opacity="1"/></linearGradient>
+  <linearGradient id="chorus-printer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2733" stop-opacity="1"/><stop offset="1" stop-color="#121016" stop-opacity="1"/></linearGradient>
+  <filter id="chorus-b2" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2"/></filter><filter id="chorus-b4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="4"/></filter><filter id="chorus-b7" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/></filter><filter id="chorus-b12" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter><filter id="chorus-b24" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="24"/></filter><filter id="chorus-b40" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs><rect x="-96" y="-54" width="2112" height="1188" rx="0" fill="url(#chorus-bench)" /><g filter="url(#chorus-b24)"><circle cx="1995.12" cy="428.11" r="69.01" fill="#FFB060" opacity="0.21"/><circle cx="2011.97" cy="404.61" r="97.1" fill="#FFD8A0" opacity="0.2"/><circle cx="282.89" cy="247.51" r="124.23" fill="#E8402C" opacity="0.17"/><circle cx="980.25" cy="429.42" r="68.3" fill="#FFB060" opacity="0.18"/><circle cx="1459.73" cy="64.42" r="140.58" fill="#FFD8A0" opacity="0.27"/><circle cx="1323.68" cy="-13.28" r="113.46" fill="#E8402C" opacity="0.13"/><circle cx="810.81" cy="4.91" r="127.21" fill="#FFB060" opacity="0.22"/><circle cx="1244.86" cy="387.07" r="81.61" fill="#FFD8A0" opacity="0.18"/><circle cx="1285.33" cy="284.49" r="104.6" fill="#E8402C" opacity="0.21"/><circle cx="441.69" cy="13.29" r="103.97" fill="#FFB060" opacity="0.22"/><circle cx="90.11" cy="241.68" r="128.81" fill="#FFD8A0" opacity="0.25"/><circle cx="1454.62" cy="-15.37" r="135.02" fill="#E8402C" opacity="0.14"/></g>
+    <rect x="-96" y="760" width="2112" height="400" rx="0" fill="#1E0C08" opacity=".5"/>
+    <g id="chorus-tagA"><g transform="translate(170 280) rotate(-7) scale(1)"><rect x="16" y="22" width="560" height="400" rx="26" fill="#000" opacity=".4" filter="url(#chorus-b12)"/>
+    <rect x="0" y="0" width="560" height="400" rx="26" fill="url(#chorus-tag)" /><circle cx="70" cy="70" r="24" fill="#1A0D10" /><circle cx="70" cy="70" r="34" fill="none" stroke="#E8B0A0" stroke-width="5" opacity=".5"/>
+    <rect x="22" y="150" width="516" height="184" rx="12" fill="#F1E2DA" opacity=".92"/><text x="40" y="232" style="font: 400 60px 'Hand TH', 'Looped TH', sans-serif" fill="#1E2A5A">เขาโกงค่าแรง</text><text x="40" y="302" style="font: 400 60px 'Hand TH', 'Looped TH', sans-serif" fill="#1E2A5A">แม่ฉัน 3 ปี</text>
+    <path d="M70 46 Q20 -60 -60 -120" stroke="#D8C9B5" stroke-width="5" fill="none"/></g></g><g id="chorus-tagB"><g transform="translate(1080 330) rotate(5) scale(1)"><rect x="16" y="22" width="560" height="400" rx="26" fill="#000" opacity=".4" filter="url(#chorus-b12)"/>
+    <rect x="0" y="0" width="560" height="400" rx="26" fill="url(#chorus-tag)" /><circle cx="70" cy="70" r="24" fill="#1A0D10" /><circle cx="70" cy="70" r="34" fill="none" stroke="#E8B0A0" stroke-width="5" opacity=".5"/>
+    <rect x="22" y="150" width="516" height="184" rx="12" fill="#F1E2DA" opacity=".92"/><text x="40" y="232" style="font: 400 60px 'Hand TH', 'Looped TH', sans-serif" fill="#1E2A5A">หนี้ 200,000</text><text x="40" y="302" style="font: 400 60px 'Hand TH', 'Looped TH', sans-serif" fill="#1E2A5A">ไม่เคยคืน</text>
+    <path d="M70 46 Q20 -60 -60 -120" stroke="#D8C9B5" stroke-width="5" fill="none"/></g></g>
+    <circle cx="1500" cy="0" r="900" fill="url(#chorus-warmGlow)" opacity="0.5"/></svg></div>
+      <div class="sk-vig" data-layout-allow-occlusion></div>
+      
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#chorus-cam", { scale: 1, transformOrigin: "50% 46%" }, { scale: 1.096, duration: 4.59, ease: "power1.inOut" }, 0);
+tl.fromTo("#chorus-tagB", { opacity: 0, x: 420 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, 2.19);
+tl.to("#chorus-tagA", { opacity: 0.55, duration: 0.3 }, 2.24);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["chorus"] = tl;
+  })();
+  </script>
+</template>

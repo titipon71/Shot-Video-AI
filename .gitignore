@@ -26,5 +26,10 @@ real-len-style-v2/**/*.m4a
 real-len-style-v2/**/*.wav
 real-len-style-v2/**/*.webm
 real-len-style-v2/**/*.mkv
+# yt-dlp metadata, partial downloads and archive (regenerable by fetch_channel.py)
+real-len-style-v2/**/*.info.json
+real-len-style-v2/**/*.part
+real-len-style-v2/**/*.ytdl
+real-len-style-v2/.yt-dlp-archive.txt
 # Local secrets written by `elevenlabs onboard`
 /.env

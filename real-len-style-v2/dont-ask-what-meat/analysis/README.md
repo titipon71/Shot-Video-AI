@@ -1,6 +1,6 @@
 # analysis/: ตัวเลขดิบจากการวิเคราะห์ "อย่าถามว่าเนื้ออะไร" (Real Lens)
 
-ประกอบเอกสาร [../style_template_reallens_v2.md](../style_template_reallens_v2.md)
+ประกอบเอกสาร [../style_template_reallens_v2.md](../../style_template_reallens_v2.md)
 
 - ทุกไฟล์**มีแต่เวลาและตัวเลข ไม่มีข้อความบท**
 - เวลาเป็นวินาที นับจากต้นไฟล์ 44:21.7 (2,661.68 วิ)

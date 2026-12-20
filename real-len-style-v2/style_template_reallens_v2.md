@@ -1,15 +1,16 @@
 # Style Template: "Rule-Bound Serial Story" (แบบช่อง Real Lens · หนังสยองแอนิเมชันเล่าเรื่องยาวหลายตอน)
 
 อ้างอิง: "อย่าถามว่าเนื้ออะไร ร้านตามสั่งตีสาม | หนังสยองเต็มเรื่อง" ช่อง Real Lens · 10 ตอน · 44:21.7
-- ไฟล์ที่วิเคราะห์: `1964407014932299.mp4` เป็น Facebook reel แนวตั้ง 9:16 (1440×2560, 30fps, AV1, เสียง HE-AAC 44.1 kHz) ตัวไฟล์ไม่ได้ commit เพราะ `.gitignore` กันไว้ทั้ง mp4 และ mp3
+- ไฟล์ทั้งหมดของเรื่องนี้อยู่ใน [dont-ask-what-meat/](dont-ask-what-meat/) (1 โฟลเดอร์ต่อ 1 เรื่อง) ที่เขียนสั้นๆ ว่า `ref_frames/…` หรือ `analysis/…` ในเอกสารนี้ หมายถึงโฟลเดอร์ย่อยในนั้น
+- ไฟล์ที่วิเคราะห์: `dont-ask-what-meat/1964407014932299.mp4` เป็น Facebook reel แนวตั้ง 9:16 (1440×2560, 30fps, AV1, เสียง HE-AAC 44.1 kHz) ตัวไฟล์ไม่ได้ commit เพราะ `.gitignore` กันไว้ทั้ง mp4 และ mp3
 - ต้นทาง:
   - YouTube https://www.youtube.com/watch?v=H8xnuG4YmF0 (16:9, 1920×1080, ลง 2026-12-14 เวลา 18:00)
   - Facebook https://www.facebook.com/reel/1964407014932299/
-- ถอดเสียง: [1964407014932299_transcript.json](1964407014932299_transcript.json)
+- ถอดเสียง: [1964407014932299_transcript.json](dont-ask-what-meat/1964407014932299_transcript.json)
   - เป็นรูปแบบ Azure fast transcription: มี timestamp รายคำ แต่ไม่มี speaker label
   - ชื่อตัวละครตรวจกับซับที่ฝังในวิดีโอแล้ว (ภาคผนวก ก)
-- ภาพอ้างอิง: [ref_frames/](ref_frames/)
-- ตัวเลขดิบ: [analysis/](analysis/) (มีแต่เวลาและตัวเลข ไม่มีข้อความบท)
+- ภาพอ้างอิง: [ref_frames/](dont-ask-what-meat/ref_frames/)
+- ตัวเลขดิบ: [analysis/](dont-ask-what-meat/analysis/) (มีแต่เวลาและตัวเลข ไม่มีข้อความบท)
 - รุ่นก่อน: [Reals-Len-style/style_template_reallens.md](../Reals-Len-style/style_template_reallens.md) คือ v1 "What-If Rule Challenge" จากคลิปสั้น 58 วิ
 - วิเคราะห์เมื่อ 2026-12-18
 
@@ -91,7 +92,7 @@
 
 ### 2.1 ตัวเลขรายตอน
 
-ไฟล์เต็มอยู่ที่ [analysis/episodes.csv](analysis/episodes.csv) เวลาเริ่มของแต่ละตอนตรงกับ chapter บน YouTube
+ไฟล์เต็มอยู่ที่ [analysis/episodes.csv](dont-ask-what-meat/analysis/episodes.csv) เวลาเริ่มของแต่ละตอนตรงกับ chapter บน YouTube
 
 | ตอน | ชื่อตอน | เริ่ม–จบ | ยาว (วิ) | ช็อต | ซับ | พูด % | เบสแรง/ทั้งหมด |
 |---|---|---|---|---|---|---|---|
@@ -124,7 +125,7 @@
 
 ### 2.3 ความเร็วรายช่วง 5 นาที
 
-ไฟล์เต็มอยู่ที่ [analysis/pacing_5min.csv](analysis/pacing_5min.csv)
+ไฟล์เต็มอยู่ที่ [analysis/pacing_5min.csv](dont-ask-what-meat/analysis/pacing_5min.csv)
 
 | ช่วง | ตัวอักษร/วิ (ทั้งช่วง) | ตัวอักษร/วิ (ขณะพูด) | token/นาที | เงียบ % |
 |---|---|---|---|---|
@@ -906,7 +907,7 @@
 
 ## 12. การเผยแพร่ (Publishing)
 
-ข้อมูลเก็บเมื่อ 2026-12-18 รายชื่อคลิปทั้งช่องอยู่ที่ [analysis/channel_catalog_youtube.csv](analysis/channel_catalog_youtube.csv)
+ข้อมูลเก็บเมื่อ 2026-12-18 รายชื่อคลิปทั้งช่องอยู่ที่ [analysis/channel_catalog_youtube.csv](dont-ask-what-meat/analysis/channel_catalog_youtube.csv)
 
 ### 12.1 แพลตฟอร์มและเวลา
 
@@ -1308,7 +1309,7 @@ ffmpeg -i film_16x9.mp4 -i title_1080x1920.png -filter_complex \
 
 ### ข. ไฟล์ประกอบ
 
-**[ref_frames/](ref_frames/)** (20 ไฟล์ รวมประมาณ 3.9 MB)
+**[ref_frames/](dont-ask-what-meat/ref_frames/)** (20 ไฟล์ รวมประมาณ 3.9 MB)
 
 | ไฟล์ | เนื้อหา |
 |---|---|
@@ -1329,7 +1330,7 @@ ffmpeg -i film_16x9.mp4 -i title_1080x1920.png -filter_complex \
 | `19_cut_to_black_impact.jpg` | ตัดเป็นจอดำตอนรถชน |
 | `20_music_bed_spectrogram.jpg` | สเปกโตรแกรมของเพลงคลอ |
 
-**[analysis/](analysis/)** (มีแต่เวลาและตัวเลข ไม่มีข้อความบท) ดูรายละเอียดคอลัมน์ใน [analysis/README.md](analysis/README.md)
+**[analysis/](dont-ask-what-meat/analysis/)** (มีแต่เวลาและตัวเลข ไม่มีข้อความบท) ดูรายละเอียดคอลัมน์ใน [analysis/README.md](dont-ask-what-meat/analysis/README.md)
 
 | ไฟล์ | เนื้อหา |
 |---|---|

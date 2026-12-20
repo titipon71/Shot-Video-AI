@@ -20,5 +20,11 @@ asia-regions-demo/assets/voice/*.wav
 asia-regions-demo/assets/voice/*.mp3
 asia-regions-demo/assets/voice/*.m4a
 
-# Source media downloaded for style analysis (mp4 is already ignored above)
-real-len-style-v2/*.mp3
+# Source media downloaded for style analysis, any depth (mp4 is already ignored above)
+real-len-style-v2/**/*.mp3
+real-len-style-v2/**/*.m4a
+real-len-style-v2/**/*.wav
+real-len-style-v2/**/*.webm
+real-len-style-v2/**/*.mkv
+# Local secrets written by `elevenlabs onboard`
+/.env

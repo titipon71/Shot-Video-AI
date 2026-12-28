@@ -32,6 +32,9 @@ MAIN_ID = "H8xnuG4YmF0"
 MAIN_DIR = ROOT / "dont-ask-what-meat"
 MAIN_NOTE = "เรื่องหลักที่ template ถอดมา"
 EXCLUDE = ["DcG8tmyy7IA"]  # skipped by choice
+# Style docs that live at the top level; every other story keeps its own style_template.md
+SHARED_DOCS = {MAIN_DIR.name: "style_template_reallens_v2.md",
+               "2026-10-29_u0WbdYlaecg": "style_template_reallens_10m_hud.md"}
 ARCHIVE = ROOT / ".yt-dlp-archive.txt"
 README = ROOT / "README.md"
 JS_RUNTIME = "node"  # yt-dlp needs a JS runtime to solve YouTube's n challenge
@@ -140,6 +143,16 @@ def hms(seconds: float | None) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
+def style_link(folder: str) -> str:
+    rel = SHARED_DOCS.get(folder, f"{folder}/style_template.md")
+    doc = ROOT / rel
+    if not doc.exists():
+        return "—"
+    with doc.open(encoding="utf-8") as f:
+        title = f.readline()
+    return f"[{'ย่อ' if 'ฉบับย่อ' in title else 'เต็ม'}]({rel})"
+
+
 def row(folder: str, info: dict, has_transcript: bool, note: str = "") -> str:
     title = info.get("title", "?").replace("|", "\\|")
     if note:
@@ -148,7 +161,7 @@ def row(folder: str, info: dict, has_transcript: bool, note: str = "") -> str:
     date = f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else "?"
     chapters = len(info.get("chapters") or [])
     return (f"| [{folder}/]({folder}/) | {title} | {date} | {hms(info.get('duration'))} "
-            f"| {chapters} | {'✅' if has_transcript else '—'} |")
+            f"| {chapters} | {'✅' if has_transcript else '—'} | {style_link(folder)} |")
 
 
 def load_info(path: Path) -> dict | None:
@@ -163,13 +176,13 @@ def update_readme() -> int:
         rows.append(row(MAIN_DIR.name, main, main_tx, MAIN_NOTE))
     else:
         rows.append(f"| [{MAIN_DIR.name}/]({MAIN_DIR.name}/) | อย่าถามว่าเนื้ออะไร ร้านตามสั่งตีสาม ({MAIN_NOTE}) "
-                    f"| 2026-12-14 | 44:22 | 10 | {'✅' if main_tx else '—'} |")
+                    f"| 2026-12-14 | 44:22 | 10 | {'✅' if main_tx else '—'} | {style_link(MAIN_DIR.name)} |")
     for d, vid in sorted(story_dirs(), key=lambda t: t[0].name, reverse=True):
         info = load_info(d / f"{vid}.info.json")
         if info:
             rows.append(row(d.name, info, (d / f"{vid}_transcript.json").exists()))
-    header = ["| โฟลเดอร์ | ชื่อเรื่อง | ลงเมื่อ | ยาว | chapters | transcript |",
-              "|---|---|---|---|---|---|"]
+    header = ["| โฟลเดอร์ | ชื่อเรื่อง | ลงเมื่อ | ยาว | chapters | transcript | style |",
+              "|---|---|---|---|---|---|---|"]
     text = README.read_text(encoding="utf-8")
     a, b = text.index(TABLE_START) + len(TABLE_START), text.index(TABLE_END)
     README.write_text(text[:a] + "\n" + "\n".join(header + rows) + "\n" + text[b:], encoding="utf-8")

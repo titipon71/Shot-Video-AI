@@ -1,0 +1,497 @@
+{
+  "duration_s": 1746.21,
+  "shots": {
+    "threshold": 0.1,
+    "min_gap_s": 0.3,
+    "duration_s": 1746.21,
+    "cuts": 585,
+    "shots": 586,
+    "mean_s": 2.9799,
+    "median_s": 2.7333,
+    "p5": 1.2,
+    "p10": 1.45,
+    "p25": 1.9,
+    "p50": 2.7333,
+    "p75": 3.6667,
+    "p90": 4.7667,
+    "p95": 5.3333,
+    "cuts_per_min": 20.1007,
+    "buckets": {
+      "lt2": 167,
+      "2to5": 373,
+      "5to10": 42,
+      "ge10": 4
+    },
+    "first_60s": {
+      "shots": 26,
+      "median_s": 2.2667
+    },
+    "last_180s": {
+      "shots": 55,
+      "median_s": 3.2333
+    },
+    "longest": [
+      {
+        "start_s": 71.0333,
+        "dur_s": 18.2333
+      },
+      {
+        "start_s": 1466.0667,
+        "dur_s": 14.5667
+      },
+      {
+        "start_s": 1275.1333,
+        "dur_s": 12.9
+      },
+      {
+        "start_s": 1114.4667,
+        "dur_s": 10.9
+      },
+      {
+        "start_s": 860.5333,
+        "dur_s": 8.9
+      },
+      {
+        "start_s": 1338.9,
+        "dur_s": 8.4667
+      },
+      {
+        "start_s": 1303.9333,
+        "dur_s": 7.9333
+      },
+      {
+        "start_s": 1634.0333,
+        "dur_s": 7.1667
+      },
+      {
+        "start_s": 1324.8,
+        "dur_s": 6.7
+      },
+      {
+        "start_s": 515.8,
+        "dur_s": 6.4667
+      }
+    ],
+    "window_s": 300.0,
+    "windows": [
+      {
+        "start_s": 0.0,
+        "shots": 101,
+        "median_s": 2.7667,
+        "cuts_per_min": 20.2
+      },
+      {
+        "start_s": 300.0,
+        "shots": 114,
+        "median_s": 2.2167,
+        "cuts_per_min": 22.8
+      },
+      {
+        "start_s": 600.0,
+        "shots": 99,
+        "median_s": 2.8333,
+        "cuts_per_min": 19.8
+      },
+      {
+        "start_s": 900.0,
+        "shots": 101,
+        "median_s": 2.9,
+        "cuts_per_min": 20.2
+      },
+      {
+        "start_s": 1200.0,
+        "shots": 95,
+        "median_s": 2.5,
+        "cuts_per_min": 19.0
+      },
+      {
+        "start_s": 1500.0,
+        "shots": 76,
+        "median_s": 3.2,
+        "cuts_per_min": 18.5208
+      }
+    ],
+    "per_episode": [],
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "cuts": 625,
+        "median_s": 2.6667,
+        "mean_s": 2.7895
+      },
+      {
+        "threshold": 0.08,
+        "cuts": 603,
+        "median_s": 2.7333,
+        "mean_s": 2.8911
+      },
+      {
+        "threshold": 0.1,
+        "cuts": 585,
+        "median_s": 2.7333,
+        "mean_s": 2.9799
+      },
+      {
+        "threshold": 0.12,
+        "cuts": 566,
+        "median_s": 2.8,
+        "mean_s": 3.0797
+      },
+      {
+        "threshold": 0.15,
+        "cuts": 515,
+        "median_s": 2.8333,
+        "mean_s": 3.3841
+      },
+      {
+        "threshold": 0.2,
+        "cuts": 374,
+        "median_s": 3.1667,
+        "mean_s": 4.6566
+      },
+      {
+        "threshold": 0.3,
+        "cuts": 141,
+        "median_s": 4.0,
+        "mean_s": 12.2973
+      },
+      {
+        "threshold": 0.4,
+        "cuts": 73,
+        "median_s": 5.75,
+        "mean_s": 23.5974
+      }
+    ]
+  },
+  "camera": {
+    "shots_fitted": 546,
+    "shots_ok": 530,
+    "min_ncc": 0.5,
+    "zoom_pct_per_s": {
+      "p10": 0.7743,
+      "p25": 1.8382,
+      "p50": 2.8936,
+      "p75": 4.4147,
+      "p90": 6.9563
+    },
+    "median_zoom_of_zooming_shots": 3.0707,
+    "share_push_in_gt0.5": 0.917,
+    "share_push_in_gt1.5": 0.8094,
+    "share_pull_out_lt-0.5": 0.0642,
+    "share_still": 0.0075,
+    "share_pan_x_gt0.5": 0.3038,
+    "share_pan_y_gt0.5": 0.6208,
+    "median_pan_x_of_panning": 1.3021,
+    "strongest_push_in": [
+      {
+        "start_s": 913.0,
+        "dur_s": 1.533,
+        "zoom": 16.6661
+      },
+      {
+        "start_s": 514.3,
+        "dur_s": 1.5,
+        "zoom": 14.4786
+      },
+      {
+        "start_s": 782.433,
+        "dur_s": 1.633,
+        "zoom": 13.3329
+      },
+      {
+        "start_s": 840.233,
+        "dur_s": 1.733,
+        "zoom": 13.3329
+      },
+      {
+        "start_s": 571.367,
+        "dur_s": 1.6,
+        "zoom": 11.654
+      }
+    ],
+    "typical": [
+      {
+        "start_s": 657.533,
+        "dur_s": 5.3,
+        "zoom": 2.8984
+      },
+      {
+        "start_s": 375.933,
+        "dur_s": 2.033,
+        "zoom": 2.8887
+      },
+      {
+        "start_s": 917.6,
+        "dur_s": 2.133,
+        "zoom": 2.8887
+      },
+      {
+        "start_s": 123.2,
+        "dur_s": 2.767,
+        "zoom": 2.9019
+      },
+      {
+        "start_s": 360.4,
+        "dur_s": 3.533,
+        "zoom": 2.8798
+      }
+    ]
+  },
+  "captions": {
+    "captions": 1098,
+    "per_min": 37.7274,
+    "dur_s": {
+      "mean": 1.386,
+      "p10": 0.8,
+      "p25": 1.2,
+      "p50": 1.4,
+      "p75": 1.6,
+      "p90": 2.0
+    },
+    "dur_hist": {
+      "<0.5": 50,
+      "0.5-1": 108,
+      "1-1.5": 491,
+      "1.5-2": 302,
+      "2-2.5": 126,
+      "2.5-3": 17,
+      "3-4": 4,
+      "4-6": 0,
+      "6+": 0
+    },
+    "blank_total_s": 218.6,
+    "blank_share": 0.1252,
+    "chars_per_caption": {
+      "mean": 13.0118,
+      "p10": 6.0,
+      "p25": 9.0,
+      "p50": 13.0,
+      "p75": 17.0,
+      "p90": 21.0
+    },
+    "words_per_caption": {
+      "mean": 12.9663,
+      "p10": 6.0,
+      "p25": 9.0,
+      "p50": 13.0,
+      "p75": 17.0,
+      "p90": 21.0
+    },
+    "cuts_on_caption_change_within_0.2s": 0.1709,
+    "random_baseline_within_0.2s": 0.2477
+  },
+  "speech": {
+    "duration_s": 1746.21,
+    "words": 14947,
+    "lines": 905,
+    "chars": 14997,
+    "chars_per_s_overall": 8.5883,
+    "chars_per_s_speech_only": 14.5121,
+    "tokens_per_min": 513.5808,
+    "speech_pct": 59.1802,
+    "first_word_s": 0.12,
+    "first_30s_chars_per_s": 8.9,
+    "line_chars": {
+      "mean": 16.5713,
+      "p10": 6.0,
+      "p25": 10.0,
+      "p50": 15.0,
+      "p75": 21.0,
+      "p90": 29.0
+    },
+    "line_dur_s": {
+      "mean": 1.1419,
+      "p10": 0.48,
+      "p25": 0.719,
+      "p50": 1.0,
+      "p75": 1.44,
+      "p90": 1.959
+    },
+    "gaps_s": {
+      "p10": 0.4,
+      "p25": 0.521,
+      "p50": 0.68,
+      "p75": 0.841,
+      "p90": 1.135
+    },
+    "gap_counts": {
+      "ge0.5": 713,
+      "ge0.7": 415,
+      "ge1.0": 119,
+      "ge1.5": 70,
+      "ge2.0": 37,
+      "ge3.0": 7
+    },
+    "pauses_ge1.5s_per_min": 2.4052,
+    "window_s": 300.0,
+    "per_episode": []
+  },
+  "audio": {
+    "source": "fXP9uEPLAP4.mp4",
+    "integrated_lufs": -14.1,
+    "lra_lu": 4.3,
+    "true_peak_dbfs": -1.5,
+    "duration_s": 1746.2103,
+    "bass_hits_all_ge-30dbfs": 37,
+    "bass_hits_strong_ge-26dbfs": 21,
+    "bass_hits_per_min": 1.2713,
+    "silences_ge0.6s_at-35db": 24,
+    "silence_total_s": 18.1812,
+    "voice_median_dbfs": -17.8333,
+    "gap_median_dbfs": -35.014,
+    "bed_under_voice_db": 17.1808,
+    "gap_share_below_-50dbfs": 0.0521
+  },
+  "palette": {
+    "palette": [
+      {
+        "hex": "#080608",
+        "share": 0.2417,
+        "h": 290,
+        "s": 0.21,
+        "v": 0.03
+      },
+      {
+        "hex": "#1B1F23",
+        "share": 0.183,
+        "h": 207,
+        "s": 0.22,
+        "v": 0.14
+      },
+      {
+        "hex": "#290A09",
+        "share": 0.1345,
+        "h": 1,
+        "s": 0.76,
+        "v": 0.16
+      },
+      {
+        "hex": "#4B1614",
+        "share": 0.1223,
+        "h": 1,
+        "s": 0.72,
+        "v": 0.3
+      },
+      {
+        "hex": "#394141",
+        "share": 0.0826,
+        "h": 179,
+        "s": 0.12,
+        "v": 0.26
+      },
+      {
+        "hex": "#7A211D",
+        "share": 0.0817,
+        "h": 3,
+        "s": 0.76,
+        "v": 0.48
+      },
+      {
+        "hex": "#99553A",
+        "share": 0.0489,
+        "h": 17,
+        "s": 0.62,
+        "v": 0.6
+      },
+      {
+        "hex": "#5D6B6C",
+        "share": 0.0449,
+        "h": 184,
+        "s": 0.13,
+        "v": 0.43
+      },
+      {
+        "hex": "#A29489",
+        "share": 0.038,
+        "h": 28,
+        "s": 0.16,
+        "v": 0.64
+      },
+      {
+        "hex": "#CDCCC5",
+        "share": 0.0223,
+        "h": 51,
+        "s": 0.04,
+        "v": 0.81
+      }
+    ],
+    "accents": [
+      {
+        "hex": "#A51F20",
+        "share_of_accent": 0.3158
+      },
+      {
+        "hex": "#A94C2C",
+        "share_of_accent": 0.3048
+      },
+      {
+        "hex": "#C28242",
+        "share_of_accent": 0.1423
+      },
+      {
+        "hex": "#B55D52",
+        "share_of_accent": 0.1155
+      },
+      {
+        "hex": "#D9B368",
+        "share_of_accent": 0.0705
+      },
+      {
+        "hex": "#45B07F",
+        "share_of_accent": 0.051
+      }
+    ],
+    "mean_value": 0.2585,
+    "mean_saturation": 0.5885,
+    "warm_share": 0.4151,
+    "dark_share": 0.727,
+    "frames": 1746
+  },
+  "table": [
+    [
+      "ความยาว",
+      "29:06.2 (1746.2 วิ)"
+    ],
+    [
+      "การตัดภาพ",
+      "586 ช็อต · ค่ากลาง 2.7 วิ · เฉลี่ย 2.98 วิ · p10–p90 1.4–4.8 วิ · 20.1 คัต/นาที"
+    ],
+    [
+      "กล้อง",
+      "push-in 92% ของช็อต · ค่ากลาง 2.9%/วิ · ซูมออก 6% · นิ่ง 1%"
+    ],
+    [
+      "ซับ",
+      "1098 อัน (38/นาที) · ค่ากลาง 1.4 วิ · 13 ตัวอักษร/อัน"
+    ],
+    [
+      "ความเร็วพูด",
+      "14.5 ตัวอักษร/วิ ขณะพูด · 8.59 เฉลี่ยทั้งเรื่อง · 514 token/นาที"
+    ],
+    [
+      "สัดส่วนเสียงพูด",
+      "59% ของเวลา (ตัดบรรทัดที่ช่วงหยุด ≥0.3 วิ)"
+    ],
+    [
+      "ช่วงหยุดยาว",
+      "≥1.5 วิ 70 ครั้ง (2.41/นาที)"
+    ],
+    [
+      "ความดัง",
+      "-14.1 LUFS · LRA 4.3 LU · true peak -1.5 dBFS"
+    ],
+    [
+      "เพลงคลอ",
+      "ต่ำกว่าเสียงพูดประมาณ 17 dB"
+    ],
+    [
+      "เบสกระแทก",
+      "37 ครั้ง (แรง 21) · 1.27/นาที (25–90 Hz ขึ้น ≥8 dB ใน 0.4 วิ)"
+    ],
+    [
+      "ชุดสี (k-means)",
+      "`#080608` 24% `#1B1F23` 18% `#290A09` 13% `#4B1614` 12% `#394141` 8% `#7A211D` 8%"
+    ]
+  ],
+  "episodes": []
+}

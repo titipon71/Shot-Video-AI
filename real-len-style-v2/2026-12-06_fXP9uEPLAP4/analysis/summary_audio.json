@@ -1,0 +1,16 @@
+{
+  "source": "fXP9uEPLAP4.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.3,
+  "true_peak_dbfs": -1.5,
+  "duration_s": 1746.2103,
+  "bass_hits_all_ge-30dbfs": 37,
+  "bass_hits_strong_ge-26dbfs": 21,
+  "bass_hits_per_min": 1.2713,
+  "silences_ge0.6s_at-35db": 24,
+  "silence_total_s": 18.1812,
+  "voice_median_dbfs": -17.8333,
+  "gap_median_dbfs": -35.014,
+  "bed_under_voice_db": 17.1808,
+  "gap_share_below_-50dbfs": 0.0521
+}

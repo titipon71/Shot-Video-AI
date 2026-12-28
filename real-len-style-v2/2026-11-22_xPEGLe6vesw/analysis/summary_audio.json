@@ -1,0 +1,16 @@
+{
+  "source": "xPEGLe6vesw.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 5.9,
+  "true_peak_dbfs": -1.4,
+  "duration_s": 1899.996,
+  "bass_hits_all_ge-30dbfs": 23,
+  "bass_hits_strong_ge-26dbfs": 17,
+  "bass_hits_per_min": 0.7263,
+  "silences_ge0.6s_at-35db": 11,
+  "silence_total_s": 9.6683,
+  "voice_median_dbfs": -18.4222,
+  "gap_median_dbfs": -38.6235,
+  "bed_under_voice_db": 20.2013,
+  "gap_share_below_-50dbfs": 0.0308
+}

@@ -1,0 +1,16 @@
+{
+  "source": "xqjaj-LOIR0.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.0,
+  "true_peak_dbfs": -1.3,
+  "duration_s": 2446.0132,
+  "bass_hits_all_ge-30dbfs": 30,
+  "bass_hits_strong_ge-26dbfs": 14,
+  "bass_hits_per_min": 0.7359,
+  "silences_ge0.6s_at-35db": 23,
+  "silence_total_s": 17.9698,
+  "voice_median_dbfs": -17.7772,
+  "gap_median_dbfs": -42.5525,
+  "bed_under_voice_db": 24.7753,
+  "gap_share_below_-50dbfs": 0.1121
+}

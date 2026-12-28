@@ -1,0 +1,16 @@
+{
+  "source": "1kfypPt2gMo.mp4",
+  "integrated_lufs": -14.0,
+  "lra_lu": 4.8,
+  "true_peak_dbfs": -1.0,
+  "duration_s": 1926.3042,
+  "bass_hits_all_ge-30dbfs": 11,
+  "bass_hits_strong_ge-26dbfs": 4,
+  "bass_hits_per_min": 0.3426,
+  "silences_ge0.6s_at-35db": 2,
+  "silence_total_s": 1.4489,
+  "voice_median_dbfs": -17.9748,
+  "gap_median_dbfs": -31.8773,
+  "bed_under_voice_db": 13.9024,
+  "gap_share_below_-50dbfs": 0.0026
+}

@@ -1,0 +1,16 @@
+{
+  "source": "8dm0SrkIJCk.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 5.1,
+  "true_peak_dbfs": -1.6,
+  "duration_s": 2467.0041,
+  "bass_hits_all_ge-30dbfs": 122,
+  "bass_hits_strong_ge-26dbfs": 83,
+  "bass_hits_per_min": 2.9672,
+  "silences_ge0.6s_at-35db": 31,
+  "silence_total_s": 25.568,
+  "voice_median_dbfs": -17.8196,
+  "gap_median_dbfs": -35.5714,
+  "bed_under_voice_db": 17.7518,
+  "gap_share_below_-50dbfs": 0.0204
+}

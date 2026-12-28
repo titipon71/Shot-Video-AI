@@ -1,0 +1,82 @@
+{
+  "duration_s": 645.956,
+  "words": 7033,
+  "lines": 279,
+  "chars": 7044,
+  "chars_per_s_overall": 10.9048,
+  "chars_per_s_speech_only": 15.0874,
+  "tokens_per_min": 653.2643,
+  "speech_pct": 72.2772,
+  "first_word_s": 0.32,
+  "first_30s_chars_per_s": 12.4,
+  "line_chars": {
+    "mean": 25.2473,
+    "p10": 7.0,
+    "p25": 12.5,
+    "p50": 21.0,
+    "p75": 31.0,
+    "p90": 50.0
+  },
+  "line_dur_s": {
+    "mean": 1.6734,
+    "p10": 0.52,
+    "p25": 0.8195,
+    "p50": 1.339,
+    "p75": 1.9795,
+    "p90": 3.26
+  },
+  "gaps_s": {
+    "p10": 0.32,
+    "p25": 0.36,
+    "p50": 0.44,
+    "p75": 0.64,
+    "p90": 0.866
+  },
+  "gap_counts": {
+    "ge0.5": 108,
+    "ge0.7": 54,
+    "ge1.0": 19,
+    "ge1.5": 5,
+    "ge2.0": 4,
+    "ge3.0": 4
+  },
+  "pauses_ge1.5s_per_min": 0.4644,
+  "window_s": 60.0,
+  "per_episode": [
+    {
+      "ep": 1,
+      "chars_per_s": 11.2154,
+      "speech_pct": 72.1977,
+      "tokens": 1457,
+      "pauses_ge1.5s": 0
+    },
+    {
+      "ep": 2,
+      "chars_per_s": 10.7795,
+      "speech_pct": 72.4913,
+      "tokens": 1365,
+      "pauses_ge1.5s": 1
+    },
+    {
+      "ep": 3,
+      "chars_per_s": 10.6434,
+      "speech_pct": 70.1395,
+      "tokens": 1372,
+      "pauses_ge1.5s": 2
+    },
+    {
+      "ep": 4,
+      "chars_per_s": 10.1846,
+      "speech_pct": 71.5438,
+      "tokens": 1319,
+      "pauses_ge1.5s": 1
+    },
+    {
+      "ep": 5,
+      "chars_per_s": 11.6963,
+      "speech_pct": 75.0031,
+      "tokens": 1520,
+      "pauses_ge1.5s": 1
+    }
+  ]
+}

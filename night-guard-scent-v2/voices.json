@@ -1,0 +1,11 @@
+{
+  "model": "eleven_v4_turbo",
+  "say": {"รปภ.": "รอปอพอ"},
+  "voices": {
+    "ปราบ": {"name": "KhunArm", "id": "H2FYkCaatPb6OYfR99Qk"},
+    "แก้ว": {"name": "Noon", "id": "32zqQlhck0djKKcStLSB"},
+    "เฮียชัย": {"name": "Pikiir", "id": "wwlSjZ6z5ZVMXPlwGV6Q"},
+    "ป้าติ๋ม": {"name": "Namfon", "id": "HxQ6dE4ezwboKdGdhgp0"},
+    "ธีร์": {"name": "Krit", "id": "RLUXW5BRMcIIs6aWEnJ9"}
+  }
+}

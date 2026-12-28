@@ -1,0 +1,16 @@
+{
+  "source": "W_AvcaxFG0A.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.7,
+  "true_peak_dbfs": -0.6,
+  "duration_s": 3935.0393,
+  "bass_hits_all_ge-30dbfs": 159,
+  "bass_hits_strong_ge-26dbfs": 126,
+  "bass_hits_per_min": 2.4244,
+  "silences_ge0.6s_at-35db": 21,
+  "silence_total_s": 18.1964,
+  "voice_median_dbfs": -17.3581,
+  "gap_median_dbfs": -32.6587,
+  "bed_under_voice_db": 15.3006,
+  "gap_share_below_-50dbfs": 0.0191
+}

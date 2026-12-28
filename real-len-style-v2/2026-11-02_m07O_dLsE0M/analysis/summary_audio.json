@@ -1,0 +1,16 @@
+{
+  "source": "m07O_dLsE0M.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 6.5,
+  "true_peak_dbfs": -1.2,
+  "duration_s": 668.8508,
+  "bass_hits_all_ge-30dbfs": 7,
+  "bass_hits_strong_ge-26dbfs": 7,
+  "bass_hits_per_min": 0.6279,
+  "silences_ge0.6s_at-35db": 48,
+  "silence_total_s": 43.7671,
+  "voice_median_dbfs": -18.5638,
+  "gap_median_dbfs": -46.9651,
+  "bed_under_voice_db": 28.4014,
+  "gap_share_below_-50dbfs": 0.3888
+}

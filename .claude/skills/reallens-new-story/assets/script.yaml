@@ -1,0 +1,12 @@
+# บทหนึ่งตอน: หนึ่งรายการต่อหนึ่งประโยคพูด ช็อตที่ไม่มีเสียงพูดให้ text: "" แล้วใส่ hold_s
+# marks ที่ใช้ได้: rule<n>.planted | rule<n>.tested | rule<n>.paid_off
+#                  clue<n> | clue<n>.paid_off | counter=<เลข> | twist | refrain
+ep: 1
+lines:
+  - speaker: "<ชื่อผู้พูด>"
+    text: "<ประโยคพูด>"
+    visual: "<ภาพที่เห็น: ฉาก ใคร ทำอะไร ระยะ>"
+    card: ""              # การ์ดหรือข้อความบนจอ
+    sfx: ""
+    pause_after_s: 0.6    # ปกติราว 0.6 ช่วงเงียบหลังช็อก 1.5-3
+    marks: []

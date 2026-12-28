@@ -1,0 +1,46 @@
+{
+  "duration_s": 1746.21,
+  "words": 14947,
+  "lines": 905,
+  "chars": 14997,
+  "chars_per_s_overall": 8.5883,
+  "chars_per_s_speech_only": 14.5121,
+  "tokens_per_min": 513.5808,
+  "speech_pct": 59.1802,
+  "first_word_s": 0.12,
+  "first_30s_chars_per_s": 8.9,
+  "line_chars": {
+    "mean": 16.5713,
+    "p10": 6.0,
+    "p25": 10.0,
+    "p50": 15.0,
+    "p75": 21.0,
+    "p90": 29.0
+  },
+  "line_dur_s": {
+    "mean": 1.1419,
+    "p10": 0.48,
+    "p25": 0.719,
+    "p50": 1.0,
+    "p75": 1.44,
+    "p90": 1.959
+  },
+  "gaps_s": {
+    "p10": 0.4,
+    "p25": 0.521,
+    "p50": 0.68,
+    "p75": 0.841,
+    "p90": 1.135
+  },
+  "gap_counts": {
+    "ge0.5": 713,
+    "ge0.7": 415,
+    "ge1.0": 119,
+    "ge1.5": 70,
+    "ge2.0": 37,
+    "ge3.0": 7
+  },
+  "pauses_ge1.5s_per_min": 2.4052,
+  "window_s": 300.0,
+  "per_episode": []
+}

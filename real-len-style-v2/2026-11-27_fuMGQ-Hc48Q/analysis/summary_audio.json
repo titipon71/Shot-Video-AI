@@ -1,0 +1,16 @@
+{
+  "source": "fuMGQ-Hc48Q.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.3,
+  "true_peak_dbfs": -1.5,
+  "duration_s": 1806.2338,
+  "bass_hits_all_ge-30dbfs": 24,
+  "bass_hits_strong_ge-26dbfs": 18,
+  "bass_hits_per_min": 0.7972,
+  "silences_ge0.6s_at-35db": 37,
+  "silence_total_s": 29.2639,
+  "voice_median_dbfs": -17.7787,
+  "gap_median_dbfs": -39.5675,
+  "bed_under_voice_db": 21.7888,
+  "gap_share_below_-50dbfs": 0.0827
+}

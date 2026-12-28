@@ -1,0 +1,5 @@
+window_start_s,window_end_s,chars_per_s_overall,chars_per_s_speech_only,tokens_per_min,silence_pct,pauses_ge1.5s
+0,300,9.973,14.483,590.4,31.136,2
+300,600,9.253,14.653,547.8,36.851,0
+600,900,9.05,14.297,541.2,36.702,4
+900,1199.984,9.034,14.986,538.029,39.716,2

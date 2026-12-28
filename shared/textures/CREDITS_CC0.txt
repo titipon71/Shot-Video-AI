@@ -1,0 +1,26 @@
+# CC0 Surface Textures Manifest (Poly Haven + Deterministic Paper Grain)
+# License: CC0 1.0 Universal (Public Domain — free for personal and commercial use, no attribution required)
+
+- wood_planks.jpg: Poly Haven 'weathered_brown_planks' (CC0) — Weathered vertical/horizontal wooden hut planks | https://polyhaven.com/a/weathered_brown_planks
+- rough_wood.jpg: Poly Haven 'rough_wood' (CC0) — Rough weathered timber beams, shutters, furniture | https://polyhaven.com/a/rough_wood
+- plaster_wall.jpg: Poly Haven 'damaged_plaster' (CC0) — Weathered temple stucco, concrete columns, poles | https://polyhaven.com/a/damaged_plaster
+- courtyard_dirt.jpg: Poly Haven 'dirt_floor' (CC0) — Rural temple courtyard dirt and raked sand | https://polyhaven.com/a/dirt_floor
+- woven_linen.jpg: Poly Haven 'rough_linen' (CC0) — Monk robes, hanging temple cloth, pillows | https://polyhaven.com/a/rough_linen
+- woven_reed.jpg: Poly Haven 'bamboo_wall' (CC0) — Thai woven reed mat (เสื่อกก) and bamboo basket | https://polyhaven.com/a/bamboo_wall
+- tarnished_metal.jpg: Poly Haven 'metal_plate_02' (CC0) — Hammered/tarnished brass takrut and etched yantra plate | https://polyhaven.com/a/metal_plate_02
+- paper_grain.png: Procedurally generated deterministic seamless matte paper grain (CC0)
+- asphalt.jpg: Poly Haven 'asphalt_02' (CC0) — ถนน | https://polyhaven.com/a/asphalt_02
+- roof_tiles.jpg: Poly Haven 'clay_roof_tiles_02' (CC0) — กระเบื้องหลังคา | https://polyhaven.com/a/clay_roof_tiles_02
+- plaster_clean.jpg: Poly Haven 'painted_plaster_wall' (CC0) — ผนังบ้านทาสี | https://polyhaven.com/a/painted_plaster_wall
+- concrete.jpg: Poly Haven 'concrete_floor_worn_001' (CC0) — ทางเท้า รั้วปูน | https://polyhaven.com/a/concrete_floor_worn_001
+- brick.jpg: Poly Haven 'brick_wall_006' (CC0) — กำแพงอิฐ | https://polyhaven.com/a/brick_wall_006
+- wood_table.jpg: Poly Haven 'wood_table_001' (CC0) — โต๊ะ เฟอร์นิเจอร์ | https://polyhaven.com/a/wood_table_001
+- wood_floor.jpg: Poly Haven 'laminate_floor_02' (CC0) — พื้นไม้ในบ้าน | https://polyhaven.com/a/laminate_floor_02
+- denim.jpg: Poly Haven 'denim_fabric' (CC0) — ผ้าหนา เครื่องแบบ | https://polyhaven.com/a/denim_fabric
+- velvet.jpg: Poly Haven 'velour_velvet' (CC0) — ผ้าม่าน | https://polyhaven.com/a/velour_velvet
+- hessian.jpg: Poly Haven 'hessian_230' (CC0) — ผ้าทอหยาบ | https://polyhaven.com/a/hessian_230
+- book_cloth.jpg: Poly Haven 'book_pattern' (CC0) — ปกสมุด | https://polyhaven.com/a/book_pattern
+- leaves.jpg: Poly Haven 'leafy_grass' (CC0) — พุ่มไม้ | https://polyhaven.com/a/leafy_grass
+- bark.jpg: Poly Haven 'bark_brown_02' (CC0) — เปลือกไม้ | https://polyhaven.com/a/bark_brown_02
+- corrugated.jpg: Poly Haven 'corrugated_iron' (CC0) — สังกะสี ประตูเหล็ก | https://polyhaven.com/a/corrugated_iron
+- leather.jpg: Poly Haven 'brown_leather' (CC0) — หนัง | https://polyhaven.com/a/brown_leather

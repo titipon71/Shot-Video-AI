@@ -1,0 +1,200 @@
+{
+  "threshold": 0.1,
+  "min_gap_s": 0.3,
+  "duration_s": 1223.831,
+  "cuts": 402,
+  "shots": 403,
+  "mean_s": 3.0368,
+  "median_s": 2.8667,
+  "p5": 1.3333,
+  "p10": 1.5333,
+  "p25": 2.0333,
+  "p50": 2.8667,
+  "p75": 3.7167,
+  "p90": 4.6267,
+  "p95": 5.8433,
+  "cuts_per_min": 19.7086,
+  "buckets": {
+    "lt2": 97,
+    "2to5": 273,
+    "5to10": 33,
+    "ge10": 0
+  },
+  "first_60s": {
+    "shots": 22,
+    "median_s": 2.7333
+  },
+  "last_180s": {
+    "shots": 55,
+    "median_s": 2.9
+  },
+  "longest": [
+    {
+      "start_s": 819.3,
+      "dur_s": 9.9333
+    },
+    {
+      "start_s": 474.4333,
+      "dur_s": 9.8
+    },
+    {
+      "start_s": 679.1,
+      "dur_s": 7.8333
+    },
+    {
+      "start_s": 1216.1333,
+      "dur_s": 7.6977
+    },
+    {
+      "start_s": 406.0667,
+      "dur_s": 6.8667
+    },
+    {
+      "start_s": 421.5333,
+      "dur_s": 6.7667
+    },
+    {
+      "start_s": 1209.5,
+      "dur_s": 6.6333
+    },
+    {
+      "start_s": 86.0667,
+      "dur_s": 6.5
+    },
+    {
+      "start_s": 1090.6,
+      "dur_s": 6.4333
+    },
+    {
+      "start_s": 636.1333,
+      "dur_s": 6.4
+    }
+  ],
+  "window_s": 300.0,
+  "windows": [
+    {
+      "start_s": 0.0,
+      "shots": 106,
+      "median_s": 2.7833,
+      "cuts_per_min": 21.2
+    },
+    {
+      "start_s": 300.0,
+      "shots": 94,
+      "median_s": 3.1,
+      "cuts_per_min": 18.8
+    },
+    {
+      "start_s": 600.0,
+      "shots": 95,
+      "median_s": 2.9667,
+      "cuts_per_min": 19.0
+    },
+    {
+      "start_s": 900.0,
+      "shots": 105,
+      "median_s": 2.7333,
+      "cuts_per_min": 21.0
+    },
+    {
+      "start_s": 1200.0,
+      "shots": 3,
+      "median_s": 6.6333,
+      "cuts_per_min": 7.5532
+    }
+  ],
+  "per_episode": [
+    {
+      "ep": 1,
+      "shots": 58,
+      "median_s": 2.9333,
+      "mean_s": 3.0891
+    },
+    {
+      "ep": 2,
+      "shots": 66,
+      "median_s": 2.6,
+      "mean_s": 2.6116
+    },
+    {
+      "ep": 3,
+      "shots": 54,
+      "median_s": 3.1667,
+      "mean_s": 3.2185
+    },
+    {
+      "ep": 4,
+      "shots": 51,
+      "median_s": 3.2,
+      "mean_s": 3.4085
+    },
+    {
+      "ep": 5,
+      "shots": 50,
+      "median_s": 3.3333,
+      "mean_s": 3.4467
+    },
+    {
+      "ep": 6,
+      "shots": 70,
+      "median_s": 2.4667,
+      "mean_s": 2.5029
+    },
+    {
+      "ep": 7,
+      "shots": 54,
+      "median_s": 2.9333,
+      "mean_s": 3.2802
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.05,
+      "cuts": 425,
+      "median_s": 2.75,
+      "mean_s": 2.8728
+    },
+    {
+      "threshold": 0.08,
+      "cuts": 411,
+      "median_s": 2.8,
+      "mean_s": 2.9705
+    },
+    {
+      "threshold": 0.1,
+      "cuts": 402,
+      "median_s": 2.8667,
+      "mean_s": 3.0368
+    },
+    {
+      "threshold": 0.12,
+      "cuts": 393,
+      "median_s": 2.9,
+      "mean_s": 3.1062
+    },
+    {
+      "threshold": 0.15,
+      "cuts": 374,
+      "median_s": 2.9667,
+      "mean_s": 3.2635
+    },
+    {
+      "threshold": 0.2,
+      "cuts": 317,
+      "median_s": 3.2,
+      "mean_s": 3.8485
+    },
+    {
+      "threshold": 0.3,
+      "cuts": 185,
+      "median_s": 4.0,
+      "mean_s": 6.5797
+    },
+    {
+      "threshold": 0.4,
+      "cuts": 104,
+      "median_s": 6.6333,
+      "mean_s": 11.6555
+    }
+  ]
+}

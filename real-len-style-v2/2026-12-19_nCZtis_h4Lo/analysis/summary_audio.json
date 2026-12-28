@@ -1,0 +1,16 @@
+{
+  "source": "nCZtis_h4Lo.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 3.9,
+  "true_peak_dbfs": 0.7,
+  "duration_s": 2458.1109,
+  "bass_hits_all_ge-30dbfs": 40,
+  "bass_hits_strong_ge-26dbfs": 18,
+  "bass_hits_per_min": 0.9764,
+  "silences_ge0.6s_at-35db": 46,
+  "silence_total_s": 37.6286,
+  "voice_median_dbfs": -17.5349,
+  "gap_median_dbfs": -39.1667,
+  "bed_under_voice_db": 21.6318,
+  "gap_share_below_-50dbfs": 0.1372
+}

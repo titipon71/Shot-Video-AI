@@ -1,0 +1,16 @@
+{
+  "source": "VxDH53xpiEw.mp4",
+  "integrated_lufs": -14.3,
+  "lra_lu": 6.9,
+  "true_peak_dbfs": -1.0,
+  "duration_s": 608.2699,
+  "bass_hits_all_ge-30dbfs": 12,
+  "bass_hits_strong_ge-26dbfs": 10,
+  "bass_hits_per_min": 1.1837,
+  "silences_ge0.6s_at-35db": 9,
+  "silence_total_s": 8.3202,
+  "voice_median_dbfs": -17.991,
+  "gap_median_dbfs": -32.2515,
+  "bed_under_voice_db": 14.2605,
+  "gap_share_below_-50dbfs": 0.0233
+}

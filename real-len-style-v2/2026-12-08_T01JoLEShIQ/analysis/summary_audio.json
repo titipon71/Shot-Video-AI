@@ -1,0 +1,16 @@
+{
+  "source": "T01JoLEShIQ.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 5.2,
+  "true_peak_dbfs": -1.5,
+  "duration_s": 1799.5232,
+  "bass_hits_all_ge-30dbfs": 35,
+  "bass_hits_strong_ge-26dbfs": 19,
+  "bass_hits_per_min": 1.167,
+  "silences_ge0.6s_at-35db": 8,
+  "silence_total_s": 6.1441,
+  "voice_median_dbfs": -17.7933,
+  "gap_median_dbfs": -36.9266,
+  "bed_under_voice_db": 19.1333,
+  "gap_share_below_-50dbfs": 0.0217
+}

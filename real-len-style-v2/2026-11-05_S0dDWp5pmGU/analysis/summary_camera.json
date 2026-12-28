@@ -1,0 +1,74 @@
+{
+  "shots_fitted": 125,
+  "shots_ok": 121,
+  "min_ncc": 0.5,
+  "zoom_pct_per_s": {
+    "p10": 0.9719,
+    "p25": 1.3674,
+    "p50": 1.8008,
+    "p75": 2.2855,
+    "p90": 3.148
+  },
+  "median_zoom_of_zooming_shots": 1.8008,
+  "share_push_in_gt0.5": 0.9587,
+  "share_push_in_gt1.5": 0.7025,
+  "share_pull_out_lt-0.5": 0.0248,
+  "share_still": 0.0165,
+  "share_pan_x_gt0.5": 0.3223,
+  "share_pan_y_gt0.5": 0.3884,
+  "median_pan_x_of_panning": 0.744,
+  "strongest_push_in": [
+    {
+      "start_s": 396.8,
+      "dur_s": 3.2,
+      "zoom": 4.5137
+    },
+    {
+      "start_s": 488.0,
+      "dur_s": 4.0,
+      "zoom": 3.9321
+    },
+    {
+      "start_s": 184.5,
+      "dur_s": 4.0,
+      "zoom": 3.9214
+    },
+    {
+      "start_s": 496.0,
+      "dur_s": 2.6,
+      "zoom": 3.7853
+    },
+    {
+      "start_s": 25.2,
+      "dur_s": 4.2,
+      "zoom": 3.7008
+    }
+  ],
+  "typical": [
+    {
+      "start_s": 235.0,
+      "dur_s": 5.0,
+      "zoom": 1.8008
+    },
+    {
+      "start_s": 530.0,
+      "dur_s": 5.0,
+      "zoom": 1.8008
+    },
+    {
+      "start_s": 550.0,
+      "dur_s": 5.0,
+      "zoom": 1.8008
+    },
+    {
+      "start_s": 344.9,
+      "dur_s": 4.2,
+      "zoom": 1.8232
+    },
+    {
+      "start_s": 329.6,
+      "dur_s": 5.1,
+      "zoom": 1.8326
+    }
+  ]
+}

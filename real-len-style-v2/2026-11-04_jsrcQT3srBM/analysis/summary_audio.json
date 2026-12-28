@@ -1,0 +1,16 @@
+{
+  "source": "jsrcQT3srBM.mp4",
+  "integrated_lufs": -14.5,
+  "lra_lu": 6.1,
+  "true_peak_dbfs": -1.6,
+  "duration_s": 1774.1671,
+  "bass_hits_all_ge-30dbfs": 4,
+  "bass_hits_strong_ge-26dbfs": 4,
+  "bass_hits_per_min": 0.1353,
+  "silences_ge0.6s_at-35db": 197,
+  "silence_total_s": 181.4635,
+  "voice_median_dbfs": -18.7071,
+  "gap_median_dbfs": -48.9227,
+  "bed_under_voice_db": 30.2156,
+  "gap_share_below_-50dbfs": 0.4539
+}

@@ -1,0 +1,10 @@
+node_modules/
+renders/
+*.wav
+ep*/assets/audio/test*/
+.hyperframes/
+snapshots/
+ep*/assets/plates/
+!kit/sfx/*.wav
+!ep*/assets/audio/voice/*.wav
+assemble/*.mp4

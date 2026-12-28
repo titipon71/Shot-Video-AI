@@ -1,0 +1,16 @@
+{
+  "source": "WYCL5kiQaJs.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 4.3,
+  "true_peak_dbfs": -1.5,
+  "duration_s": 2326.2679,
+  "bass_hits_all_ge-30dbfs": 25,
+  "bass_hits_strong_ge-26dbfs": 16,
+  "bass_hits_per_min": 0.6448,
+  "silences_ge0.6s_at-35db": 30,
+  "silence_total_s": 26.669,
+  "voice_median_dbfs": -17.5842,
+  "gap_median_dbfs": -41.1269,
+  "bed_under_voice_db": 23.5428,
+  "gap_share_below_-50dbfs": 0.1194
+}

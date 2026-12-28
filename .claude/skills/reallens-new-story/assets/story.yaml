@@ -1,0 +1,46 @@
+# โครงเรื่อง: ไฟล์เดียวที่เป็นเจ้าของข้อเท็จจริงทั้งเรื่อง
+# ตำแหน่งเขียนเป็น "ep<ตอน> MM:SS" นับเวลาภายในตอนนั้น เช่น "ep2 01:10"
+# ช่องที่ยังมี <...> ถือว่ายังไม่กรอก ตรวจด้วย scripts/check_story.py
+
+id: "<story-id>"
+status: plan              # concept | plan | script_ep1 | video_ep1 | rest | done
+title: "<ข้อห้าม + สถานที่> | <ชื่อเรื่อง> (เต็มเรื่อง)"
+family: "<ก-ฉ>"           # คู่มือข้อ 3
+closest_reference: "<โฟลเดอร์ต้นแบบ>"
+different_from_reference: "<ต่างจากต้นแบบตรงไหน>"
+logline: "<ใคร เจออะไร ที่ไหน ต้องทำอะไรก่อนอะไรจะเกิด>"
+
+narrator: {name: "<ชื่อ>", age: 0, job: "<อาชีพ>", cannot_leave: "<เหตุ>", secret: "<ความลับ>"}
+opposition: {name: "<คนหรือระบบ>", wants: "<ต้องการอะไร>", polite_line: "<ประโยคสุภาพประจำตัว>"}
+cast: []                  # {name, role, look, source: man|woman|new}
+
+rules:                    # planted < tested < paid_off
+  - {n: 1, text: "<ข้อห้าม>", seems: "<คนดูเข้าใจว่า>", really: "<ความจริง>",
+     planted: "ep1 00:03", tested: "ep2 01:00", paid_off: "ep4 01:30"}
+
+counter:
+  object: "<ของที่เห็นได้>"
+  behaviour: down         # down | up | free (free = ไม่ตรง โกหก หรือสวนกันโดยตั้งใจ)
+  why_last_number: "<เลขสุดท้ายหมายถึงอะไร>"
+  values:                 # ทุกครั้งที่เลขขึ้นจอหรือถูกพูด
+    - {at: "ep1 00:40", value: 5}
+
+clues:                    # อย่างน้อย 3 ชิ้น คนดูเห็นก่อนจุดพลิก
+  - {n: 1, what: "<ของหรือภาพ>", looks_like: "<ตอนแรกดูเป็น>", planted: "ep1 00:10", paid_off: "ep4 01:30"}
+
+twist: {what: "<ความจริง>", at: "ep4 01:30"}
+refrain: {line: "<ประโยคสั้นที่กลับมา>", at: ["ep1 00:30", "ep3 01:00", "ep5 01:40"]}
+devices: []               # 3-5 กลไกจากคู่มือข้อ 8
+ending: {what: "<เกิดอะไร>", cost: "<เสียอะไร>", mirrors_opening: "<ภาพเปิดที่กลับมา>"}
+
+look: {card_material: "<วัสดุเดียว>", normal: "<สี>", danger: "<สี>", red_means: "<ความหมายเดียว>"}
+sound: {signature: "<เสียงประจำเรื่อง>", bass_means: "<ความหมายเดียว>"}
+sets: []                  # ฉากหลัก 3-5 ฉากสำหรับแบบสั้น
+
+facts: {}                 # รหัสห้อง ยอดเงิน ทะเบียน ฯลฯ ที่ต้องเหมือนเดิมทุกครั้ง
+clock:                    # เวลาในเรื่องที่ขึ้นจอหรือถูกพูด วันที่ 1 = d1 ฉากย้อนอดีตใส่ flashback: true
+  - {at: "ep1 00:05", story: "d1 23:40"}
+
+targets: {minutes: 10.5, chars_per_s: 15, speech_pct: 62}
+episodes:
+  - {n: 1, title: "<ชื่อตอน>", seconds: 126, does: "<เรื่องเดินไปไหน>", ends_with: "<ข้อมูลใหม่>"}

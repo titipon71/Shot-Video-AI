@@ -1,0 +1,659 @@
+{
+  "duration_s": 583.61,
+  "shots": {
+    "threshold": 0.1,
+    "min_gap_s": 0.3,
+    "duration_s": 583.61,
+    "cuts": 174,
+    "shots": 175,
+    "mean_s": 3.3349,
+    "median_s": 3.2,
+    "p5": 1.3467,
+    "p10": 1.64,
+    "p25": 2.3,
+    "p50": 3.2,
+    "p75": 4.0,
+    "p90": 4.96,
+    "p95": 5.7,
+    "cuts_per_min": 17.8887,
+    "buckets": {
+      "lt2": 31,
+      "2to5": 126,
+      "5to10": 17,
+      "ge10": 1
+    },
+    "first_60s": {
+      "shots": 21,
+      "median_s": 2.8
+    },
+    "last_180s": {
+      "shots": 50,
+      "median_s": 3.25
+    },
+    "longest": [
+      {
+        "start_s": 569.2,
+        "dur_s": 14.41
+      },
+      {
+        "start_s": 420.2667,
+        "dur_s": 9.3
+      },
+      {
+        "start_s": 122.9,
+        "dur_s": 9.1
+      },
+      {
+        "start_s": 436.5667,
+        "dur_s": 8.9
+      },
+      {
+        "start_s": 204.5,
+        "dur_s": 7.4
+      },
+      {
+        "start_s": 137.0,
+        "dur_s": 7.3
+      },
+      {
+        "start_s": 42.4,
+        "dur_s": 6.2
+      },
+      {
+        "start_s": 457.6667,
+        "dur_s": 5.7333
+      },
+      {
+        "start_s": 164.6,
+        "dur_s": 5.7
+      },
+      {
+        "start_s": 110.7,
+        "dur_s": 5.7
+      }
+    ],
+    "window_s": 60.0,
+    "windows": [
+      {
+        "start_s": 0.0,
+        "shots": 21,
+        "median_s": 2.8,
+        "cuts_per_min": 21.0
+      },
+      {
+        "start_s": 60.0,
+        "shots": 19,
+        "median_s": 3.1,
+        "cuts_per_min": 19.0
+      },
+      {
+        "start_s": 120.0,
+        "shots": 16,
+        "median_s": 3.1,
+        "cuts_per_min": 16.0
+      },
+      {
+        "start_s": 180.0,
+        "shots": 16,
+        "median_s": 3.7,
+        "cuts_per_min": 16.0
+      },
+      {
+        "start_s": 240.0,
+        "shots": 18,
+        "median_s": 3.2,
+        "cuts_per_min": 18.0
+      },
+      {
+        "start_s": 300.0,
+        "shots": 19,
+        "median_s": 3.2,
+        "cuts_per_min": 19.0
+      },
+      {
+        "start_s": 360.0,
+        "shots": 20,
+        "median_s": 3.2,
+        "cuts_per_min": 20.0
+      },
+      {
+        "start_s": 420.0,
+        "shots": 16,
+        "median_s": 3.45,
+        "cuts_per_min": 16.0
+      },
+      {
+        "start_s": 480.0,
+        "shots": 20,
+        "median_s": 2.55,
+        "cuts_per_min": 20.0
+      },
+      {
+        "start_s": 540.0,
+        "shots": 10,
+        "median_s": 3.45,
+        "cuts_per_min": 13.7583
+      }
+    ],
+    "per_episode": [
+      {
+        "ep": 1,
+        "shots": 42,
+        "median_s": 3.1,
+        "mean_s": 3.1429
+      },
+      {
+        "ep": 2,
+        "shots": 30,
+        "median_s": 3.45,
+        "mean_s": 3.6689
+      },
+      {
+        "ep": 3,
+        "shots": 34,
+        "median_s": 3.25,
+        "mean_s": 3.3265
+      },
+      {
+        "ep": 4,
+        "shots": 32,
+        "median_s": 3.25,
+        "mean_s": 3.3823
+      },
+      {
+        "ep": 5,
+        "shots": 37,
+        "median_s": 2.8,
+        "mean_s": 3.2489
+      }
+    ],
+    "sweep": [
+      {
+        "threshold": 0.05,
+        "cuts": 182,
+        "median_s": 3.1667,
+        "mean_s": 3.1891
+      },
+      {
+        "threshold": 0.08,
+        "cuts": 180,
+        "median_s": 3.2,
+        "mean_s": 3.2244
+      },
+      {
+        "threshold": 0.1,
+        "cuts": 174,
+        "median_s": 3.2,
+        "mean_s": 3.3349
+      },
+      {
+        "threshold": 0.12,
+        "cuts": 163,
+        "median_s": 3.25,
+        "mean_s": 3.5586
+      },
+      {
+        "threshold": 0.15,
+        "cuts": 151,
+        "median_s": 3.3,
+        "mean_s": 3.8395
+      },
+      {
+        "threshold": 0.2,
+        "cuts": 119,
+        "median_s": 3.55,
+        "mean_s": 4.8634
+      },
+      {
+        "threshold": 0.3,
+        "cuts": 68,
+        "median_s": 5.2,
+        "mean_s": 8.4581
+      },
+      {
+        "threshold": 0.4,
+        "cuts": 46,
+        "median_s": 8.1,
+        "mean_s": 12.4172
+      }
+    ]
+  },
+  "camera": {
+    "shots_fitted": 169,
+    "shots_ok": 165,
+    "min_ncc": 0.5,
+    "zoom_pct_per_s": {
+      "p10": 0.9827,
+      "p25": 1.6223,
+      "p50": 2.4558,
+      "p75": 3.5722,
+      "p90": 4.787
+    },
+    "median_zoom_of_zooming_shots": 2.6222,
+    "share_push_in_gt0.5": 0.9394,
+    "share_push_in_gt1.5": 0.7879,
+    "share_pull_out_lt-0.5": 0.0424,
+    "share_still": 0.0,
+    "share_pan_x_gt0.5": 0.5152,
+    "share_pan_y_gt0.5": 0.8121,
+    "median_pan_x_of_panning": 1.2019,
+    "strongest_push_in": [
+      {
+        "start_s": 509.5,
+        "dur_s": 1.3,
+        "zoom": 13.4392
+      },
+      {
+        "start_s": 456.067,
+        "dur_s": 1.6,
+        "zoom": 13.3329
+      },
+      {
+        "start_s": 153.8,
+        "dur_s": 1.4,
+        "zoom": 11.3558
+      },
+      {
+        "start_s": 119.5,
+        "dur_s": 1.6,
+        "zoom": 9.0732
+      },
+      {
+        "start_s": 121.1,
+        "dur_s": 1.8,
+        "zoom": 7.3527
+      }
+    ],
+    "typical": [
+      {
+        "start_s": 296.467,
+        "dur_s": 4.7,
+        "zoom": 2.4558
+      },
+      {
+        "start_s": 183.1,
+        "dur_s": 4.5,
+        "zoom": 2.4535
+      },
+      {
+        "start_s": 262.967,
+        "dur_s": 3.5,
+        "zoom": 2.4334
+      },
+      {
+        "start_s": 59.0,
+        "dur_s": 3.2,
+        "zoom": 2.5224
+      },
+      {
+        "start_s": 215.3,
+        "dur_s": 3.5,
+        "zoom": 2.5227
+      }
+    ]
+  },
+  "captions": {
+    "captions": 365,
+    "per_min": 37.5251,
+    "dur_s": {
+      "mean": 1.297,
+      "p10": 0.8,
+      "p25": 1.0,
+      "p50": 1.2,
+      "p75": 1.6,
+      "p90": 1.8
+    },
+    "dur_hist": {
+      "<0.5": 12,
+      "0.5-1": 51,
+      "1-1.5": 179,
+      "1.5-2": 88,
+      "2-2.5": 33,
+      "2.5-3": 2,
+      "3-4": 0,
+      "4-6": 0,
+      "6+": 0
+    },
+    "blank_total_s": 106.4,
+    "blank_share": 0.1823,
+    "chars_per_caption": {
+      "mean": 14.5452,
+      "p10": 7.0,
+      "p25": 10.0,
+      "p50": 14.0,
+      "p75": 19.0,
+      "p90": 23.0
+    },
+    "words_per_caption": {
+      "mean": 14.4411,
+      "p10": 6.0,
+      "p25": 10.0,
+      "p50": 14.0,
+      "p75": 19.0,
+      "p90": 23.0
+    },
+    "cuts_on_caption_change_within_0.2s": 0.523,
+    "random_baseline_within_0.2s": 0.2595
+  },
+  "speech": {
+    "duration_s": 583.61,
+    "words": 5520,
+    "lines": 256,
+    "chars": 5558,
+    "chars_per_s_overall": 9.5235,
+    "chars_per_s_speech_only": 15.2412,
+    "tokens_per_min": 567.5023,
+    "speech_pct": 62.485,
+    "first_word_s": 0.24,
+    "first_30s_chars_per_s": 12.0333,
+    "line_chars": {
+      "mean": 21.7109,
+      "p10": 8.0,
+      "p25": 12.0,
+      "p50": 18.0,
+      "p75": 28.0,
+      "p90": 44.0
+    },
+    "line_dur_s": {
+      "mean": 1.4245,
+      "p10": 0.56,
+      "p25": 0.779,
+      "p50": 1.1595,
+      "p75": 1.6873,
+      "p90": 2.8
+    },
+    "gaps_s": {
+      "p10": 0.34,
+      "p25": 0.441,
+      "p50": 0.641,
+      "p75": 1.0,
+      "p90": 1.5124
+    },
+    "gap_counts": {
+      "ge0.5": 178,
+      "ge0.7": 112,
+      "ge1.0": 65,
+      "ge1.5": 28,
+      "ge2.0": 10,
+      "ge3.0": 2
+    },
+    "pauses_ge1.5s_per_min": 2.8786,
+    "window_s": 60.0,
+    "per_episode": [
+      {
+        "ep": 1,
+        "chars_per_s": 9.4651,
+        "speech_pct": 65.5248,
+        "tokens": 1204,
+        "pauses_ge1.5s": 5
+      },
+      {
+        "ep": 2,
+        "chars_per_s": 9.4909,
+        "speech_pct": 61.0582,
+        "tokens": 1037,
+        "pauses_ge1.5s": 4
+      },
+      {
+        "ep": 3,
+        "chars_per_s": 10.2456,
+        "speech_pct": 65.1605,
+        "tokens": 1162,
+        "pauses_ge1.5s": 7
+      },
+      {
+        "ep": 4,
+        "chars_per_s": 9.3056,
+        "speech_pct": 60.5556,
+        "tokens": 1000,
+        "pauses_ge1.5s": 6
+      },
+      {
+        "ep": 5,
+        "chars_per_s": 9.1347,
+        "speech_pct": 59.779,
+        "tokens": 1117,
+        "pauses_ge1.5s": 6
+      }
+    ]
+  },
+  "audio": {
+    "source": "WqBKIxaQs_Y.mp4",
+    "integrated_lufs": -14.1,
+    "lra_lu": 7.1,
+    "true_peak_dbfs": -1.8,
+    "duration_s": 583.6104,
+    "bass_hits_all_ge-30dbfs": 7,
+    "bass_hits_strong_ge-26dbfs": 3,
+    "bass_hits_per_min": 0.7197,
+    "silences_ge0.6s_at-35db": 2,
+    "silence_total_s": 1.819,
+    "voice_median_dbfs": -18.2746,
+    "gap_median_dbfs": -33.974,
+    "bed_under_voice_db": 15.6995,
+    "gap_share_below_-50dbfs": 0.0168
+  },
+  "palette": {
+    "palette": [
+      {
+        "hex": "#1A292F",
+        "share": 0.2069,
+        "h": 197,
+        "s": 0.45,
+        "v": 0.19
+      },
+      {
+        "hex": "#2A3C42",
+        "share": 0.1703,
+        "h": 196,
+        "s": 0.36,
+        "v": 0.26
+      },
+      {
+        "hex": "#64655C",
+        "share": 0.1076,
+        "h": 66,
+        "s": 0.09,
+        "v": 0.4
+      },
+      {
+        "hex": "#80827A",
+        "share": 0.0985,
+        "h": 73,
+        "s": 0.06,
+        "v": 0.51
+      },
+      {
+        "hex": "#504B44",
+        "share": 0.0977,
+        "h": 37,
+        "s": 0.15,
+        "v": 0.32
+      },
+      {
+        "hex": "#0E1519",
+        "share": 0.0977,
+        "h": 200,
+        "s": 0.43,
+        "v": 0.1
+      },
+      {
+        "hex": "#A7A496",
+        "share": 0.0876,
+        "h": 51,
+        "s": 0.1,
+        "v": 0.66
+      },
+      {
+        "hex": "#C2C6BA",
+        "share": 0.0684,
+        "h": 78,
+        "s": 0.06,
+        "v": 0.78
+      },
+      {
+        "hex": "#3E2D23",
+        "share": 0.0363,
+        "h": 22,
+        "s": 0.42,
+        "v": 0.24
+      },
+      {
+        "hex": "#E6E8E1",
+        "share": 0.0291,
+        "h": 82,
+        "s": 0.03,
+        "v": 0.91
+      }
+    ],
+    "accents": [
+      {
+        "hex": "#A5373F",
+        "share_of_accent": 0.282
+      },
+      {
+        "hex": "#C59060",
+        "share_of_accent": 0.2049
+      },
+      {
+        "hex": "#3FBC75",
+        "share_of_accent": 0.1436
+      },
+      {
+        "hex": "#A98944",
+        "share_of_accent": 0.1366
+      },
+      {
+        "hex": "#4265BC",
+        "share_of_accent": 0.1208
+      },
+      {
+        "hex": "#E0BF73",
+        "share_of_accent": 0.1121
+      }
+    ],
+    "mean_value": 0.3771,
+    "mean_saturation": 0.3048,
+    "warm_share": 0.131,
+    "dark_share": 0.5718,
+    "frames": 584
+  },
+  "table": [
+    [
+      "ความยาว",
+      "09:43.6 (583.6 วิ)"
+    ],
+    [
+      "การตัดภาพ",
+      "175 ช็อต · ค่ากลาง 3.2 วิ · เฉลี่ย 3.33 วิ · p10–p90 1.6–5.0 วิ · 17.9 คัต/นาที"
+    ],
+    [
+      "กล้อง",
+      "push-in 94% ของช็อต · ค่ากลาง 2.5%/วิ · ซูมออก 4% · นิ่ง 0%"
+    ],
+    [
+      "ซับ",
+      "365 อัน (38/นาที) · ค่ากลาง 1.2 วิ · 14 ตัวอักษร/อัน"
+    ],
+    [
+      "ความเร็วพูด",
+      "15.2 ตัวอักษร/วิ ขณะพูด · 9.52 เฉลี่ยทั้งเรื่อง · 568 token/นาที"
+    ],
+    [
+      "สัดส่วนเสียงพูด",
+      "62% ของเวลา (ตัดบรรทัดที่ช่วงหยุด ≥0.3 วิ)"
+    ],
+    [
+      "ช่วงหยุดยาว",
+      "≥1.5 วิ 28 ครั้ง (2.88/นาที)"
+    ],
+    [
+      "ความดัง",
+      "-14.1 LUFS · LRA 7.1 LU · true peak -1.8 dBFS"
+    ],
+    [
+      "เพลงคลอ",
+      "ต่ำกว่าเสียงพูดประมาณ 16 dB"
+    ],
+    [
+      "เบสกระแทก",
+      "7 ครั้ง (แรง 3) · 0.72/นาที (25–90 Hz ขึ้น ≥8 dB ใน 0.4 วิ)"
+    ],
+    [
+      "ชุดสี (k-means)",
+      "`#1A292F` 21% `#2A3C42` 17% `#64655C` 11% `#80827A` 10% `#504B44` 10% `#0E1519` 10%"
+    ]
+  ],
+  "episodes": [
+    [
+      1,
+      "เบอร์ที่ 4,127",
+      0.0,
+      129.0,
+      129.0,
+      42,
+      3.1,
+      83,
+      65.5248,
+      9.4651,
+      5,
+      2
+    ],
+    [
+      2,
+      "แบงก์กงเต๊ก",
+      129.0,
+      239.0,
+      110.0,
+      30,
+      3.45,
+      71,
+      61.0582,
+      9.4909,
+      4,
+      1
+    ],
+    [
+      3,
+      "โต๊ะสี่สิบเอ็ด",
+      239.0,
+      353.0,
+      114.0,
+      34,
+      3.25,
+      66,
+      65.1605,
+      10.2456,
+      7,
+      0
+    ],
+    [
+      4,
+      "คืนที่ทุกเครื่องดัง",
+      353.0,
+      461.0,
+      108.0,
+      32,
+      3.25,
+      72,
+      60.5556,
+      9.3056,
+      6,
+      1
+    ],
+    [
+      5,
+      "พาก้องกลับบ้าน",
+      461.0,
+      583.61,
+      122.61,
+      37,
+      2.8,
+      73,
+      59.779,
+      9.1347,
+      6,
+      3
+    ]
+  ]
+}

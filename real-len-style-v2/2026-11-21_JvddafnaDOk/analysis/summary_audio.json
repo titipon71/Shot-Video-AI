@@ -1,0 +1,16 @@
+{
+  "source": "JvddafnaDOk.mp4",
+  "integrated_lufs": -14.2,
+  "lra_lu": 6.6,
+  "true_peak_dbfs": -1.7,
+  "duration_s": 2485.6497,
+  "bass_hits_all_ge-30dbfs": 16,
+  "bass_hits_strong_ge-26dbfs": 11,
+  "bass_hits_per_min": 0.3862,
+  "silences_ge0.6s_at-35db": 11,
+  "silence_total_s": 7.8917,
+  "voice_median_dbfs": -18.6471,
+  "gap_median_dbfs": -39.019,
+  "bed_under_voice_db": 20.3719,
+  "gap_share_below_-50dbfs": 0.0717
+}

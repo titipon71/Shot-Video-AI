@@ -1,0 +1,16 @@
+{
+  "source": "TC4tv3fBj-I.mp4",
+  "integrated_lufs": -14.0,
+  "lra_lu": 6.7,
+  "true_peak_dbfs": -1.2,
+  "duration_s": 1242.8713,
+  "bass_hits_all_ge-30dbfs": 12,
+  "bass_hits_strong_ge-26dbfs": 11,
+  "bass_hits_per_min": 0.5793,
+  "silences_ge0.6s_at-35db": 1,
+  "silence_total_s": 0.6937,
+  "voice_median_dbfs": -18.5598,
+  "gap_median_dbfs": -32.5514,
+  "bed_under_voice_db": 13.9917,
+  "gap_share_below_-50dbfs": 0.0
+}

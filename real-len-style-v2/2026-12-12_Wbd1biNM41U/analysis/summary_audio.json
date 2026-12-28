@@ -1,0 +1,16 @@
+{
+  "source": "Wbd1biNM41U.mp4",
+  "integrated_lufs": -14.1,
+  "lra_lu": 3.9,
+  "true_peak_dbfs": -1.6,
+  "duration_s": 1875.1043,
+  "bass_hits_all_ge-30dbfs": 37,
+  "bass_hits_strong_ge-26dbfs": 27,
+  "bass_hits_per_min": 1.1839,
+  "silences_ge0.6s_at-35db": 4,
+  "silence_total_s": 3.2956,
+  "voice_median_dbfs": -17.3609,
+  "gap_median_dbfs": -32.1924,
+  "bed_under_voice_db": 14.8315,
+  "gap_share_below_-50dbfs": 0.0077
+}

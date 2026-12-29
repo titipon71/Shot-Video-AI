@@ -10,6 +10,7 @@
 svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
 
+#s27-cam { filter: brightness(0.72) saturate(0.5) contrast(1.14); }
   </style>
   <div id="root" data-composition-id="s27" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="s27-clip" class="clip" data-start="0" data-duration="3.59" data-track-index="1">
@@ -42,7 +43,49 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <radialGradient id="s27-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
 </defs><defs><filter id="s27-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s27-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
 <filter id="s27-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
-<filter id="s27-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/83ed0bd53a54-12.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g id="s27-h10"><image href="assets/plates/011f0d9eb7b3-12.png" x="1108" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h9"><image href="assets/plates/c7b11b54a3bc-12.png" x="584" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h7"><image href="assets/plates/b691a57e40c2-12.png" x="458" y="408" width="311" height="254" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h6"><image href="assets/plates/b2fe30c070b9-12.png" x="1215" y="373" width="432" height="352" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h4"><image href="assets/plates/04fb273c5357-12.png" x="1307" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h3"><image href="assets/plates/8f2679d88c02-12.png" x="9" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h2"><image href="assets/plates/d077510cde57-12.png" x="1445" y="245" width="475" height="706" preserveAspectRatio="none" decoding="sync"/></g></svg></div>
+<filter id="s27-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><defs>
+    <filter id="s27-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s27-b14" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="s27-b28" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="s27-b48" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="48"/></filter>
+    <radialGradient id="s27-vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#020306" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#020306" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="s27-vig-heavy" cx="48%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#020306" stop-opacity=".26"/>
+      <stop offset=".82" stop-color="#020306" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".96"/>
+    </radialGradient>
+    <radialGradient id="s27-vig-mild" cx="50%" cy="50%" r="74%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#020306" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".56"/>
+    </radialGradient>
+    <!-- Subtle ONE-SIDED left rim light (no uniform outline on right!) -->
+    <filter id="s27-rim-left" x="-12%" y="-8%" width="124%" height="116%">
+      <feOffset in="SourceAlpha" dx="3.8" dy="0.8" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="1.4" result="softEdge"/>
+      <feFlood flood-color="#EAE0C6" flood-opacity="0.62" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </defs><image href="assets/plates/1c4ec9299d67-12.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g id="s27-h10"><image href="assets/plates/cf1e2fdda9df-12.png" x="1108" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h9"><image href="assets/plates/0bb6bdc43110-12.png" x="584" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h7"><image href="assets/plates/9b6755af141c-12.png" x="458" y="408" width="311" height="254" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h6"><image href="assets/plates/6be58b86218d-12.png" x="1215" y="373" width="432" height="352" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h4"><image href="assets/plates/1a811b2df360-12.png" x="1307" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h3"><image href="assets/plates/6716cc7857a0-12.png" x="9" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s27-h2"><image href="assets/plates/f15cff25ebc7-12.png" x="1445" y="245" width="475" height="706" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s27-vig)" pointer-events="none"/><g id="s27-fog-mid" opacity="0.52" transform="translate(-90 70) scale(1 1)">
+    <image href="assets/fog/fog-mid.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-mid.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-mid.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g><g id="s27-fog-front" opacity="0.42" transform="translate(50 200) scale(1 1)">
+    <image href="assets/fog/fog-front.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       
     </div>
@@ -58,6 +101,8 @@ tl.set("#s27-h6", { opacity: 0 }, 0.79);
 tl.set("#s27-h4", { opacity: 0 }, 0.97);
 tl.set("#s27-h3", { opacity: 0 }, 1.15);
 tl.set("#s27-h2", { opacity: 0 }, 1.33);
+tl.fromTo("#s27-fog-mid", { x: -90 }, { x: 130, duration: 3.59, ease: "none" }, 0);
+tl.fromTo("#s27-fog-front", { x: 50 }, { x: -190, duration: 3.59, ease: "none" }, 0);
     window.__timelines = window.__timelines || {};
     window.__timelines["s27"] = tl;
   })();

@@ -10,6 +10,7 @@
 svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
 
+#s14-cam { filter: brightness(0.72) saturate(0.48) contrast(1.14); }
   </style>
   <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="s14-clip" class="clip" data-start="0" data-duration="3.76" data-track-index="1">
@@ -42,7 +43,49 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <radialGradient id="s14-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
 </defs><defs><filter id="s14-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s14-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
 <filter id="s14-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
-<filter id="s14-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/9eae04d98a25-22.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g id="s14-shk"><image href="assets/plates/e92c13607d3c-22.png" x="780" y="250" width="360" height="360" preserveAspectRatio="none" decoding="sync"/></g><image href="assets/plates/5f53db3c8c6b-22.png" x="760" y="500" width="420" height="390" preserveAspectRatio="none" decoding="sync"/><defs><radialGradient id="s14-cr"><stop offset="0" stop-color="#D6ECFF" stop-opacity=".72"/><stop offset=".55" stop-color="#D6ECFF" stop-opacity=".34"/><stop offset="1" stop-color="#D6ECFF" stop-opacity="0"/></radialGradient></defs><ellipse id="s14-hz0" cx="258.15" cy="667.35" rx="482.91" ry="82.94" fill="url(#s14-cr)"/><ellipse id="s14-hz1" cx="544.03" cy="539.86" rx="312.96" ry="135.89" fill="url(#s14-cr)"/><ellipse id="s14-hz2" cx="1079.99" cy="622.53" rx="374.75" ry="123.81" fill="url(#s14-cr)"/><ellipse id="s14-hz3" cx="1371.91" cy="559.68" rx="475.24" ry="82.85" fill="url(#s14-cr)"/><ellipse id="s14-hz4" cx="1810.15" cy="647.69" rx="506.84" ry="97.02" fill="url(#s14-cr)"/></svg></div>
+<filter id="s14-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><defs>
+    <filter id="s14-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s14-b14" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="s14-b28" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="s14-b48" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="48"/></filter>
+    <radialGradient id="s14-vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#020306" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#020306" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="s14-vig-heavy" cx="48%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#020306" stop-opacity=".26"/>
+      <stop offset=".82" stop-color="#020306" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".96"/>
+    </radialGradient>
+    <radialGradient id="s14-vig-mild" cx="50%" cy="50%" r="74%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#020306" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".56"/>
+    </radialGradient>
+    <!-- Subtle ONE-SIDED left rim light (no uniform outline on right!) -->
+    <filter id="s14-rim-left" x="-12%" y="-8%" width="124%" height="116%">
+      <feOffset in="SourceAlpha" dx="3.8" dy="0.8" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="1.4" result="softEdge"/>
+      <feFlood flood-color="#EAE0C6" flood-opacity="0.62" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </defs><g id="s14-jolt"><image href="assets/plates/360d22fd7eb6-22.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g id="s14-shk"><image href="assets/plates/e92c13607d3c-22.png" x="780" y="250" width="360" height="360" preserveAspectRatio="none" decoding="sync"/></g><image href="assets/plates/5f53db3c8c6b-22.png" x="760" y="500" width="420" height="390" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s14-vig)" pointer-events="none"/><g id="s14-fog-mid" opacity="0.5" transform="translate(-80 120) scale(1 1)">
+    <image href="assets/fog/fog-mid.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-mid.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-mid.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g><g id="s14-fog-front" opacity="0.42" transform="translate(40 240) scale(1 1)">
+    <image href="assets/fog/fog-front.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       
     </div>
@@ -51,12 +94,10 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
   (() => {
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s14-cam", { scale: 1, transformOrigin: "50% 56%" }, { scale: 1.128, duration: 3.76, ease: "none" }, 0);
-tl.fromTo("#s14-hz0", { x: -110, opacity: 0.55 }, { x: 110, opacity: 1, duration: 3.76, ease: "none" }, 0);
-tl.fromTo("#s14-hz1", { x: -130, opacity: 0.55 }, { x: 124, opacity: 1, duration: 3.76, ease: "none" }, 0);
-tl.fromTo("#s14-hz2", { x: -150, opacity: 0.55 }, { x: 138, opacity: 1, duration: 3.76, ease: "none" }, 0);
-tl.fromTo("#s14-hz3", { x: -170, opacity: 0.55 }, { x: 152, opacity: 1, duration: 3.76, ease: "none" }, 0);
-tl.fromTo("#s14-hz4", { x: -190, opacity: 0.55 }, { x: 166, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-fog-mid", { x: -80 }, { x: 140, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-fog-front", { x: 40 }, { x: -200, duration: 3.76, ease: "none" }, 0);
 tl.set("#s14-shk", { y: -64 }, 0); tl.to("#s14-shk", { y: 0, duration: 0.09, ease: "power3.in" }, 2.18);
+tl.to("#s14-jolt", { y: 7, duration: 0.05, ease: "power2.out" }, 2.26); tl.to("#s14-jolt", { y: 0, duration: 0.14, ease: "power2.out" }, 2.31);
     window.__timelines = window.__timelines || {};
     window.__timelines["s14"] = tl;
   })();

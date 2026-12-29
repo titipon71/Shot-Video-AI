@@ -10,6 +10,7 @@
 svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
 
+#s16-cam { filter: brightness(0.78) saturate(0.48) contrast(1.14); }
   </style>
   <div id="root" data-composition-id="s16" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="s16-clip" class="clip" data-start="0" data-duration="3.48" data-track-index="1">
@@ -42,7 +43,41 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <radialGradient id="s16-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
 </defs><defs><filter id="s16-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s16-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
 <filter id="s16-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
-<filter id="s16-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/dfdd9fe5db89-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><image href="assets/plates/25fef619d947-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><rect id="s16-dk" x="-600" y="-600" width="3200" height="2400" fill="#04060F" opacity="0.64"/><defs><radialGradient id="s16-bm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="440"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".2"/><stop offset=".5" stop-color="#FFE2A8" stop-opacity=".1"/><stop offset=".72" stop-color="#050816" stop-opacity="0.423"/><stop offset="1" stop-color="#050816" stop-opacity="0.94"/></radialGradient></defs><g id="s16-beam"><rect x="-3400" y="-3000" width="6800" height="6000" fill="url(#s16-bm)"/></g></svg></div>
+<filter id="s16-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><defs>
+    <filter id="s16-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s16-b14" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="s16-b28" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="s16-b48" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="48"/></filter>
+    <radialGradient id="s16-vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#020306" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#020306" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="s16-vig-heavy" cx="48%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#020306" stop-opacity=".26"/>
+      <stop offset=".82" stop-color="#020306" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".96"/>
+    </radialGradient>
+    <radialGradient id="s16-vig-mild" cx="50%" cy="50%" r="74%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#020306" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".56"/>
+    </radialGradient>
+    <!-- Subtle ONE-SIDED left rim light (no uniform outline on right!) -->
+    <filter id="s16-rim-left" x="-12%" y="-8%" width="124%" height="116%">
+      <feOffset in="SourceAlpha" dx="3.8" dy="0.8" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="1.4" result="softEdge"/>
+      <feFlood flood-color="#EAE0C6" flood-opacity="0.62" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </defs><image href="assets/plates/a2d82980201e-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><image href="assets/plates/25fef619d947-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><rect id="s16-dk" x="-600" y="-600" width="3200" height="2400" fill="#04060F" opacity="0.78"/><defs><radialGradient id="s16-bm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="430"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".2"/><stop offset=".5" stop-color="#FFE2A8" stop-opacity=".1"/><stop offset=".72" stop-color="#050816" stop-opacity="0.4275"/><stop offset="1" stop-color="#050816" stop-opacity="0.95"/></radialGradient></defs><g id="s16-beam"><rect x="-3400" y="-3000" width="6800" height="6000" fill="url(#s16-bm)"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s16-vig-heavy)" pointer-events="none"/></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       
     </div>
@@ -52,6 +87,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s16-cam", { scale: 1, transformOrigin: "42% 56%" }, { scale: 1.08, duration: 3.48, ease: "none" }, 0);
 tl.set("#s16-beam", { opacity: 0 }, 0); tl.set("#s16-beam", { opacity: 1 }, 0.2); tl.fromTo("#s16-beam", { x: 420, y: 520 }, { x: 740, y: 780, duration: 2.27, ease: "power2.inOut" }, 0.22); tl.to("#s16-beam", { x: 670, y: 420, duration: 0.8, ease: "power2.inOut" }, 2.62);
+tl.to("#s16-beam", { opacity: 0.35, duration: 0.06, ease: "steps(1)" }, 2.27); tl.to("#s16-beam", { opacity: 1, duration: 0.07, ease: "steps(1)" }, 2.33); tl.to("#s16-beam", { opacity: 0.53, duration: 0.05, ease: "steps(1)" }, 2.4); tl.to("#s16-beam", { opacity: 1, duration: 0.08, ease: "steps(1)" }, 2.45);
     window.__timelines = window.__timelines || {};
     window.__timelines["s16"] = tl;
   })();

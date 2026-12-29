@@ -12,6 +12,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 
 #s07-n { position: absolute; left: 110px; top: 86px;  } #s07-n .in { position: relative; padding: 26px 44px 28px 84px; background: linear-gradient(90deg, transparent 58px, #D98B8B 58px, #D98B8B 61px, transparent 61px), repeating-linear-gradient(180deg, transparent 0 50px, rgba(143,168,214,.75) 50px 52px), url("assets/plates/card-paper.jpg") 0 0 / 700px 420px; box-shadow: 8px 12px 0 rgba(6,8,20,.42); white-space: nowrap; clip-path: polygon(0 3%, 6% 0, 14% 2%, 27% 0, 41% 2%, 58% 0, 73% 2%, 88% 0, 100% 2%, 99.2% 12%, 100% 22%, 98.9% 34%, 99.8% 47%, 98.7% 60%, 100% 72%, 99% 85%, 99.7% 98%, 86% 100%, 70% 98%, 55% 100%, 38% 98%, 22% 100%, 9% 98%, 0 100%); }
 #s07-n .h { font: 600 34px/1.3 Kanit; color: #2A3558; } #s07-n .t { font: 400 66px/1.32 "Hand TH"; color: #27407E; }
+#s07-cam { filter: brightness(0.9) saturate(0.82) contrast(1.05); }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="s07-clip" class="clip" data-start="0" data-duration="2.11" data-track-index="1">
@@ -44,7 +45,41 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <radialGradient id="s07-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
 </defs><defs><filter id="s07-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s07-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
 <filter id="s07-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
-<filter id="s07-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/277c57d0d9bb-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><defs><radialGradient id="s07-n9"><stop offset="0" stop-color="#FFF3D2" stop-opacity="0.8"/><stop offset=".5" stop-color="#FFF3D2" stop-opacity="0.32"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient></defs><ellipse id="s07-gw" cx="980" cy="590" rx="860" ry="430" fill="url(#s07-n9)" opacity=".55"/><g id="s07-nine"><image href="assets/plates/7b2f8da34582-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g></svg></div>
+<filter id="s07-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><defs>
+    <filter id="s07-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s07-b14" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="s07-b28" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="s07-b48" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="48"/></filter>
+    <radialGradient id="s07-vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#020306" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#020306" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="s07-vig-heavy" cx="48%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#020306" stop-opacity=".26"/>
+      <stop offset=".82" stop-color="#020306" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".96"/>
+    </radialGradient>
+    <radialGradient id="s07-vig-mild" cx="50%" cy="50%" r="74%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#020306" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".56"/>
+    </radialGradient>
+    <!-- Subtle ONE-SIDED left rim light (no uniform outline on right!) -->
+    <filter id="s07-rim-left" x="-12%" y="-8%" width="124%" height="116%">
+      <feOffset in="SourceAlpha" dx="3.8" dy="0.8" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="1.4" result="softEdge"/>
+      <feFlood flood-color="#EAE0C6" flood-opacity="0.62" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </defs><image href="assets/plates/277c57d0d9bb-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><defs><radialGradient id="s07-n9"><stop offset="0" stop-color="#FFF3D2" stop-opacity="0.8"/><stop offset=".5" stop-color="#FFF3D2" stop-opacity="0.32"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient></defs><ellipse id="s07-gw" cx="980" cy="590" rx="860" ry="430" fill="url(#s07-n9)" opacity=".55"/><g id="s07-nine"><image href="assets/plates/7b2f8da34582-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s07-vig-mild)" pointer-events="none"/></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       <div id="s07-n"><div class="in" id="s07-n-in"><div class="h">ช่องที่ 9</div><div class="t">เลขที่ 1</div></div></div>
     </div>

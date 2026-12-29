@@ -10,6 +10,7 @@
 svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
 
+#s32-cam { filter: brightness(0.9) saturate(0.8) contrast(1.05); }
   </style>
   <div id="root" data-composition-id="s32" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <div id="s32-clip" class="clip" data-start="0" data-duration="4.87" data-track-index="1">
@@ -42,7 +43,41 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <radialGradient id="s32-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
 </defs><defs><filter id="s32-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s32-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
 <filter id="s32-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
-<filter id="s32-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/9b536bc1968c-16.jpg" x="-420" y="-60" width="2760" height="1240" preserveAspectRatio="none" decoding="sync"/><g transform="rotate(-1.2 960 540)"><image href="assets/plates/0857fb900541-16.png" x="320" y="30" width="1290" height="1190" preserveAspectRatio="none" decoding="sync"/><text x="530" y="170" font-family="Kanit" font-weight="700" font-size="62" fill="#2A3558" text-anchor="start" >คืนวันพระที่ 1</text><text x="1220" y="168" font-family="Hand TH" font-weight="400" font-size="46" fill="#27407E" text-anchor="end" >02:20–02:27</text><g id="s32-rm" opacity=".24"><text x="530" y="332" font-family="Hand TH" font-weight="400" font-size="78" fill="#B3262B" text-anchor="start" >เหตุการณ์ปกติ</text></g><g ><text x="530" y="496" font-family="Hand TH" font-weight="400" font-size="84" fill="#27407E" text-anchor="start" >02:20–02:27 ทุกคนได้ยิน</text></g><g ><text x="530" y="660" font-family="Hand TH" font-weight="400" font-size="60" fill="#27407E" text-anchor="start" >เลขที่ 2   3   4   5   6   7</text></g><g ><text x="530" y="742" font-family="Hand TH" font-weight="400" font-size="60" fill="#27407E" text-anchor="start" >เลขที่ 8   9   10   11   12</text></g></g><image href="assets/plates/58b03d8b42e8-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g transform="translate(1080 560) scale(1.05 1.05)"><g id="s32-th"><image href="assets/plates/91bf39017929-16.png" x="-80" y="-370" width="1040" height="1020" preserveAspectRatio="none" decoding="sync"/></g></g><g id="s32-cov" opacity="0"><image href="assets/plates/3d0ccf86fc3f-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g></svg></div>
+<filter id="s32-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><defs>
+    <filter id="s32-b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="s32-b14" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="s32-b28" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="s32-b48" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="48"/></filter>
+    <radialGradient id="s32-vig" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#020306" stop-opacity=".18"/>
+      <stop offset=".86" stop-color="#020306" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".94"/>
+    </radialGradient>
+    <radialGradient id="s32-vig-heavy" cx="48%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#020306" stop-opacity=".26"/>
+      <stop offset=".82" stop-color="#020306" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".96"/>
+    </radialGradient>
+    <radialGradient id="s32-vig-mild" cx="50%" cy="50%" r="74%">
+      <stop offset="0" stop-color="#020306" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#020306" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#020306" stop-opacity=".56"/>
+    </radialGradient>
+    <!-- Subtle ONE-SIDED left rim light (no uniform outline on right!) -->
+    <filter id="s32-rim-left" x="-12%" y="-8%" width="124%" height="116%">
+      <feOffset in="SourceAlpha" dx="3.8" dy="0.8" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="1.4" result="softEdge"/>
+      <feFlood flood-color="#EAE0C6" flood-opacity="0.62" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="rim"/>
+      </feMerge>
+    </filter>
+  </defs><image href="assets/plates/9b536bc1968c-16.jpg" x="-420" y="-60" width="2760" height="1240" preserveAspectRatio="none" decoding="sync"/><g transform="rotate(-1.2 960 540)"><image href="assets/plates/0857fb900541-16.png" x="320" y="30" width="1290" height="1190" preserveAspectRatio="none" decoding="sync"/><text x="530" y="170" font-family="Kanit" font-weight="700" font-size="62" fill="#2A3558" text-anchor="start" >คืนวันพระที่ 1</text><text x="1220" y="168" font-family="Hand TH" font-weight="400" font-size="46" fill="#27407E" text-anchor="end" >02:20–02:27</text><g id="s32-rm" opacity=".24"><text x="530" y="332" font-family="Hand TH" font-weight="400" font-size="78" fill="#B3262B" text-anchor="start" >เหตุการณ์ปกติ</text></g><g ><text x="530" y="496" font-family="Hand TH" font-weight="400" font-size="84" fill="#27407E" text-anchor="start" >02:20–02:27 ทุกคนได้ยิน</text></g><g ><text x="530" y="660" font-family="Hand TH" font-weight="400" font-size="60" fill="#27407E" text-anchor="start" >เลขที่ 2   3   4   5   6   7</text></g><g ><text x="530" y="742" font-family="Hand TH" font-weight="400" font-size="60" fill="#27407E" text-anchor="start" >เลขที่ 8   9   10   11   12</text></g></g><image href="assets/plates/58b03d8b42e8-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g transform="translate(1080 560) scale(1.05 1.05)"><g id="s32-th"><image href="assets/plates/91bf39017929-16.png" x="-80" y="-370" width="1040" height="1020" preserveAspectRatio="none" decoding="sync"/></g></g><g id="s32-cov" opacity="0"><image href="assets/plates/3d0ccf86fc3f-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s32-vig-mild)" pointer-events="none"/></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       
     </div>

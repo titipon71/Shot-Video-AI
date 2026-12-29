@@ -1,3 +1,4 @@
+import { applyKaewDread } from "./kaew-dread.mjs";
 // ตัวละครของเรื่อง รปภ.กะดึก: สีเสื้อผ้า เครื่องแบบ และของในมือ วางทับ shared/cast โดยไม่แก้ไฟล์กลาง
 import { createMan, POSES } from "../../shared/cast/man.mjs";
 import { SIDE_POSES } from "../../shared/cast/man-views.mjs";
@@ -132,7 +133,7 @@ const wetWisps = {
   side: `<path d="M -26 -176 C -34 -138 -26 -92 -16 -46 M 32 -174 C 40 -136 36 -90 26 -44" fill="none" stroke="#15121D" stroke-width="3.2" stroke-linecap="round" opacity=".72"/>`,
 };
 // ---------- ตัวละครของเรื่อง: แต่ละคนมาจาก shared/cast/people.mjs หน้า ผม รูปร่าง และชุดไม่ซ้ำกัน ----------
-export function kaew(o) {
+function baseKaew(o) {
   const { wet = true, pale = false, ...rest } = o;
   const colors = pale ? { skin: "#D6CEC8", ...(o.colors || {}) } : o.colors;
   const m = createCast("lady", { ...rest, ...(colors ? { colors } : {}) });
@@ -147,6 +148,7 @@ export function kaew(o) {
   }
   return { ...m, svg: s };
 }
+export const kaew = (o = {}) => applyKaewDread(baseKaew, o);
 export const thee = (o) => createCast("chubby", o);
 export const nuch = (o) => createCast("ponytail", o);
 export const tim = (o) => createCast("auntie", o);

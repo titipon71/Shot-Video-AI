@@ -147,8 +147,8 @@ shot("s19", cut(17), (s) => {
 });
 shot("s20", cut(18), (s) => {
   // ปากแก้วไม่ขยับเลย (no talk) คอพับชิดหลังไหล่ปราบ
-  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral" }), g = tired({ id: `${p}g`, view: "front", expression: "shocked", look: [0.9, 0] });
-  return { svg: `${H1.hall(p, { dark: 0.82 })}${F.creamGlow(p, 1140, 380, 520, 440, 0.28)}<g id="${p}-kw" style="filter:brightness(.72) saturate(.5)">${near(k, "", 1.52, 1150, 96)}</g>${near(g, "DARK", 1.65, 760, 180)}`, vb: vb(340, 90, 1240),
+  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral", dread: 5 }), g = tired({ id: `${p}g`, view: "front", expression: "shocked", look: [0.9, 0] });
+  return { svg: `${H1.hall(p, { dark: 0.82 })}${F.creamGlow(p, 1140, 380, 520, 440, 0.28)}<g id="${p}-kw" style="filter:brightness(.76) saturate(.58)">${near(k, "", 1.46, 1110, 42)}</g>${near(g, "DARK", 1.65, 760, 180)}`, vb: vb(340, 90, 1240),
     js: [g.act().idle(0, s.dur).js(), `tl.fromTo("#${p}-kw", { x: 36, y: 12 }, { x: 0, y: 0, duration: ${s.dur}, ease: "sine.out" }, 0);`].join("\n"),
     push: { anchor: [58, 34], rate: 0.036 }, cues: [["rasp", 0.15, 0.85]] };
 });
@@ -160,14 +160,14 @@ shot("s21", cut(19), (s) => {
 });
 shot("s22", cut(20), (s) => {
   // แก้วคอพับ ปากไม่ขยับ: "ไม่ต้องทักก็ได้ค่ะ"
-  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral" });
-  return { svg: `${H1.hall(p, { dark: 0.86 })}${F.creamGlow(p, 960, 390, 560, 440, 0.26)}<g style="filter:brightness(.74) saturate(.48)">${near(k, "", 1.72, 960, 110)}</g>`, vb: vb(480, 130, 960),
+  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral", dread: 5 });
+  return { svg: `${H1.hall(p, { dark: 0.86 })}${F.creamGlow(p, 960, 390, 560, 440, 0.26)}<g style="filter:brightness(.78) saturate(.56)">${near(k, "", 1.62, 800, -110)}</g>`, vb: vb(480, 130, 960),
     js: "", push: { anchor: [50, 36], rate: 0.038 }, cues: [["rasp", 0.1, 0.82]] };
 });
 shot("s23", cut(21), (s) => {
   // "กฎของคุณ" → คอพับชิดจอ
-  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral" });
-  return { svg: `${H1.hall(p, { dark: 0.88 })}${F.creamGlow(p, 960, 390, 500, 420, 0.24)}<g style="filter:brightness(.70) saturate(.42)">${near(k, "", 1.9, 960, 100)}</g>`, vb: vb(560, 170, 800),
+  const p = s.id, k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral", dread: 5 });
+  return { svg: `${H1.hall(p, { dark: 0.88 })}${F.creamGlow(p, 960, 390, 500, 420, 0.24)}<g style="filter:brightness(.76) saturate(.52)">${near(k, "", 1.76, 780, -155)}</g>`, vb: vb(560, 170, 800),
     js: "", push: { anchor: [50, 38], rate: 0.04 } };
 });
 shot("s23b", at2(21), (s) => {

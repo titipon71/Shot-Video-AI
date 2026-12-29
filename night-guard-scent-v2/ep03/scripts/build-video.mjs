@@ -105,16 +105,16 @@ shot("s15", f1(L(11).end + 0.1), (s) => {
 
 // ---------- แก้วกับคำถามใหม่ (คอพับ 34° + พูดโดยปากไม่ขยับ) ----------
 shot("s16", cut(12), (s) => withCard({ svg: I.sandals(s.id), js: `tl.fromTo("#${s.id}-fe", { x: -300 }, { x: 0, duration: 0.45, ease: "power2.out" }, 0.55);\n${[0, 1, 2, 3].map((i) => `tl.fromTo("#${s.id}-pt${i}", { y: ${-500 - i * 90}, x: ${i % 2 ? 60 : -60} }, { y: 0, x: 0, duration: ${f1(1.2 + i * 0.16)}, ease: "sine.out" }, ${f1(0.8 + i * 0.12)});`).join("\n")}`, push: { anchor: [50, 60] }, cues: [["sandal", 0.05, 0.72], ["drag", 0.36, 0.62], ["sandal", 0.76, 1.05], ["drag", 1.08, 0.85]] }, card(s.id, "", "02:30", { rot: -1 }), 0.3, 0.5));
-shot("s17", cut(13), (s) => ({ ...kaewAt(s, { view: "left45", expression: "neutral", pale: true, look: [-0.5, 0] }, 0.95, (a) => talk(a.pose("point", 0.15, 0.4), s, 13).look(-1, 0.2, 0.3), "", vb(50, 56, 1440)), push: { anchor: [44, 40] } }));
+shot("s17", cut(13), (s) => { const b = kaewAt(s, { view: "front", expression: "neutral", pale: true, dread: 3 }, 0.95, (a) => talk(a.pose("point", 0.15, 0.4), s, 13), "", vb(50, 56, 1440)); return { ...b, js: b.js.replaceAll(`#${s.id}k-upb`, `#${s.id}k-upa`).replaceAll(`#${s.id}k-lob`, `#${s.id}k-loa`).replaceAll(`#${s.id}k-hab`, `#${s.id}k-haa`).replaceAll(`#${s.id}k-hb-`, `#${s.id}k-ha-`), push: { anchor: [44, 40] } }; });
 shot("s18", at2(13), (s) => {
   const p = s.id, m = tired({ id: `${p}g`, view: "front", expression: "worried", look: [-0.2, 0] }), t = f1(rel(s, L(14).start) - 0.42);
   return { svg: X.boothCam() + `<g id="${p}-mv">${near(m, "LAMP", 1.6, 700, 130)}</g>`, js: [talk(m.act().idle(0, s.dur).look(1, 0.1, 0.5, 0.2).express("shocked", 0.6).look(-0.2, 0, 1.5).express("smile", f1(t + 0.1)), s, 14).js(), `tl.fromTo("#${p}-mv", { x: 0 }, { x: 772, duration: 0.5, ease: "power2.inOut" }, ${t}); tl.to("#${p}-mv", { y: 12, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, ${t});`].join("\n"), push: { anchor: [60, 36] }, cues: [["creak", f1(t + 0.1), 0.6], ["cloth", t, 0.7]] };
 });
-shot("s19", cut(15), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, look: [-0.8, 0] }, 1.0, (a) => talk(a.pose("tilt3", 0.35, 0.6), s, 15).look(-0.1, 0, 1.5)), vb: vb(640, 90, 900) }));
+shot("s19", cut(15), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt3", pale: true, dread: 3 }, 1.0, (a) => talk(a, s, 15)), vb: vb(680, 90, 920) }));
 shot("s20", cut(16), (s) => {
   // ปากไม่ขยับเลยขณะเสียง "หอมไหมคะ" ดังขึ้น · คอพับเกือบชนไหล่ (tilt3) + ไฟโคมหรี่ลง + เสียงหายใจฟืดฟาด
-  const p = s.id, b = kaewAt(s, { expression: "neutral", pose: "tilt3", pale: true }, 1.0, (a) => a), t = rel(s, L(16).end + 0.15);
-  return { ...b, svg: b.svg + night(`${p}-dm`, 0.08), js: `${b.js}\ntl.to("#${p}-dm", { opacity: .54, duration: 0.05 }, ${t}); tl.to("#${p}-dm", { opacity: .12, duration: 0.05 }, ${f1(t + 0.12)}); tl.to("#${p}-dm", { opacity: .52, duration: 0.5 }, ${f1(t + 0.24)});`, vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.038 }, cues: [["rasp", 0.12, 0.85], ["bulb", t], ["rasp", f1(t + 0.2), 0.75]] };
+  const p = s.id, b = kaewAt(s, { expression: "neutral", pose: "tilt3", pale: true, dread: 3 }, 1.0, (a) => a), t = rel(s, L(16).end + 0.15);
+  return { ...b, svg: b.svg + night(`${p}-dm`, 0.08), js: `${b.js}\ntl.to("#${p}-dm", { opacity: .54, duration: 0.05 }, ${t}); tl.to("#${p}-dm", { opacity: .12, duration: 0.05 }, ${f1(t + 0.12)}); tl.to("#${p}-dm", { opacity: .52, duration: 0.5 }, ${f1(t + 0.24)});`, vb: vb(765, 224, 680), push: { anchor: [50, 46], rate: 0.038 }, cues: [["rasp", 0.12, 0.85], ["bulb", t], ["rasp", f1(t + 0.2), 0.75]] };
 });
 shot("s20b", cut(17), (s) => {
   const p = s.id, b = wallTalk(s, { bags: true, expression: "shocked", view: "front", look: [0, -0.05] }, (a) => a.express("scared", 1.2));

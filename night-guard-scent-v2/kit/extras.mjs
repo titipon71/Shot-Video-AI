@@ -127,8 +127,8 @@ export function boothCctv(p, m, vb, { petals = false, night = "", time = "02:30"
   return `${I.cctv(p, `${S.boothOut(`${p}v`)}${pt}${extra}${guy}`, { cam: "CAM ป้อม", time, vb })}${night}`;
 }
 /** เงาสะท้อนแก้วคอพับด้านในกระจกป้อม (ข้างหลังเก้าอี้ปราบ) สำหรับใส่ใน boothCctv({ behind }) */
-export function kaewReflect(p, { x = 1554, y = 374, k = 0.41, opacity = 0.82 } = {}) {
-  const g = P.kaew({ id: `${p}kr`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false });
+export function kaewReflect(p, { x = 1546, y = 374, k = 0.41, opacity = 0.82, dread = 3, dreadMask = false } = {}) {
+  const g = P.kaew({ id: `${p}kr`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false, dread, dreadMask });
   return `<g id="${p}-kref" opacity="${opacity}"><rect x="1480" y="360" width="190" height="230" fill="#081312" opacity=".46"/><g style="filter:brightness(.44) contrast(1.38) saturate(.25)">${P.place(x - 400 * k, y, k, g.svg)}</g><path d="M 1480 540 L 1610 360 H 1656 L 1516 590 Z" fill="#C9F5DC" opacity=".12"/></g>`;
 }
 export const nightTags = (p, ns) => ns.map((n, i) => `<g id="${p}-nt${i}" opacity="${i ? 0 : 1}">${T(226, 178, 40, `คืนวันพระที่ ${n}`, { fill: "#9FD9BA" })}</g>`).join("");

@@ -117,10 +117,10 @@ shot("s28", cut(25), (s) => {
   const lines = [1, 2, 3, 4].map((n) => ({ row: n + (n > 0 ? 0 : 0), t: `คืนที่ ${n}   เหตุการณ์ปกติ`, red: true, size: 62 }));
   return withCard({ svg: `${I.page(p, { head: "", date: "คืนวันพระ", lines })}<g id="${p}-sh" opacity=".56">${I.softShadow(`<path d="M 380 1300 C 360 820 420 560 560 470 C 570 305 705 205 825 232 C 945 262 965 398 886 520 C 1020 600 1070 850 1070 1300 Z" fill="#120A16"/>`, [300, 140, 860, 1200], 16)}</g>${I.penHand(`${p}-h`, 1080, 572, I.RED)}`, vb: vb(330, 60, 1300), js: `tl.fromTo("#${p}-h", { x: -80 }, { x: 0, duration: 0.6, ease: "none" }, 0); tl.fromTo("#${p}-sh", { x: -900, y: 260 }, { x: 60, y: 0, duration: 1.7, ease: "power1.out" }, 0.9);`, push: { anchor: [50, 40] }, cues: [["penshort", 0.05], ["sandal", 0.85, 0.65], ["drag", 1.18, 0.54], ["sandal", 1.68, 0.85], ["drag", 2.02, 0.72], ["sandal", 2.48, 1.05]] }, c, 0.3, 0.5);
 });
-shot("s29", cut(26), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true }, 1.0, (a) => talk(a, s, 26)), vb: vb(640, 90, 900) }));
+shot("s29", cut(26), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, dread: 2 }, 1.0, (a) => talk(a, s, 26)), vb: vb(640, 90, 900) }));
 shot("s30", cut(27), (s) => wallTalk(s, { look: [-0.2, 1], view: "left45", expression: "neutral" }, (a) => talk(a.look(-0.8, 0.1, 1.0).look(-0.2, 1, 1.9), s, 27)));
-shot("s31", cut(28), (s) => kaewAt(s, { expression: "smile", pose: "tilt", pale: true }, 1.0, (a) => talk(a.pose("tilt2", 0.08, 0.42).express("neutral", 0.32, 0.25), s, 28)));
-shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true }, 1.0, (a) => talk(a, s, 28)), vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.036 } }));
+shot("s31", cut(28), (s) => kaewAt(s, { expression: "smile", pose: "tilt", pale: true, dread: 2 }, 1.0, (a) => talk(a.pose("tilt2", 0.08, 0.42).express("neutral", 0.32, 0.25), s, 28)));
+shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, dread: 2 }, 1.0, (a) => talk(a, s, 28)), vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.036 } }));
 shot("s33", cut(29), (s) => ({ svg: S.boothIn(s.id, { guest: X.glassSmudge(1220, 450, 0.62) }), vb: vb(500, 60, 1160), js: "", push: { anchor: [60, 44] } }));
 shot("s34", f1(L(29).start + 1.35), (s) => {
   const p = s.id, t = rel(s, L(30).start + 0.1);

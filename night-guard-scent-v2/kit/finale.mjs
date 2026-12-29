@@ -169,10 +169,10 @@ export function dissolvedLogbook(p) {
 /** เงาสะท้อนคู่บนกระจกในป้อม: ปราบคอเอียง + แก้วคอพับยืนชิดอยู่ข้างหลัง รปภ.คนใหม่ (สำหรับ boothCctv({ behind })) */
 export function doubleGhostReflect(p, { prapOp = 0.86, kaewOp = 0.90 } = {}) {
   const gp = P.guard({ id: `${p}pr`, view: "front", pose: "tilt2", expression: "neutral", shadow: false, colors: { skin: "#C8BEB8" } });
-  const gk = P.kaew({ id: `${p}kr`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false });
+  const gk = P.kaew({ id: `${p}kr`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false, dread: 5 });
   const kp = 0.40, kk = 0.41;
   return `<rect x="1280" y="360" width="390" height="230" fill="#071210" opacity=".42"/>
     <g id="${p}-pref" opacity="${prapOp}"><g style="filter:brightness(.44) contrast(1.36) saturate(.24)">${P.place(1322 - 400 * kp, 378, kp, gp.svg)}</g></g>
-    <g id="${p}-kref" opacity="${kaewOp}"><g style="filter:brightness(.42) contrast(1.42) saturate(.22)">${P.place(1564 - 400 * kk, 372, kk, gk.svg)}</g></g>
+    <g id="${p}-kref" opacity="${kaewOp}"><g style="filter:brightness(.42) contrast(1.42) saturate(.22)">${P.place(1548 - 400 * kk, 372, kk, gk.svg)}</g></g>
     <path d="M 1290 560 L 1430 360 H 1474 L 1326 590 Z M 1510 560 L 1630 360 H 1670 L 1546 590 Z" fill="#C9F5DC" opacity=".12"/>`;
 }

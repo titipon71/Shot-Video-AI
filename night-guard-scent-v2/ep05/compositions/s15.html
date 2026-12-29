@@ -12,7 +12,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 
   </style>
   <div id="root" data-composition-id="s15" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-    <div id="s15-clip" class="clip" data-start="0" data-duration="4.84" data-track-index="1">
+    <div id="s15-clip" class="clip" data-start="0" data-duration="3.86" data-track-index="1">
       <div class="cam" id="s15-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="440 120 1140 641.25" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
 <linearGradient id="s15-SKY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#080F2B"/><stop offset="0.4" stop-color="#16244F"/><stop offset="0.75" stop-color="#2C3A70"/><stop offset="1" stop-color="#46507F"/></linearGradient>
 <linearGradient id="s15-SKYDAY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6AA9D6"/><stop offset="0.55" stop-color="#B9D9E2"/><stop offset="1" stop-color="#F6E2BC"/></linearGradient>
@@ -50,7 +50,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
   <script>
   (() => {
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s15-cam", { scale: 1, transformOrigin: "50% 52%" }, { scale: 1.155, duration: 4.84, ease: "none" }, 0);
+    tl.fromTo("#s15-cam", { scale: 1, transformOrigin: "50% 52%" }, { scale: 1.124, duration: 3.86, ease: "none" }, 0);
 tl.set("#s15-wk", { opacity: 0 }, 0); tl.set("#s15-beam", { x: 960, y: 500 }, 0); tl.set("#s15-ring", { svgOrigin: "960 330", rotation: 0 }, 0);
 tl.to("#s15-ring", { rotation: 8, duration: 0.22, ease: "sine.inOut" }, 0.1);
 tl.to("#s15-ring", { rotation: -7, duration: 0.22, ease: "sine.inOut" }, 0.32);

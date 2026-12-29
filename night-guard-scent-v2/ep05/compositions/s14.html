@@ -12,7 +12,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 
   </style>
   <div id="root" data-composition-id="s14" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-    <div id="s14-clip" class="clip" data-start="0" data-duration="3.9" data-track-index="1">
+    <div id="s14-clip" class="clip" data-start="0" data-duration="3.76" data-track-index="1">
       <div class="cam" id="s14-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="340 120 1240 697.5" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
 <linearGradient id="s14-SKY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#080F2B"/><stop offset="0.4" stop-color="#16244F"/><stop offset="0.75" stop-color="#2C3A70"/><stop offset="1" stop-color="#46507F"/></linearGradient>
 <linearGradient id="s14-SKYDAY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6AA9D6"/><stop offset="0.55" stop-color="#B9D9E2"/><stop offset="1" stop-color="#F6E2BC"/></linearGradient>
@@ -50,13 +50,13 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
   <script>
   (() => {
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s14-cam", { scale: 1, transformOrigin: "50% 56%" }, { scale: 1.133, duration: 3.9, ease: "none" }, 0);
-tl.fromTo("#s14-hz0", { x: -110, opacity: 0.55 }, { x: 110, opacity: 1, duration: 3.9, ease: "none" }, 0);
-tl.fromTo("#s14-hz1", { x: -130, opacity: 0.55 }, { x: 124, opacity: 1, duration: 3.9, ease: "none" }, 0);
-tl.fromTo("#s14-hz2", { x: -150, opacity: 0.55 }, { x: 138, opacity: 1, duration: 3.9, ease: "none" }, 0);
-tl.fromTo("#s14-hz3", { x: -170, opacity: 0.55 }, { x: 152, opacity: 1, duration: 3.9, ease: "none" }, 0);
-tl.fromTo("#s14-hz4", { x: -190, opacity: 0.55 }, { x: 166, opacity: 1, duration: 3.9, ease: "none" }, 0);
-tl.set("#s14-shk", { y: -64 }, 0); tl.to("#s14-shk", { y: 0, duration: 0.09, ease: "power3.in" }, 1.94);
+    tl.fromTo("#s14-cam", { scale: 1, transformOrigin: "50% 56%" }, { scale: 1.128, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-hz0", { x: -110, opacity: 0.55 }, { x: 110, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-hz1", { x: -130, opacity: 0.55 }, { x: 124, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-hz2", { x: -150, opacity: 0.55 }, { x: 138, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-hz3", { x: -170, opacity: 0.55 }, { x: 152, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.fromTo("#s14-hz4", { x: -190, opacity: 0.55 }, { x: 166, opacity: 1, duration: 3.76, ease: "none" }, 0);
+tl.set("#s14-shk", { y: -64 }, 0); tl.to("#s14-shk", { y: 0, duration: 0.09, ease: "power3.in" }, 2.18);
     window.__timelines = window.__timelines || {};
     window.__timelines["s14"] = tl;
   })();

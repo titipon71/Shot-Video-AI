@@ -10,8 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
-R = Path(__file__).resolve().parent.parent; OUT = R / "assemble" / "night-guard-scent-full.mp4"
-FILES = ["ep01/renders/ep01-bg.mp4", "ep02/renders/ep02-bg.mp4", "ep03/renders/ep03-bg.mp4", "ep04/renders/ep04.mp4", "ep05/renders/ep05.mp4"]
+R = Path(__file__).resolve().parent.parent; OUT = R / "assemble" / "night-guard-scent-v2-full.mp4"
+FILES = ["ep01/renders/ep01.mp4", "ep02/renders/ep02.mp4", "ep03/renders/ep03.mp4", "ep04/renders/ep04.mp4", "ep05/renders/ep05.mp4"]
 sys.stdout.reconfigure(encoding="utf-8")
 probe = lambda f, w: sp.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_data_hash", "md5", "-count_packets", "-show_entries", f"stream={w}", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout.strip().strip(",")
 clips = [R / f for f in FILES]; n = [int(probe(c, "nb_read_packets")) for c in clips]

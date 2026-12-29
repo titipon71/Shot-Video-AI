@@ -8,8 +8,16 @@ import * as H1 from "../../kit/house1.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LN = readLines(ROOT);
 const CAPS = {
-  "เหลืออีกสองวันพระนะน้อง": ["เหลืออีก", "สองวันพระนะน้อง"], "ผมออกจากป้อมก่อนตีสองห้านาที": ["ผมออกจากป้อม", "ก่อนตีสองห้านาที"], "ที่ผมบอกว่าไม่มีใครอยู่แล้ว": ["ที่ผมบอกว่า", "ไม่มีใครอยู่แล้ว"],
-  "มีต้นแก้วอยู่ต้นเดียวในซอย": ["มีต้นแก้ว", "อยู่ต้นเดียวในซอย"], "คืนนั้นเธอได้ยินผมเดินอยู่ข้างล่าง": ["คืนนั้นเธอได้ยิน", "ผมเดินอยู่ข้างล่าง"], "ทุกบ้านพูดเหมือนกันหมด": ["ทุกบ้านพูดเหมือนกันหมด"], "แต่คนที่ได้ยินชัดที่สุด": ["แต่คนที่", "ได้ยินชัดที่สุด"],
+  "เงาข้างหลังผมก็ยังยืนอยู่ที่เดิม": ["เงาข้างหลังผม", "ก็ยังยืนอยู่ที่เดิม"],
+  "เหลืออีกสองวันพระนะน้อง": ["เหลืออีก", "สองวันพระนะน้อง"],
+  "คืนที่เก้าพี่พาลูกน้องไปลากเอง": ["คืนที่เก้าพี่พาลูกน้อง", "ไปลากเอง"],
+  "ผมออกจากป้อมก่อนตีสองห้านาที": ["ผมออกจากป้อม", "ก่อนตีสองห้านาที"],
+  "ที่ผมบอกว่าไม่มีใครอยู่แล้ว": ["ที่ผมบอกว่า", "ไม่มีใครอยู่แล้ว"],
+  "มีต้นแก้วอยู่ต้นเดียวในซอย": ["มีต้นแก้ว", "อยู่ต้นเดียวในซอย"],
+  "คืนนั้นเธอได้ยินผมเดินอยู่ข้างล่าง": ["คืนนั้นเธอได้ยิน", "ผมเดินอยู่ข้างล่าง"],
+  "รองเท้าแตะหลุดอยู่ข้างหนึ่ง": ["รองเท้าแตะหลุด", "อยู่ข้างหนึ่ง"],
+  "ทุกบ้านพูดเหมือนกันหมด": ["ทุกบ้านพูดเหมือนกันหมด"],
+  "แต่คนที่ได้ยินชัดที่สุด": ["แต่คนที่", "ได้ยินชัดที่สุด"],
 };
 const { L, cut, at2, talk, wallTalk, SH, shot } = kit(LN);
 const rel = (s, t) => f1(t - s.start);
@@ -28,11 +36,11 @@ shot("s01", 0, (s) => {
   a.say(0.05, 0.4).say(0.62, 0.9).say(1.12, 1.4).say(1.62, 1.95);
   const lines = `<g id="${p}-rw" opacity="0"><rect x="170" y="44" width="1580" height="862" fill="#BFF5D8" opacity=".16"/>${[150, 330, 420, 600, 760].map((y, i) => `<rect x="170" y="${y}" width="1580" height="${[14, 34, 10, 46, 20][i]}" fill="#DFFFEE" opacity="${[0.5, 0.25, 0.6, 0.2, 0.4][i]}"/>`).join("")}<path d="M 1010 420 L 900 490 L 1010 560 Z M 1120 420 L 1010 490 L 1120 560 Z" fill="#E9FFF3"/></g>`;
   const tags = [1, 2, 3, 4].map((n, i) => `<g id="${p}-rt${i}" opacity="${i ? 0 : 1}"><text x="226" y="178" font-family="Kanit" font-weight="600" font-size="40" fill="#9FD9BA">ดูซ้ำรอบที่ ${n}</text></g>`).join("");
-  return { svg: X.boothCctv(p, m, "860 236 1040 567", { petals: true, night: tags + lines }), res: 1.7, js: [a.js(), ...at.map((q, i) => `tl.set("#${p}-rw", { opacity: 1 }, ${f1(q - 0.1)}); tl.fromTo("#${p}-rw", { y: -30 }, { y: 40, duration: 0.18, ease: "none", immediateRender: false }, ${f1(q - 0.1)}); tl.set("#${p}-rw", { opacity: 0 }, ${f1(q + 0.08)}); tl.set("#${p}-rt${i}", { opacity: 0 }, ${q}); tl.set("#${p}-rt${i + 1}", { opacity: 1 }, ${q}); tl.set("#${p}-lean", { x: ${[-10, 8, 0][i]} }, ${q});`)].join("\n"), push: { anchor: [48, 44] }, cues: at.map((q) => ["click", f1(q - 0.1), 0.9]) };
+  return { svg: X.boothCctv(p, m, "860 236 1040 567", { petals: true, behind: X.kaewReflect(p, { opacity: 0.92 }), night: tags + lines }), res: 1.7, js: [a.js(), ...at.map((q, i) => `tl.set("#${p}-rw", { opacity: 1 }, ${f1(q - 0.1)}); tl.fromTo("#${p}-rw", { y: -30 }, { y: 40, duration: 0.18, ease: "none", immediateRender: false }, ${f1(q - 0.1)}); tl.set("#${p}-rw", { opacity: 0 }, ${f1(q + 0.08)}); tl.set("#${p}-rt${i}", { opacity: 0 }, ${q}); tl.set("#${p}-rt${i + 1}", { opacity: 1 }, ${q}); tl.set("#${p}-lean", { x: ${[-10, 8, 0][i]} }, ${q});`)].join("\n"), push: { anchor: [48, 44] }, cues: at.map((q) => ["click", f1(q - 0.1), 0.9]) };
 });
 shot("s02", at2(1), (s) => {
   const p = s.id, m = leaner(p, { expression: "happy" }), b = tired({ id: `${p}b`, view: "back" });
-  return { svg: `<rect x="-20" y="-20" width="1960" height="1120" fill="#181B23"/><g transform="translate(330 30) scale(.86)">${X.boothCctv(p, m, "560 250 1240 677", { petals: true })}</g><g style="filter:brightness(.34) saturate(.6) hue-rotate(20deg)">${place(700 - 400 * 1.5, 250, 1.5, b.svg)}</g><path d="M 560 560 C 590 420 800 420 834 560" stroke="#7CF0B4" stroke-width="0" fill="none"/>`, res: 1.7, js: [m.act().idle(0, s.dur).js(), b.act().idle(0, s.dur).js()].join("\n"), push: { anchor: [62, 40], rate: 0.03 } };
+  return { svg: `<rect x="-20" y="-20" width="1960" height="1120" fill="#181B23"/><g transform="translate(330 30) scale(.86)">${X.boothCctv(p, m, "920 260 920 502", { petals: true, behind: X.kaewReflect(p, { opacity: 0.96 }) })}</g><g style="filter:brightness(.34) saturate(.6) hue-rotate(20deg)">${place(700 - 400 * 1.5, 250, 1.5, b.svg)}</g><path d="M 560 560 C 590 420 800 420 834 560" stroke="#7CF0B4" stroke-width="0" fill="none"/>`, res: 1.7, js: [m.act().idle(0, s.dur).js(), b.act().idle(0, s.dur).js()].join("\n"), push: { anchor: [64, 42], rate: 0.032 } };
 });
 
 // ---------- เฮียชัยทวงเงิน ----------
@@ -60,8 +68,8 @@ shot("s08", cut(5), (s) => {
   return { svg: I.calendar(p) + cross, js: [`tl.set(${JSON.stringify([3, 4, 5, 6, 7, 8, 9].map((k) => `#${p}-o${k}`))}, { strokeDashoffset: 0 }, 0);`, ...done.map((_, i) => `tl.to("#${p}-k${i}", { strokeDashoffset: 0, duration: 0.16, ease: "none" }, ${f1(t0 + i * 0.29)});`)].join("\n"), push: { anchor: [54, 46] }, cues: done.map((_, i) => ["penshort", f1(t0 + i * 0.29)]) };
 });
 shot("s09", cut(6), (s) => {
-  const p = s.id, m = leaner(p), r = tired({ id: `${p}r`, view: "front", expression: "tired" }), t = f1(rel(s, at2(6)) + 0.55);
-  return { svg: `<g id="${p}-on">${X.boothCctv(p, m, "860 236 1040 567", {})}</g><g id="${p}-off" opacity="0"><rect x="170" y="44" width="1580" height="862" fill="#06090B"/><svg x="170" y="44" width="1580" height="862" viewBox="170 44 1580 862"><g style="filter:brightness(.5) saturate(.45)" opacity=".62">${near(r, "", 1.7, 960, 110)}</g></svg>${I.bezel()}</g><rect id="${p}-ln" x="170" y="468" width="1580" height="10" fill="#E9FFF3" opacity="0"/>`, res: 1.7,
+  const p = s.id, m = leaner(p), r = tired({ id: `${p}r`, view: "front", expression: "tired" }), k = P.kaew({ id: `${p}kr`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false }), t = f1(rel(s, at2(6)) + 0.55);
+  return { svg: `<g id="${p}-on">${X.boothCctv(p, m, "860 236 1040 567", { behind: X.kaewReflect(p, { opacity: 0.88 }) })}</g><g id="${p}-off" opacity="0"><rect x="170" y="44" width="1580" height="862" fill="#06090B"/><svg x="170" y="44" width="1580" height="862" viewBox="170 44 1580 862"><g style="filter:brightness(.34) contrast(1.25) saturate(.2)" opacity=".46">${near(k, "", 1.38, 1280, 150)}</g><g style="filter:brightness(.5) saturate(.45)" opacity=".64">${near(r, "", 1.7, 940, 110)}</g></svg>${I.bezel()}</g><rect id="${p}-ln" x="170" y="468" width="1580" height="10" fill="#E9FFF3" opacity="0"/>`, res: 1.7,
     js: [m.act().idle(0, s.dur).say(0.1, 1.2).js(), r.act().idle(0, s.dur).js(), `tl.set("#${p}-on", { opacity: 0 }, ${t}); tl.set("#${p}-off", { opacity: 1 }, ${t}); tl.set("#${p}-ln", { opacity: 1 }, ${t}); tl.fromTo("#${p}-ln", { scaleY: 40, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.1, ease: "power2.in", immediateRender: false }, ${t}); tl.to("#${p}-ln", { scaleX: 0, duration: 0.16, ease: "power2.in" }, ${f1(t + 0.1)}); tl.set("#${p}-ln", { opacity: 0 }, ${f1(t + 0.27)});`].join("\n"), push: { anchor: [50, 44] }, cues: [["torch", t, 1.1]] };
 });
 
@@ -82,11 +90,11 @@ shot("s17", cut(12), (s) => {
 });
 shot("s18", cut(13), (s) => {
   const p = s.id, m = tired({ id: `${p}g`, view: "front", expression: "scared", look: [-0.8, 0.8] });
-  return { svg: S.soi(p, { dark: S.HOUSES }) + place(960 - 400 * 0.42, 420, 0.42, m.svg, "NIGHT") + X.flow(p, 18, 10), vb: vb(130, 280, 1340), js: [m.act().idle(0, s.dur).look(-0.6, 1, 0.8).js(), X.flowJs(p, s.dur, 18, 10)].join("\n"), push: { anchor: [58, 56], rate: 0.028 } };
+  return { svg: S.soi(p, { dark: S.HOUSES }) + place(960 - 400 * 0.42, 420, 0.42, m.svg, "NIGHT") + X.flow(p, 18, 10, { cold: true }), vb: vb(130, 280, 1340), js: [m.act().idle(0, s.dur).look(-0.6, 1, 0.8).js(), X.flowJs(p, s.dur, 18, 10)].join("\n"), push: { anchor: [58, 56], rate: 0.028 } };
 });
 shot("s19", cut(14), (s) => {
   const p = s.id, m = tired({ id: `${p}g`, view: "front", expression: "scared" });
-  return { svg: S.soi(p, { dark: S.HOUSES }) + X.haze(p, 6, 560, 520) + near(m, "NIGHT", 1.7, 960, 110) + X.haze(`${p}b`, 6, 880, 460), js: [m.act().idle(0, s.dur).look(0, 0, 0.1).express("shocked", 0.5).look(0.4, 1, 1.7).js(), X.hazeJs(p, s.dur, 6, 260, 0.6), X.hazeJs(`${p}b`, s.dur, 6, 380, 0.5)].join("\n"), vb: vb(330, 90, 1260), push: { anchor: [50, 34], rate: 0.034 } };
+  return { svg: S.soi(p, { dark: S.HOUSES }) + X.haze(p, 6, 560, 520, { cold: true }) + near(m, "NIGHT", 1.7, 960, 110) + X.coldBreath(p, 970, 598, { s: 1.15 }) + X.haze(`${p}b`, 6, 880, 460, { cold: true }), js: [m.act().idle(0, s.dur).look(0, 0, 0.1).express("shocked", 0.5).look(0.4, 1, 1.7).js(), X.coldBreathJs(p, 0.35, 1.8, 1), X.hazeJs(p, s.dur, 6, 260, 0.65), X.hazeJs(`${p}b`, s.dur, 6, 380, 0.55)].join("\n"), vb: vb(330, 90, 1260), push: { anchor: [50, 34], rate: 0.034 } };
 });
 
 // ---------- ขวดแห้ง ----------
@@ -140,7 +148,10 @@ shot("s31", at2(23), (s) => {
 });
 shot("s32", cut(24), (s) => {
   const p = s.id, t = f1(rel(s, at2(24)) - 0.1), up = f1(rel(s, L(24).end) + 0.12), c = card(p, "คืนวันพระที่ 1", "02:20", { rot: -1 });
-  return withCard({ svg: `<g id="${p}-hl">${H1.hall(p, { dark: 0.4 })}<g id="${p}-sd">${H1.sandal}</g></g>${shade(`${p}-bk`, 0)}`, vb: vb(640, 330, 1080), js: `tl.set("#${p}-sd", { x: 940, y: 872, rotation: 0, scale: .8 }, 0); tl.set("#${p}-hl", { scale: 2.1, svgOrigin: "880 980" }, ${up}); tl.set("#${p}-sd", { opacity: 0 }, 0); tl.set("#${p}-bk", { opacity: 1 }, ${t}); tl.set("#${p}-sd", { opacity: 1 }, ${up}); tl.to("#${p}-bk", { opacity: .1, duration: 0.5, ease: "power1.out" }, ${up}); tl.fromTo("#${p}-sd", { x: 990, rotation: 26 }, { x: 936, rotation: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, ${up});`, push: { anchor: [34, 62], rate: 0.028 }, cues: [["thud", f1(t + 0.02)], ["thud", f1(t + 0.24), 0.8], ["thud", f1(t + 0.42), 0.95], ["thud", f1(t + 0.7), 1.25]] }, c, 0.2, 0.5);
+  // เงาร่างแก้วคอพับนอนนิ่งข้างตีนบันได (ใช้ตัวละครจริงในเงามืด ไม่มีภาพรุนแรง)
+  const fk = P.kaew({ id: `${p}fk`, view: "front", pose: "tilt3", pale: true, expression: "neutral", shadow: false });
+  const fallenShadow = `<g id="${p}-fl" opacity="0"><g transform="translate(1310 855) rotate(-82) scale(.34)" style="filter:brightness(.18) saturate(.35)" opacity=".88">${fk.svg}</g></g>`;
+  return withCard({ svg: `<g id="${p}-hl">${H1.hall(p, { dark: 0.44 })}${fallenShadow}<g id="${p}-sd">${H1.sandal}</g></g>${shade(`${p}-bk`, 0)}`, vb: vb(640, 330, 1080), js: `tl.set("#${p}-sd", { x: 940, y: 872, rotation: 0, scale: .8 }, 0); tl.set("#${p}-hl", { scale: 2.0, svgOrigin: "920 970" }, ${up}); tl.set("#${p}-sd", { opacity: 0 }, 0); tl.set("#${p}-bk", { opacity: 1 }, ${t}); tl.set(["#${p}-sd", "#${p}-fl"], { opacity: 1 }, ${up}); tl.to("#${p}-bk", { opacity: .14, duration: 0.5, ease: "power1.out" }, ${up}); tl.fromTo("#${p}-sd", { x: 990, rotation: 26 }, { x: 936, rotation: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, ${up});`, push: { anchor: [38, 62], rate: 0.028 }, cues: [["thud", f1(t + 0.02)], ["thud", f1(t + 0.24), 0.8], ["thud", f1(t + 0.42), 0.95], ["thud", f1(t + 0.7), 1.25]] }, c, 0.2, 0.5);
 });
 const ENV = `<g transform="translate(6 -52) rotate(-8) scale(1.15)">${I.emptyEnvelope().replace(/^/, "")}</g>`;
 shot("s33", cut(25), (s) => {

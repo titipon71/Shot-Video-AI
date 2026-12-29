@@ -1,0 +1,69 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Looped TH"; font-weight: 100 900; font-stretch: 62% 100%; font-display: block; src: url("assets/fonts/NotoSansThaiLooped-VF.ttf") format("truetype"); }
+@font-face { font-family: "Hand TH"; font-weight: 400; font-display: block; src: url("assets/fonts/Itim-Regular.ttf") format("truetype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0A0F22; --sk-looped: "Looped TH", sans-serif; }
+.clip { position: absolute; inset: 0; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
+
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="s20-clip" class="clip" data-start="0" data-duration="3.66" data-track-index="1">
+      <div class="cam" id="s20-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="s20-SKY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#080F2B"/><stop offset="0.4" stop-color="#16244F"/><stop offset="0.75" stop-color="#2C3A70"/><stop offset="1" stop-color="#46507F"/></linearGradient>
+<linearGradient id="s20-SKYDAY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6AA9D6"/><stop offset="0.55" stop-color="#B9D9E2"/><stop offset="1" stop-color="#F6E2BC"/></linearGradient>
+<linearGradient id="s20-ROOM" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#1D2849"/><stop offset="1" stop-color="#2F3A63"/></linearGradient>
+<linearGradient id="s20-FLOOR" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#4A3640"/><stop offset="1" stop-color="#241B27"/></linearGradient>
+<linearGradient id="s20-WOOD" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#94633E"/><stop offset="1" stop-color="#5B3822"/></linearGradient>
+<linearGradient id="s20-DESK" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#8A5A37"/><stop offset="1" stop-color="#4A2C1A"/></linearGradient>
+<linearGradient id="s20-BOOTHW" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6B5D48"/><stop offset="1" stop-color="#443929"/></linearGradient>
+<linearGradient id="s20-GLASSB" x1='0' y1='0' x2='1' y2='0'><stop offset="0" stop-color="#4E280F"/><stop offset="0.12" stop-color="#8E5021"/><stop offset="0.35" stop-color="#B06C30"/><stop offset="0.7" stop-color="#8A4C1E"/><stop offset="0.92" stop-color="#5F3112"/><stop offset="1" stop-color="#3A1D0B"/></linearGradient>
+<linearGradient id="s20-JUICE" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#F4DA94"/><stop offset="1" stop-color="#C48A32"/></linearGradient>
+<linearGradient id="s20-CONE" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#FFC26B" stop-opacity="0.5"/><stop offset="1" stop-color="#FFC26B" stop-opacity="0"/></linearGradient>
+<linearGradient id="s20-MOONBEAM" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#A9C2F2" stop-opacity="0.34"/><stop offset="1" stop-color="#A9C2F2" stop-opacity="0"/></linearGradient>
+<linearGradient id="s20-SHADEV" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#050816" stop-opacity="0"/><stop offset="1" stop-color="#050816" stop-opacity="0.6"/></linearGradient>
+<linearGradient id="s20-SHADET" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#050816" stop-opacity="0.65"/><stop offset="1" stop-color="#050816" stop-opacity="0"/></linearGradient>
+<linearGradient id="s20-SHADEL" x1='0' y1='0' x2='1' y2='0'><stop offset="0" stop-color="#050816" stop-opacity="0.55"/><stop offset="1" stop-color="#050816" stop-opacity="0"/></linearGradient>
+<linearGradient id="s20-SHADER" x1='0' y1='0' x2='1' y2='0'><stop offset="0" stop-color="#050816" stop-opacity="0"/><stop offset="1" stop-color="#050816" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="s20-LITPANE" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#FFDC98"/><stop offset="1" stop-color="#F7A94E"/></linearGradient>
+<linearGradient id="s20-DARKPANE" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#1B2650"/><stop offset="0.5" stop-color="#0F1733"/><stop offset="1" stop-color="#0A1026"/></linearGradient>
+<linearGradient id="s20-METALV" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#D9DEE6"/><stop offset="0.5" stop-color="#8E97A5"/><stop offset="1" stop-color="#4D5563"/></linearGradient>
+<linearGradient id="s20-BRASS" x1='0' y1='0' x2='1' y2='0'><stop offset="0" stop-color="#8A6A2C"/><stop offset="0.3" stop-color="#EBCB79"/><stop offset="0.55" stop-color="#B98F3E"/><stop offset="1" stop-color="#6D5222"/></linearGradient>
+<linearGradient id="s20-STEEL" x1='0' y1='0' x2='1' y2='0'><stop offset="0" stop-color="#59626F"/><stop offset="0.35" stop-color="#CBD3DC"/><stop offset="0.6" stop-color="#8C96A4"/><stop offset="1" stop-color="#4B5360"/></linearGradient>
+<linearGradient id="s20-HAZE" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#3A4A88" stop-opacity="0"/><stop offset="0.4" stop-color="#3A4A88" stop-opacity="1"/><stop offset="0.62" stop-color="#3A4A88" stop-opacity="0.8"/><stop offset="1" stop-color="#3A4A88" stop-opacity="0"/></linearGradient>
+<radialGradient id="s20-GLOW" ><stop offset="0" stop-color="#FFE1A6" stop-opacity="1"/><stop offset="0.12" stop-color="#FFC46C" stop-opacity="0.75"/><stop offset="0.35" stop-color="#FFA447" stop-opacity="0.28"/><stop offset="1" stop-color="#FF9A34" stop-opacity="0"/></radialGradient>
+<radialGradient id="s20-POOL" ><stop offset="0" stop-color="#FFB75E" stop-opacity="0.5"/><stop offset="0.5" stop-color="#FFAA50" stop-opacity="0.2"/><stop offset="1" stop-color="#FFB75E" stop-opacity="0"/></radialGradient>
+<radialGradient id="s20-WHITEG" ><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="s20-MISTG" ><stop offset="0" stop-color="#F4F1FF" stop-opacity="0.34"/><stop offset="0.6" stop-color="#E6E8FF" stop-opacity="0.14"/><stop offset="1" stop-color="#E6E8FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="s20-DARKG" ><stop offset="0" stop-color="#04060F" stop-opacity="0.75"/><stop offset="1" stop-color="#04060F" stop-opacity="0"/></radialGradient>
+</defs><defs><filter id="s20-CCTV" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .5 .1 0 .0  .4 .78 .16 0 .035  .3 .58 .13 0 .02  0 0 0 1 0"/></filter><filter id="s20-NIGHT" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".80 .03 .02 0 0  .02 .72 .05 0 .005  .03 .07 .84 0 .03  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="-6" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#FFB45E" flood-opacity=".75"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
+<filter id="s20-DARK" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".60 .03 .03 0 0  .02 .60 .06 0 .005  .04 .08 .78 0 .035  0 0 0 1 0" result="c"/><feOffset in="SourceAlpha" dx="5" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#9DBBEA" flood-opacity=".7"/><feComposite in2="e" operator="in" result="r"/><feMerge><feMergeNode in="c"/><feMergeNode in="r"/></feMerge></filter>
+<filter id="s20-LAMP" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values=".92 .05 0 0 .01  .03 .8 .02 0 0  .02 .04 .68 0 .01  0 0 0 1 0"/></filter></defs><image href="assets/plates/83ed0bd53a54-12.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><g id="s20-h12"><image href="assets/plates/c368d01dc76c-12.png" x="1078" y="449" width="172" height="141" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h11"><image href="assets/plates/4a51627ac3fa-12.png" x="670" y="449" width="172" height="141" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h10"><image href="assets/plates/011f0d9eb7b3-12.png" x="1108" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h9"><image href="assets/plates/c7b11b54a3bc-12.png" x="584" y="432" width="228" height="187" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h8"><image href="assets/plates/77afea79f9b2-12.png" x="1151" y="408" width="311" height="254" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h7"><image href="assets/plates/b691a57e40c2-12.png" x="458" y="408" width="311" height="254" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h6"><image href="assets/plates/b2fe30c070b9-12.png" x="1215" y="373" width="432" height="352" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h5"><image href="assets/plates/b13c11923f1c-12.png" x="273" y="373" width="432" height="352" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h4"><image href="assets/plates/04fb273c5357-12.png" x="1307" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h3"><image href="assets/plates/8f2679d88c02-12.png" x="9" y="322" width="604" height="494" preserveAspectRatio="none" decoding="sync"/></g><g id="s20-h2"><image href="assets/plates/d077510cde57-12.png" x="1445" y="245" width="475" height="706" preserveAspectRatio="none" decoding="sync"/></g></svg></div>
+      <div class="vig" data-layout-allow-occlusion></div>
+      
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s20-cam", { scale: 1, transformOrigin: "50% 48%" }, { scale: 1.11, duration: 3.66, ease: "none" }, 0);
+tl.set("#s20-h2", { opacity: 0 }, 0.5);
+tl.set("#s20-h3", { opacity: 0 }, 0.57);
+tl.set("#s20-h4", { opacity: 0 }, 0.65);
+tl.set("#s20-h5", { opacity: 0 }, 0.73);
+tl.set("#s20-h6", { opacity: 0 }, 0.8);
+tl.set("#s20-h7", { opacity: 0 }, 0.88);
+tl.set("#s20-h8", { opacity: 0 }, 0.95);
+tl.set("#s20-h9", { opacity: 0 }, 1.02);
+tl.set("#s20-h10", { opacity: 0 }, 1.1);
+tl.set("#s20-h11", { opacity: 0 }, 1.17);
+tl.set("#s20-h12", { opacity: 0 }, 1.25);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s20"] = tl;
+  })();
+  </script>
+</template>

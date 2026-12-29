@@ -1,0 +1,28 @@
+<template>
+  <style>
+@font-face { font-family: Kanit; font-weight: 600; font-display: block; src: url("assets/fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Kanit; font-weight: 700; font-display: block; src: url("assets/fonts/Kanit-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Looped TH"; font-weight: 100 900; font-stretch: 62% 100%; font-display: block; src: url("assets/fonts/NotoSansThaiLooped-VF.ttf") format("truetype"); }
+@font-face { font-family: "Hand TH"; font-weight: 400; font-display: block; src: url("assets/fonts/Itim-Regular.ttf") format("truetype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: transparent; --sk-looped: "Looped TH", sans-serif; }
+.clip { position: absolute; inset: 0; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 46%, rgba(4,4,14,0) 46%, rgba(4,4,14,.2) 74%, rgba(4,4,14,.42) 100%); }
+#wm { position: absolute; right: 49px; top: 91px; font: 600 32px/1 Kanit, sans-serif; color: #BDB9C5; letter-spacing: .5px; white-space: nowrap; } #wm { text-shadow: 0 0 6px rgba(8,10,24,.75), 0 1px 3px rgba(8,10,24,.6); }
+  </style>
+  <div id="root" data-composition-id="overlay" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="overlay-clip" class="clip" data-start="0" data-duration="122.21" data-track-index="1">
+      
+      <div id="wm" data-layout-allow-occlusion>รปภ.กะดึก</div>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const tl = gsap.timeline({ paused: true });
+    
+    window.__timelines = window.__timelines || {};
+    window.__timelines["overlay"] = tl;
+  })();
+  </script>
+</template>

@@ -3,6 +3,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readLines, buildEpisode } from "../../kit/episode.mjs";
 import { kit, f1, S, I, P, place, vb, near, HELD, spray, sprayJs, hush, peek } from "../../kit/shots.mjs";
+import * as X from "../../kit/extras.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LN = readLines(ROOT);
 const CAPS = {
@@ -18,8 +19,8 @@ const withCard = (o, c, t, g = 0.6) => ({ ...o, css: c.css, over: c.html, js: [o
 
 // ---------- ต่อจากตอน 1 ----------
 shot("s01", 0, (s) => wallTalk(s, { expression: "worried", pose: "pocket" }, (a) => talk(a.express("smile", 0.95), s, 1)));
-shot("s02", cut(2), (s) => kaewAt(s, { expression: "smile" }, 0.95, (a) => talk(a, s, 2).look(-0.9, 0, 2.2)));
-shot("s03", cut(3), (s) => ({ svg: S.boothIn(s.id, { flicker: false }), vb: vb(300, 30, 1500), js: "", push: { anchor: [54, 36] }, cues: [["sandal", 0.15, 0.7], ["sandal", 0.75, 0.5], ["sandal", 1.35, 0.32], ["sandal", 1.95, 0.18]] }));
+shot("s02", cut(2), (s) => kaewAt(s, { expression: "smile", pose: "tilt" }, 0.95, (a) => talk(a, s, 2).look(-0.9, 0, 2.2)));
+shot("s03", cut(3), (s) => ({ svg: S.boothIn(s.id, { flicker: false }), vb: vb(300, 30, 1500), js: "", push: { anchor: [54, 36] }, cues: [["sandal", 0.15, 0.72], ["drag", 0.44, 0.56], ["sandal", 0.92, 0.5], ["drag", 1.22, 0.36], ["sandal", 1.7, 0.3], ["drag", 1.98, 0.18]] }));
 shot("s04", cut(4), (s) => ({ ...wallTalk(s, { expression: "smile", view: "left45", views: ["front"] }, (a) => a.express("suspicious", 0.5).look(-1, 0, 0.6)), vb: vb(380, 90, 1160) }));
 
 // ---------- หลังที่สาม ----------
@@ -110,37 +111,46 @@ shot("s25", cut(23), (s) => {
 shot("s26", at2(23, 2), (s) => ({ svg: S.curtains(s.id, { day: true }), js: S.curtainsJs(s.id, 0.25).replace(/ tl\.set\([^;]*;/g, ""), push: { anchor: [50, 45] }, cues: [["curtain", 0.25, 1.1]] }));
 shot("s27", cut(24), (s) => drop(s, 2, 1));
 
-// ---------- แก้วมาอีก ----------
+// ---------- แก้วมาอีก (v2 เวอร์ชันหลอน: คอเอียงชัด + ลากขา + รอยนิ้วชื้นด้านในป้อม) ----------
 shot("s28", cut(25), (s) => {
   const p = s.id, c = card(p, "", "02:30", { rot: -1 });
   const lines = [1, 2, 3, 4].map((n) => ({ row: n + (n > 0 ? 0 : 0), t: `คืนที่ ${n}   เหตุการณ์ปกติ`, red: true, size: 62 }));
-  return withCard({ svg: `${I.page(p, { head: "", date: "คืนวันพระ", lines })}<g id="${p}-sh" opacity=".5">${I.softShadow(`<path d="M 380 1300 C 360 820 420 560 560 470 C 520 300 640 190 760 200 C 890 210 950 340 900 480 C 1040 580 1080 840 1080 1300 Z" fill="#160D18"/>`, [300, 140, 860, 1200], 16)}</g>${I.penHand(`${p}-h`, 1080, 572, I.RED)}`, vb: vb(330, 60, 1300), js: `tl.fromTo("#${p}-h", { x: -80 }, { x: 0, duration: 0.6, ease: "none" }, 0); tl.fromTo("#${p}-sh", { x: -900, y: 260 }, { x: 60, y: 0, duration: 1.7, ease: "power1.out" }, 0.9);`, push: { anchor: [50, 40] }, cues: [["penshort", 0.05], ["sandal", 0.9, 0.6], ["sandal", 1.6, 0.8], ["sandal", 2.3, 1]] }, c, 0.3, 0.5);
+  return withCard({ svg: `${I.page(p, { head: "", date: "คืนวันพระ", lines })}<g id="${p}-sh" opacity=".56">${I.softShadow(`<path d="M 380 1300 C 360 820 420 560 560 470 C 570 305 705 205 825 232 C 945 262 965 398 886 520 C 1020 600 1070 850 1070 1300 Z" fill="#120A16"/>`, [300, 140, 860, 1200], 16)}</g>${I.penHand(`${p}-h`, 1080, 572, I.RED)}`, vb: vb(330, 60, 1300), js: `tl.fromTo("#${p}-h", { x: -80 }, { x: 0, duration: 0.6, ease: "none" }, 0); tl.fromTo("#${p}-sh", { x: -900, y: 260 }, { x: 60, y: 0, duration: 1.7, ease: "power1.out" }, 0.9);`, push: { anchor: [50, 40] }, cues: [["penshort", 0.05], ["sandal", 0.85, 0.65], ["drag", 1.18, 0.54], ["sandal", 1.68, 0.85], ["drag", 2.02, 0.72], ["sandal", 2.48, 1.05]] }, c, 0.3, 0.5);
 });
-shot("s29", cut(26), (s) => ({ ...kaewAt(s, { expression: "neutral" }, 1.0, (a) => talk(a, s, 26).express("smile", 1.2)), vb: vb(640, 90, 900) }));
+shot("s29", cut(26), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true }, 1.0, (a) => talk(a, s, 26)), vb: vb(640, 90, 900) }));
 shot("s30", cut(27), (s) => wallTalk(s, { look: [-0.2, 1], view: "left45", expression: "neutral" }, (a) => talk(a.look(-0.8, 0.1, 1.0).look(-0.2, 1, 1.9), s, 27)));
-shot("s31", cut(28), (s) => kaewAt(s, { expression: "smile" }, 1.0, (a) => talk(a.pose("tilt", 0.05, 0.4), s, 28)));
-shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral" }, 1.0, (a) => talk(a, s, 28)), vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.034 } }));
-shot("s33", cut(29), (s) => ({ svg: S.boothIn(s.id, {}), vb: vb(500, 60, 1160), js: "", push: { anchor: [48, 40] } }));
-shot("s34", f1(L(29).start + 1.0), (s) => {
+shot("s31", cut(28), (s) => kaewAt(s, { expression: "smile", pose: "tilt", pale: true }, 1.0, (a) => talk(a.pose("tilt2", 0.08, 0.42).express("neutral", 0.32, 0.25), s, 28)));
+shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true }, 1.0, (a) => talk(a, s, 28)), vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.036 } }));
+shot("s33", cut(29), (s) => ({ svg: S.boothIn(s.id, { guest: X.glassSmudge(1220, 450, 0.62) }), vb: vb(500, 60, 1160), js: "", push: { anchor: [60, 44] } }));
+shot("s34", f1(L(29).start + 1.35), (s) => {
   const p = s.id, t = rel(s, L(30).start + 0.1);
   return { svg: I.petalDesk(p, 1) + I.penHand(`${p}-h`, 1130, 790, null), vb: vb(460, 330, 1240), js: `tl.fromTo("#${p}-h", { x: 900, y: 120 }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, ${f1(t - 0.35)}); tl.to("#${p}-h", { x: 980, y: 60, duration: 0.55, ease: "power2.in" }, ${f1(t + 0.35)});\n${[0, 1, 2, 3].map((i) => `tl.to("#${p}-pt${i}", { x: ${880 - i * 30}, y: ${40 + i * 26}, duration: 0.5, ease: "power2.in" }, ${f1(t + 0.42 + [0, 0.1, 0.05, 0.14][i])});`).join("\n")}`, push: { anchor: [58, 62] }, cues: [["cloth", f1(t + 0.4), 0.8]] };
 });
+// รอยนิ้วชื้นบนกระจก: มือเช็ดฝั่งนอกไม่ออก → แตะฝั่งในป้อมเป็นรอยเปียกเย็น
+shot("s34b", cut(31), (s) => {
+  const p = s.id;
+  return { svg: X.boothGlassClose(p, { outsideHand: I.penHand(`${p}-ho`, 820, 560, null) }), vb: vb(240, 80, 1440), js: `tl.fromTo("#${p}-ho", { x: -120, y: 260 }, { x: 0, y: 0, duration: 0.42, ease: "power2.out" }, 0.06); tl.to("#${p}-ho", { x: 260, y: -24, duration: 0.5, ease: "sine.inOut" }, 0.52); tl.to("#${p}-ho", { x: 18, y: 14, duration: 0.46, ease: "sine.inOut" }, 1.06);`, push: { anchor: [50, 44], rate: 0.026 }, cues: [["cloth", 0.52, 0.65], ["cloth", 1.06, 0.55]] };
+});
+shot("s34c", at2(31, 1), (s) => {
+  const p = s.id;
+  return { svg: X.boothGlassClose(p, { insideHand: I.penHand(`${p}-hi`, 800, 535, null), wipe: true }), vb: vb(440, 160, 1080), js: `tl.fromTo("#${p}-hi", { x: 220, y: 360 }, { x: 0, y: 0, duration: 0.36, ease: "power2.out" }, 0.08); tl.to("#${p}-hi", { x: 340, y: 14, duration: 0.58, ease: "power1.inOut" }, 0.52); tl.to(["#${p}-wp", "#${p}-wr"], { strokeDashoffset: 0, duration: 0.58, ease: "power1.inOut" }, 0.52); tl.to("#${p}-hi", { x: 480, y: 340, duration: 0.36, ease: "power2.in" }, 1.48);`, push: { anchor: [50, 46], rate: 0.036 }, cues: [["cloth", 0.54, 0.9], ["rasp", 1.35, 0.42]] };
+});
 
 // ---------- หลังที่ห้า ----------
-shot("s35", cut(31), (s) => {
+shot("s35", cut(32), (s) => {
   const p = s.id, g = P.guard({ id: `${p}g`, view: "back" }), c = card(p, "บ้านเลขที่ 12", "02:00");
   return withCard({ svg: `${S.soi(p, { dark: S.HOUSES, mistN: 5 })}${spray(p, 1040, 640)}<g id="${p}-w">${place(832, 430, 0.32, g.svg, "NIGHT")}</g>`, vb: vb(400, 230, 1120), js: [g.act().idle(0, s.dur).walk(0, s.dur, {}).js(), S.mistJs(p, s.dur, 5, 260), sprayJs(p, 0.7, 330, 160), `tl.fromTo("#${p}-w", { scale: 1.06, svgOrigin: "960 520" }, { scale: 0.8, duration: ${s.dur}, ease: "none" }, 0);`].join("\n"), push: { anchor: [50, 44] }, cues: [["spray", 0.7, 0.8]] }, c, 0.35);
 });
-shot("s36", cut(32), (s) => {
+shot("s36", cut(33), (s) => {
   const p = s.id, c = card(p, "20,000 × 5 หลัง", "= 100,000", { x: 1404, y: 540, rot: 2 });
   return withCard({ svg: I.moneyDesk(p, 5), js: [0, 1, 2, 3, 4].map((i) => `tl.fromTo("#${p}-m${i}", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.in" }, ${f1(0.06 + i * 0.17)});`).join("\n"), push: { anchor: [50, 46] }, cues: [["cash", 0.06]] }, c, 1.15);
 });
-shot("s37", cut(33), (s) => {
+shot("s37", cut(34), (s) => {
   const p = s.id;
   return { svg: I.targetTable(p, [1, 2, 3, 4]) + I.penHand(`${p}-h`, 836, 654, I.RED), vb: vb(330, 290, 1280), js: `tl.fromTo("#${p}-h", { x: 60, y: 60 }, { x: 0, y: 0, duration: 0.25, ease: "power2.out" }, 0.05); tl.to("#${p}-x5", { strokeDashoffset: 0, duration: 0.34, ease: "power1.inOut" }, 0.4); tl.to("#${p}-h", { x: 262, y: -142, duration: 0.34, ease: "power1.inOut" }, 0.4); tl.to("#${p}-h", { x: 620, y: 60, duration: 0.5, ease: "power2.in" }, 1.1);`, push: { anchor: [50, 44] }, cues: [["penslash", 0.4]] };
 });
-shot("s38", cut(34), (s) => wallTalk(s, { expression: "smile", pose: "hold", held: `<g transform="translate(40 -40)">${I.heldNotes()}</g>`, look: [-0.6, 0.8] }, (a) => a.express("happy", 0.9).look(-0.3, 0.9, 1.3)));
-shot("s39", cut(35), (s) => {
+shot("s38", cut(35), (s) => wallTalk(s, { expression: "smile", pose: "hold", held: `<g transform="translate(40 -40)">${I.heldNotes()}</g>`, look: [-0.6, 0.8] }, (a) => a.express("happy", 0.9).look(-0.3, 0.9, 1.3)));
+shot("s39", cut(36), (s) => {
   const p = s.id;
   return withCard({ svg: I.looseBottle(p, 830) + I.penHand(`${p}-h`, 1050, 560, null), vb: vb(240, 60, 1500), js: `tl.fromTo("#${p}-liq", { attr: { transform: "translate(0 830)" } }, { attr: { transform: "translate(0 868)" }, duration: 1.0, ease: "power1.in" }, 0.1); tl.fromTo("#${p}-h", { x: 900, y: 200 }, { x: 0, y: 0, duration: 0.45, ease: "power2.out" }, 1.2); tl.to(["#${p}-h", "#${p}-bot"], { x: 1500, y: 120, duration: 0.55, ease: "power2.in" }, 1.85);`, push: { anchor: [48, 54] }, cues: [["glass", 1.85, 0.8]] }, card(p, "ขีดข้างขวด", "เหลือ 0", { y: 110 }), 0.75);
 });
@@ -149,6 +159,6 @@ await buildEpisode({
   root: ROOT, title: "รปภ.กะดึก ตอนที่ 2: ของหายให้แจ้งที่ป้อม", lines: LN, shots: SH, captions: CAPS,
   watermark: "รปภ.กะดึก", // ใส่ชื่อช่องจริงตรงนี้เมื่อผู้ใช้บอก
   audio: (sh) => { const at = (id) => sh.find((s) => s.id === id).start; return {
-    bed: [["lair", 0, at("s05")], ["night", at("s05") + 0.05, at("s11")], ["day", at("s11"), f1(L(12).start - 0.05)], ["day", at("s15"), at("s17")], ["night", at("s17"), f1(L(17).start - 0.05)], ["night", at("s20") + 0.4, at("s21")], ["day", at("s21"), at("s27")], ["night", at("s27"), at("s29")], ["lair", at("s30"), at("s33")], ["night", at("s35"), f1(L(34).end + 0.05)]],
+    bed: [["lair", 0, at("s05")], ["night", at("s05") + 0.05, at("s11")], ["day", at("s11"), f1(L(12).start - 0.05)], ["day", at("s15"), at("s17")], ["night", at("s17"), f1(L(17).start - 0.05)], ["night", at("s20") + 0.4, at("s21")], ["day", at("s21"), at("s27")], ["night", at("s27"), at("s29")], ["lair", at("s30"), at("s33")], ["night", at("s35"), f1(L(35).end + 0.05)]],
   }; },
 });

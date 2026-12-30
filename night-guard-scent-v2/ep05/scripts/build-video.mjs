@@ -180,12 +180,12 @@ shot("s21", cut(19), (s) => ({
   push: { anchor: [50, 44], rate: 0.036 },
 }));
 shot("s22", cut(20), (s) => ({
-  ...H.shotKaewClose(s.id, s.dur, { scale: 1.62, x: 800, y: -110, vb: "480 130 960 540" }),
+  ...H.shotKaewClose(s.id, s.dur, { scale: 1.62, x: 800, y: -110, vb: "480 190 960 540", grinReveal: { at: rel(s, L(20).start), duration: 0.5 } }),
   push: { anchor: [50, 36], rate: 0.038 },
   cues: [["rasp", 0.1, 0.82]],
 }));
 shot("s23", cut(21), (s) => ({
-  ...H.shotKaewClose(s.id, s.dur, { scale: 1.76, x: 780, y: -155, vb: "560 170 800 450" }),
+  ...H.shotKaewClose(s.id, s.dur, { scale: 1.76, x: 780, y: -155, vb: "560 220 800 450", tornGrin: true }),
   push: { anchor: [50, 38], rate: 0.04 },
 }));
 shot("s23b", at2(21), (s) => {

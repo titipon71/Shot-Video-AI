@@ -886,8 +886,8 @@ export function shotS21(p, dur, tired) {
 // ============================================================================
 // SHOTS 22 & 23 (s22, s23): Pitch-dark half-lit Kaew close-ups (NO halo!)
 // ============================================================================
-export function shotKaewClose(p, dur, { scale = 1.62, x = 800, y = -110, vb = "480 130 960 540" } = {}) {
-  const k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral", dread: 5 });
+export function shotKaewClose(p, dur, { scale = 1.62, x = 800, y = -110, vb = "480 130 960 540", grinReveal = null, tornGrin = false } = {}) {
+  const k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: grinReveal || tornGrin ? "tornGrin" : "neutral", dread: 5, ...(grinReveal ? { grinReveal } : {}) });
   const defs = `<defs>
     <mask id="${p}-km">
       <rect x="0" y="0" width="1920" height="1080" fill="#000"/>
@@ -905,7 +905,8 @@ export function shotKaewClose(p, dur, { scale = 1.62, x = 800, y = -110, vb = "4
     `<rect x="0" y="0" width="1920" height="1080" fill="url(#${p}-vig-heavy)"/>`,
   ].join("");
   const js = `tl.fromTo("#${p}-kw", { x: 14, y: 6 }, { x: 0, y: 0, duration: ${f1(dur)}, ease: "sine.out" }, 0);`;
-  return { svg, vb, js };
+  const grin = grinReveal ? "\n" + k.grinJs() : "";
+  return { svg, vb, js: js + grin };
 }
 
 // ============================================================================

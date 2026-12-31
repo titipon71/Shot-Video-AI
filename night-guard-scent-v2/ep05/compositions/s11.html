@@ -77,6 +77,21 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
       </feMerge>
     </filter>
   </defs><defs>
+    <radialGradient id="s11-deep-haze" gradientUnits="userSpaceOnUse" cx="935" cy="690" r="620">
+      <stop offset="0" stop-color="#293442" stop-opacity=".50"/>
+      <stop offset=".45" stop-color="#26313E" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#222C38" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s11-deep" x="-12%" y="-8%" width="124%" height="116%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="2.2" dy="0.5" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="2.6" result="softEdge"/>
+      <feFlood id="s11-deep-rim" flood-color="#91A3B5" flood-opacity="0.24" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge result="lit"><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge>
+      <feColorMatrix id="s11-deep-dark" in="lit" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    </filter>
+  </defs><defs>
     <radialGradient id="s11-vp-fog" cx="50%" cy="54%" r="54%">
       <stop offset="0" stop-color="#6B7E94" stop-opacity=".92"/>
       <stop offset=".28" stop-color="#4B5D72" stop-opacity=".78"/>
@@ -128,11 +143,11 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
     <image href="assets/fog/fog-mid.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
     <image href="assets/fog/fog-mid.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
   </g><g id="s11-ch" style="mix-blend-mode:screen">
-    <g filter="url(#s11-b48)" opacity=".95"><polygon points="80,1140 520,1140 1320,490 730,470" fill="url(#s11-bmL)"/></g>
-    <g filter="url(#s11-b28)" opacity=".82"><polygon points="160,1140 390,1140 1090,565 815,550" fill="url(#s11-bmL)"/></g>
-    <g filter="url(#s11-b48)" opacity=".80"><polygon points="1460,1140 1880,1140 1260,515 860,530" fill="url(#s11-bmR)"/></g>
-    <ellipse cx="955" cy="690" rx="480" ry="185" fill="url(#s11-bloom)" filter="url(#s11-b48)"/>
-  </g><g id="s11-w" filter="url(#s11-rim-left)">
+    <g id="s11-beam-0" filter="url(#s11-b48)" opacity=".95"><polygon points="80,1140 520,1140 1320,490 730,470" fill="url(#s11-bmL)"/></g>
+    <g id="s11-beam-1" filter="url(#s11-b28)" opacity=".82"><polygon points="160,1140 390,1140 1090,565 815,550" fill="url(#s11-bmL)"/></g>
+    <g id="s11-beam-2" filter="url(#s11-b48)" opacity=".80"><polygon points="1460,1140 1880,1140 1260,515 860,530" fill="url(#s11-bmR)"/></g>
+    <ellipse id="s11-beam-3" cx="955" cy="690" rx="480" ry="185" fill="url(#s11-bloom)" filter="url(#s11-b48)"/>
+  </g><g id="s11-w" filter="url(#s11-deep)">
       <g transform="translate(840 520) scale(0.3)"><g id="s11g"><defs>
 <linearGradient id="s11g-gFace" gradientUnits="userSpaceOnUse" x1="-98" y1="0" x2="98" y2="0"><stop offset="0" stop-color="#e5ba96"/><stop offset="0.45" stop-color="#D49B70"/><stop offset="1" stop-color="#c58862"/></linearGradient>
 <linearGradient id="s11g-gHair" gradientUnits="userSpaceOnUse" x1="-60" y1="-280" x2="70" y2="-130"><stop offset="0" stop-color="#473b3a"/><stop offset="0.5" stop-color="#231C1E"/><stop offset="1" stop-color="#231C1E"/></linearGradient>
@@ -212,6 +227,25 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 <rect x="375" y="466" width="50" height="29" rx="5" fill="#454330" stroke="#8E8663" stroke-width="3"/>
 <path d="M 385 480 H 415" stroke="#AAA07A" stroke-width="3" stroke-linecap="round"/>
 </g></g></g></g></g></g></g></g>
+  </g><g id="s11-deep-fog" opacity="0">
+    <ellipse cx="935" cy="700" rx="680" ry="510" fill="url(#s11-deep-haze)"/>
+    <g id="s11-deep-drift">
+      <g id="s11-fog-back-deep-a" opacity="0.78" transform="translate(-100 60) scale(1 1.05)">
+    <image href="assets/fog/fog-back.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-back.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-back.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g>
+      <g id="s11-fog-back-deep-b" opacity="0.35" transform="translate(180 220) scale(1 0.95)">
+    <image href="assets/fog/fog-back.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-back.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-back.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g>
+      <g id="s11-fog-front-deep-c" opacity="1" transform="translate(0 -80) scale(1 1.1)">
+    <image href="assets/fog/fog-front.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+    <image href="assets/fog/fog-front.png" x="1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
+  </g>
+    </g>
   </g><g id="s11-fog-front" opacity="0.66" transform="translate(90 150) scale(1 1)">
     <image href="assets/fog/fog-front.png" x="-1920" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
     <image href="assets/fog/fog-front.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/>
@@ -274,6 +308,15 @@ tl.to("#s11-carry-b", { rotation: 0, svgOrigin: "300 396", duration: 0.35, ease:
 tl.to("#s11-carry-b", { rotation: 3.2, svgOrigin: "300 396", duration: 0.35, ease: "sine.inOut" }, 3.83);
 tl.to("#s11-carry-b", { rotation: 0, svgOrigin: "300 396", duration: 0.35, ease: "sine.inOut" }, 4.18);
 tl.to("#s11-carry-b", { rotation: 3.2, svgOrigin: "300 396", duration: 0.35, ease: "sine.inOut" }, 4.53);
+tl.fromTo("#s11-deep-dark", { attr: { values: "0.74 0 0 0 0.0047 0 0.74 0 0 0.0062 0 0 0.74 0 0.0086 0 0 0 1 0" } }, { attr: { values: "0.1 0 0 0 0.0162 0 0.1 0 0 0.0216 0 0 0.1 0 0.0297 0 0 0 1 0" }, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-deep-rim", { attr: { "flood-opacity": 0.156 } }, { attr: { "flood-opacity": 0 }, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-beam-0", { opacity: 0.741 }, { opacity: 0.095, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-beam-1", { opacity: 0.64 }, { opacity: 0.082, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-beam-2", { opacity: 0.624 }, { opacity: 0.08, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-beam-3", { opacity: 0.78 }, { opacity: 0.1, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-deep-fog", { opacity: 0.1 }, { opacity: 0.88, duration: 4.88, ease: "sine.inOut" }, 0);
+tl.fromTo("#s11-deep-drift", { x: 70, y: 35 }, { x: -70, y: -15, duration: 4.88, ease: "none" }, 0);
+tl.fromTo("#s11-shd-g", { opacity: .8 }, { opacity: .08, duration: 4.88, ease: "sine.inOut" }, 0);
 tl.fromTo("#s11-fog-back", { x: 0 }, { x: -120, duration: 4.88, ease: "none" }, 0);
 tl.fromTo("#s11-fog-mid", { x: 0 }, { x: 240, duration: 4.88, ease: "none" }, 0);
 tl.fromTo("#s11-fog-front", { x: 0 }, { x: -420, duration: 4.88, ease: "none" }, 0);

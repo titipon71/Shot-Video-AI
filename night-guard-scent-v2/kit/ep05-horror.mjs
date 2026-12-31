@@ -347,6 +347,66 @@ export function fgKaewTreePlate() {
 // SHOT 10 (s10): Fleeing out behind booth into foggy soi (unmirrored angle)
 // Bulky cash backpack on Prab, sweeping volumetric beams, 3-layer fog, run shake
 // ============================================================================
+/** Prab recedes into darkness: s10 begins the fade and s11 carries it to a fog-covered silhouette */
+function deepFogArt(p) {
+  const wide = p === "s11";
+  const cx = wide ? 935 : 950;
+  return `<defs>
+    <radialGradient id="${p}-deep-haze" gradientUnits="userSpaceOnUse" cx="${cx}" cy="690" r="620">
+      <stop offset="0" stop-color="#293442" stop-opacity=".50"/>
+      <stop offset=".45" stop-color="#26313E" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#222C38" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="${p}-deep" x="-12%" y="-8%" width="124%" height="116%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="2.2" dy="0.5" result="shifted"/>
+      <feComposite in="SourceAlpha" in2="shifted" operator="out" result="leftEdge"/>
+      <feGaussianBlur in="leftEdge" stdDeviation="2.6" result="softEdge"/>
+      <feFlood id="${p}-deep-rim" flood-color="#91A3B5" flood-opacity="0.24" result="rimCol"/>
+      <feComposite in="rimCol" in2="softEdge" operator="in" result="rim"/>
+      <feMerge result="lit"><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge>
+      <feColorMatrix id="${p}-deep-dark" in="lit" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    </filter>
+  </defs>`;
+}
+
+function deepFogOverlay(p) {
+  return `<g id="${p}-deep-fog" opacity="0">
+    <ellipse cx="${p === "s11" ? 935 : 950}" cy="700" rx="680" ry="510" fill="url(#${p}-deep-haze)"/>
+    <g id="${p}-deep-drift">
+      ${fogLayer(p, "back", { opacity: .78, y: 60, scaleY: 1.05, x: -100, idSuffix: "-deep-a" })}
+      ${fogLayer(p, "back", { opacity: .35, y: 220, scaleY: .95, x: 180, idSuffix: "-deep-b" })}
+      ${fogLayer(p, "front", { opacity: 1, y: -80, scaleY: 1.1, idSuffix: "-deep-c" })}
+    </g>
+  </g>`;
+}
+
+function deepFogJs(p, dur) {
+  const wide = p === "s11";
+  const v = wide
+    ? { b: [.74, .10], rim: [.65, 0], beam: [.78, .10], fog: [.10, .88] }
+    : { b: [1, .74], rim: [1, .65], beam: [1, .78], fog: [0, .18] };
+  const d = f1(dur);
+  const matrix = (b) => {
+    // Mix toward a dark blue-grey silhouette while preserving the character's alpha.
+    const k = 1 - b;
+    return [0, 1, 2].map((c) => {
+      const row = [.0, .0, .0, 0, [ .018, .024, .033 ][c] * k];
+      row[c] = b;
+      return row.map((n) => +n.toFixed(4)).join(" ");
+    }).concat(["0 0 0 1 0"]).join(" ");
+  };
+  return [
+    `tl.fromTo("#${p}-deep-dark", { attr: { values: "${matrix(v.b[0])}" } }, { attr: { values: "${matrix(v.b[1])}" }, duration: ${d}, ease: "sine.inOut" }, 0);`,
+    `tl.fromTo("#${p}-deep-rim", { attr: { "flood-opacity": ${+(.24 * v.rim[0]).toFixed(3)} } }, { attr: { "flood-opacity": ${+(.24 * v.rim[1]).toFixed(3)} }, duration: ${d}, ease: "sine.inOut" }, 0);`,
+    ...[0, 1, 2, 3].slice(0, wide ? 4 : 3).map((i) => {
+      const base = (wide ? [.95, .82, .80, 1] : [.92, .70, .78])[i];
+      return `tl.fromTo("#${p}-beam-${i}", { opacity: ${+(base*v.beam[0]).toFixed(3)} }, { opacity: ${+(base*v.beam[1]).toFixed(3)}, duration: ${d}, ease: "sine.inOut" }, 0);`;
+    }),
+    `tl.fromTo("#${p}-deep-fog", { opacity: ${v.fog[0]} }, { opacity: ${v.fog[1]}, duration: ${d}, ease: "sine.inOut" }, 0);`,
+    `tl.fromTo("#${p}-deep-drift", { x: 70, y: 35 }, { x: -70, y: -15, duration: ${d}, ease: "none" }, 0);`,
+  ].join("\n");
+}
+
 export function shotS10(p, dur, tired) {
   const g = withBackpack(tired({ id: `${p}g`, view: "back", pose: "ep05CarryPack", expression: "scared", shadow: false }), "back", p);
   const defs = `<defs>
@@ -371,13 +431,14 @@ export function shotS10(p, dur, tired) {
   </defs>`;
 
   const beams = `<g id="${p}-ch" style="mix-blend-mode:screen">
-    <g filter="url(#${p}-b48)" opacity=".92"><polygon points="60,1140 500,1140 1240,470 720,450" fill="url(#${p}-bmL)"/></g>
-    <g filter="url(#${p}-b28)" opacity=".70"><polygon points="150,1140 370,1140 1040,540 810,525" fill="url(#${p}-bmL)"/></g>
-    <g filter="url(#${p}-b48)" opacity=".78"><polygon points="1460,1140 1880,1140 1260,480 860,500" fill="url(#${p}-bmR)"/></g>
+    <g id="${p}-beam-0" filter="url(#${p}-b48)" opacity=".92"><polygon points="60,1140 500,1140 1240,470 720,450" fill="url(#${p}-bmL)"/></g>
+    <g id="${p}-beam-1" filter="url(#${p}-b28)" opacity=".70"><polygon points="150,1140 370,1140 1040,540 810,525" fill="url(#${p}-bmL)"/></g>
+    <g id="${p}-beam-2" filter="url(#${p}-b48)" opacity=".78"><polygon points="1460,1140 1880,1140 1260,480 860,500" fill="url(#${p}-bmR)"/></g>
   </g>`;
 
   const svg = [
     horrorDefs(p),
+    deepFogArt(p),
     defs,
     `<g id="${p}-shk">`,
     `<g transform="translate(-510 -145) scale(1.29)">`,
@@ -385,8 +446,9 @@ export function shotS10(p, dur, tired) {
     `<ellipse cx="960" cy="520" rx="640" ry="290" fill="url(#${p}-vp)" filter="url(#${p}-b28)"/>`,
     fogLayer(p, "back", { opacity: 0.78, y: -30, scaleY: 1.04 }),
     fogLayer(p, "mid", { opacity: 0.56, y: 30, x: -120 }),
-    `<g id="${p}-w" filter="url(#${p}-rim-left)">${place(800, 440, 0.44, g.svg)}</g>`,
+    `<g id="${p}-w" filter="url(#${p}-deep)">${place(800, 440, 0.44, g.svg)}</g>`,
     beams,
+    deepFogOverlay(p),
     fogLayer(p, "front", { opacity: 0.52, y: 170, x: 80 }),
     `</g>`,
     `</g>`,
@@ -396,9 +458,10 @@ export function shotS10(p, dur, tired) {
   const js = [
     g.act().idle(0, dur).walk(0, dur, { steps: 6 }).js(),
     carrySwingJs(p, dur),
+    deepFogJs(p, dur),
     fogLayerJs(p, dur),
     shakeJs(`${p}-shk`, dur, { amp: 5.5, step: 0.12 }),
-    `tl.fromTo("#${p}-w", { scale: 1.18, svgOrigin: "960 640" }, { scale: 0.91, duration: ${f1(dur)}, ease: "power1.in" }, 0);`,
+    `tl.fromTo("#${p}-w", { scale: 1.18, svgOrigin: "960 640" }, { scale: 0.85, duration: ${f1(dur)}, ease: "power1.in" }, 0);`,
     `tl.fromTo("#${p}-ch", { rotation: -7, svgOrigin: "960 1080" }, { rotation: 7, duration: 0.85, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0);`,
   ].join("\n");
 
@@ -461,15 +524,15 @@ export function shotS11(p, dur, tired) {
     <ellipse cx="950" cy="974" rx="20" ry="6" fill="#020306" opacity=".95" filter="url(#${p}-b6)"/>
   </g></g>`;
 
-  const prab = `<g id="${p}-w" filter="url(#${p}-rim-left)">
+  const prab = `<g id="${p}-w" filter="url(#${p}-deep)">
       ${place(px - 400 * ps, py, ps, g.svg)}
   </g>`;
 
   const beams = `<g id="${p}-ch" style="mix-blend-mode:screen">
-    <g filter="url(#${p}-b48)" opacity=".95"><polygon points="80,1140 520,1140 1320,490 730,470" fill="url(#${p}-bmL)"/></g>
-    <g filter="url(#${p}-b28)" opacity=".82"><polygon points="160,1140 390,1140 1090,565 815,550" fill="url(#${p}-bmL)"/></g>
-    <g filter="url(#${p}-b48)" opacity=".80"><polygon points="1460,1140 1880,1140 1260,515 860,530" fill="url(#${p}-bmR)"/></g>
-    <ellipse cx="955" cy="690" rx="480" ry="185" fill="url(#${p}-bloom)" filter="url(#${p}-b48)"/>
+    <g id="${p}-beam-0" filter="url(#${p}-b48)" opacity=".95"><polygon points="80,1140 520,1140 1320,490 730,470" fill="url(#${p}-bmL)"/></g>
+    <g id="${p}-beam-1" filter="url(#${p}-b28)" opacity=".82"><polygon points="160,1140 390,1140 1090,565 815,550" fill="url(#${p}-bmL)"/></g>
+    <g id="${p}-beam-2" filter="url(#${p}-b48)" opacity=".80"><polygon points="1460,1140 1880,1140 1260,515 860,530" fill="url(#${p}-bmR)"/></g>
+    <ellipse id="${p}-beam-3" cx="955" cy="690" rx="480" ry="185" fill="url(#${p}-bloom)" filter="url(#${p}-b48)"/>
   </g>`;
 
   const fgSilhouette = `<g opacity=".82" filter="url(#${p}-b6)">
@@ -479,6 +542,7 @@ export function shotS11(p, dur, tired) {
 
   const svg = [
     horrorDefs(p),
+    deepFogArt(p),
     defs,
     `<g id="${p}-shk">`,
     soiHorrorPlate({ lamps: true, mirror: true }),
@@ -489,6 +553,7 @@ export function shotS11(p, dur, tired) {
     fogLayer(p, "mid", { opacity: 0.72, y: 20, x: -180 }),
     beams,
     prab,
+    deepFogOverlay(p),
     fogLayer(p, "front", { opacity: 0.66, y: 150, x: 90 }),
     fgSilhouette,
     `</g>`,
@@ -498,6 +563,8 @@ export function shotS11(p, dur, tired) {
   const js = [
     g.act().idle(0, dur).walk(0, dur, { steps: 6 }).js(),
     carrySwingJs(p, dur),
+    deepFogJs(p, dur),
+    `tl.fromTo("#${p}-shd-g", { opacity: .8 }, { opacity: .08, duration: ${f1(dur)}, ease: "sine.inOut" }, 0);`,
     fogLayerJs(p, dur),
     shakeJs(`${p}-shk`, dur, { amp: 5, step: 0.13 }),
     `tl.fromTo(["#${p}-w", "#${p}-shd-g"], { scale: 1.04, svgOrigin: "${px} ${footY}" }, { scale: 0.80, duration: ${f1(dur)}, ease: "none" }, 0);`,

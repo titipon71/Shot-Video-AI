@@ -51,7 +51,7 @@ shot("s03", f1(L(1).end + 0.06), (s) => {
 shot("s04", cut(2), (s) => wallTalk(s, { bags: true, pose: "call", expression: "worried", look: [0.1, 0.3] }, (a) => a.look(-0.4, 0.8, 1.2)));
 shot("s05", at2(2), (s) => {
   const m = tired({ id: `${s.id}g`, view: "right45", pose: "call", expression: "scared", look: [0.6, 0.7] });
-  return { svg: S.boothWall() + near(m, "LAMP", 1.9, 900, 60), js: m.act().idle(0, s.dur).look(0.3, 1, 0.4).express("sad", 1.6).js(), push: { anchor: [48, 36], rate: 0.03 } };
+  return { svg: S.boothWall() + near(m, "LAMP", 1.6, 920, 120), vb: vb(440, 110, 980), js: m.act().idle(0, s.dur).look(0.3, 1, 0.4).express("sad", 1.6).js(), push: { anchor: [48, 36], rate: 0.03 } };
 });
 shot("s06", cut(3), (s) => {
   const p = s.id, t = rel(s, at2(3)), c = card(p, "มีแล้ว / ต้องจ่าย", "140,000 / 180,000", { x: 80, y: 30, size: 52, rot: -1 });
@@ -175,14 +175,21 @@ shot("s37", at2(28, 2, -0.12), (s) => {
   return { svg: `${S.gateOne(p)}${shade(`${p}-dk`, 0.16)}${place(960, 372, 0.52, g.svg, "NIGHT")}`, vb: vb(200, 130, 1500), js: g.act().idle(0, s.dur).walk(0, s.dur, { distance: f1(s.dur * 520) }).js(), push: { anchor: [52, 46] }, cues: [["shoe", 0.05, 0.6], ["shoe", 1.1, 0.45]] };
 });
 
-// ---------- เช้าวันนั้น ----------
+// ---------- เช้าวันนั้น (ช็อตเดียวต่อเนื่อง ม่านทั้ง 3 บานปิดไล่กันครบโดยไม่ตัดครอปเด้ง) ----------
 shot("s38", cut(29), (s) => {
-  const p = s.id, b = H1.crewWindows(p, { day: true }), P2 = L(29).parts, t0 = rel(s, P2[1].start), t1 = rel(s, P2[1].end);
-  return { svg: b.svg, js: [H1.openCurtains(p), ...b.cast.flat().map((m, i) => m.act().idle(0, s.dur).say(t0, t1).look(i % 2 ? 0.5 : -0.5, 0.3, f1(t1 + 0.05)).js())].join("\n"), push: { anchor: [50, 44] }, cues: [["birds", 0]] };
-});
-shot("s39", at2(29, 2), (s) => {
-  const p = s.id, b = H1.crewWindows(p, { day: true }), e = rel(s, L(29).end);
-  return { svg: b.svg, vb: vb(620, 180, 1300), js: [H1.openCurtains(p), ...b.cast.flat().map((m, i) => m.act().idle(0, s.dur).look(i % 2 ? 0.8 : -0.8, 0.6, 0.1).js()), H1.closeCurtain(p, 0, f1(e - 0.75)), H1.closeCurtain(p, 1, f1(e - 0.45)), H1.closeCurtain(p, 2, f1(e))].join("\n"), push: { anchor: [60, 44] }, cues: [["curtain", f1(e - 0.45), 0.9], ["curtain", e, 1.1]] };
+  const p = s.id, b = H1.crewWindows(p, { day: true }), P2 = L(29).parts, t0 = rel(s, P2[1].start), t1 = rel(s, P2[1].end), t39 = rel(s, at2(29, 2)), e = rel(s, L(29).end);
+  return {
+    svg: b.svg,
+    js: [
+      H1.openCurtains(p),
+      ...b.cast.flat().map((m, i) => m.act().idle(0, s.dur).say(t0, t1).look(i % 2 ? 0.5 : -0.5, 0.3, f1(t1 + 0.05)).look(i % 2 ? 0.8 : -0.8, 0.6, f1(t39 + 0.1)).js()),
+      H1.closeCurtain(p, 0, f1(e - 0.75)),
+      H1.closeCurtain(p, 1, f1(e - 0.45)),
+      H1.closeCurtain(p, 2, e),
+    ].join("\n"),
+    push: { anchor: [50, 44] },
+    cues: [["birds", 0], ["curtain", f1(e - 0.45), 0.9], ["curtain", e, 1.1]],
+  };
 });
 shot("s40", cut(30), (s) => {
   const p = s.id, m = tired({ id: `${p}g`, view: "left45", views: ["front"], expression: "sad", look: [-0.7, 0.7] }), t = rel(s, at2(30));

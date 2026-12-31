@@ -12,7 +12,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 
   </style>
   <div id="root" data-composition-id="s44" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-    <div id="s44-clip" class="clip" data-start="0" data-duration="2.02" data-track-index="1">
+    <div id="s44-clip" class="clip" data-start="0" data-duration="3.3" data-track-index="1">
       <div class="cam" id="s44-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="500 60 1160 652.5" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
 <linearGradient id="s44-SKY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#080F2B"/><stop offset="0.4" stop-color="#16244F"/><stop offset="0.75" stop-color="#2C3A70"/><stop offset="1" stop-color="#46507F"/></linearGradient>
 <linearGradient id="s44-SKYDAY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6AA9D6"/><stop offset="0.55" stop-color="#B9D9E2"/><stop offset="1" stop-color="#F6E2BC"/></linearGradient>
@@ -113,8 +113,8 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
   <script>
   (() => {
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s44-cam", { scale: 1, transformOrigin: "48% 34%" }, { scale: 1.046, duration: 2.02, ease: "none" }, 0);
-tl.to("#s44k-body", { attr: {"transform":"translate(0 0)"}, duration: 2.02, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s44-cam", { scale: 1, transformOrigin: "48% 34%" }, { scale: 1.076, duration: 3.3, ease: "none" }, 0);
+tl.to("#s44k-body", { attr: {"transform":"translate(0 -3.5)"}, duration: 1.65, ease: "sine.inOut" }, 0);
 tl.to("#s44k-mc", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.11, ease: "sine.inOut" }, 0.15);
 tl.to("#s44k-mf", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.11, ease: "sine.inOut" }, 0.15);
 tl.to("#s44k-ml", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.11, ease: "sine.inOut" }, 0.15);
@@ -153,7 +153,66 @@ tl.to("#s44k-ml", { attr: {"d":"M -33 -7 C -16.5 6 16.5 6 33 -7 C 19.8 6 -19.8 6
 tl.to("#s44k-mt", { attr: {"transform":"translate(0 -27.25)"}, duration: 0.12, ease: "power2.out" }, 0.7);
 tl.to("#s44k-mg", { attr: {"transform":"translate(0 8.75)"}, duration: 0.12, ease: "power2.out" }, 0.7);
 tl.to("#s44k-mp", { attr: {"transform":"translate(0 15.75)"}, duration: 0.12, ease: "power2.out" }, 0.7);
-
+tl.to("#s44k-body", { attr: {"transform":"translate(0 0)"}, duration: 1.65, ease: "sine.inOut" }, 1.65);
+tl.to("#s44k-eyea", { attr: {"transform":"scale(1 0.06)"}, duration: 0.06, ease: "power1.in" }, 2.07);
+tl.to("#s44k-eyeb", { attr: {"transform":"scale(1 0.06)"}, duration: 0.06, ease: "power1.in" }, 2.07);
+tl.to("#s44k-ira", { attr: {"transform":"translate(-2.7 2.5)"}, duration: 0.18, ease: "power2.out" }, 2.12);
+tl.to("#s44k-irb", { attr: {"transform":"translate(-2.7 2.5)"}, duration: 0.18, ease: "power2.out" }, 2.12);
+tl.to("#s44k-face", { attr: {"transform":"translate(-4.5 3.5)"}, duration: 0.3, ease: "power2.inOut" }, 2.12);
+tl.to("#s44k-nose", { attr: {"transform":"translate(-1.5 1)"}, duration: 0.3, ease: "power2.inOut" }, 2.12);
+tl.to("#s44k-hair", { attr: {"transform":"translate(-1.5 1.5)"}, duration: 0.3, ease: "power2.inOut" }, 2.12);
+tl.to("#s44k-ears", { attr: {"transform":"translate(1.5 -1)"}, duration: 0.3, ease: "power2.inOut" }, 2.12);
+tl.to("#s44k-eyea", { attr: {"transform":"scale(1 1)"}, duration: 0.1, ease: "power1.out" }, 2.17);
+tl.to("#s44k-eyeb", { attr: {"transform":"scale(1 1)"}, duration: 0.1, ease: "power1.out" }, 2.17);
+tl.to("#s44k-mc", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-mf", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-ml", { attr: {"d":"M -33 -7 C -16.5 -8.1 16.5 -8.1 33 -7 C 19.8 24.9 -19.8 24.9 -33 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -30.83)"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 22.92)"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 29.92)"}, duration: 0.12, ease: "sine.inOut" }, 2.17);
+tl.to("#s44k-mc", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-mf", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-ml", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -27.58)"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 12.43)"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 19.43)"}, duration: 0.12, ease: "sine.inOut" }, 2.32);
+tl.to("#s44k-mc", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-mf", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-ml", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -26.83)"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 8.68)"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 15.68)"}, duration: 0.12, ease: "sine.inOut" }, 2.46);
+tl.to("#s44k-mc", { attr: {"d":"M -20.46 -7 C -10.23 -11.1 10.23 -11.1 20.46 -7 C 12.28 17.9 -12.28 17.9 -20.46 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-mf", { attr: {"d":"M -20.46 -7 C -10.23 -11.1 10.23 -11.1 20.46 -7 C 12.28 17.9 -12.28 17.9 -20.46 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-ml", { attr: {"d":"M -20.46 -7 C -10.23 -11.1 10.23 -11.1 20.46 -7 C 12.28 17.9 -12.28 17.9 -20.46 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -40.08)"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 17.67)"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 24.67)"}, duration: 0.12, ease: "sine.inOut" }, 2.61);
+tl.to("#s44k-mc", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-mf", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-ml", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -26.83)"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 8.68)"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 15.68)"}, duration: 0.12, ease: "sine.inOut" }, 2.75);
+tl.to("#s44k-mc", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-mf", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-ml", { attr: {"d":"M -36.96 -7 C -18.48 -5.1 18.48 -5.1 36.96 -7 C 22.18 10.9 -22.18 10.9 -36.96 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -27.58)"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 12.43)"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 19.43)"}, duration: 0.12, ease: "sine.inOut" }, 2.9);
+tl.to("#s44k-mc", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-mf", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-ml", { attr: {"d":"M -38.94 -7 C -19.47 -4.1 19.47 -4.1 38.94 -7 C 23.36 5.9 -23.36 5.9 -38.94 -7 Z"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -26.83)"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 8.68)"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 15.68)"}, duration: 0.12, ease: "sine.inOut" }, 3.04);
+tl.to("#s44k-mc", { attr: {"d":"M -33 -7 C -16.5 6 16.5 6 33 -7 C 19.8 6 -19.8 6 -33 -7 Z"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.to("#s44k-mf", { attr: {"d":"M -33 -7 C -16.5 6 16.5 6 33 -7 C 19.8 6 -19.8 6 -33 -7 Z"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.to("#s44k-ml", { attr: {"d":"M -33 -7 C -16.5 6 16.5 6 33 -7 C 19.8 6 -19.8 6 -33 -7 Z"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.to("#s44k-mt", { attr: {"transform":"translate(0 -27.25)"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.to("#s44k-mg", { attr: {"transform":"translate(0 8.75)"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.to("#s44k-mp", { attr: {"transform":"translate(0 15.75)"}, duration: 0.12, ease: "power2.out" }, 3.19);
+tl.fromTo("#s44-in", { scale: 1.0, y: 0, svgOrigin: "1040 650" }, { scale: 1.24, y: -18, duration: 1.28, ease: "power1.in" }, 2.02);
     window.__timelines = window.__timelines || {};
     window.__timelines["s44"] = tl;
   })();

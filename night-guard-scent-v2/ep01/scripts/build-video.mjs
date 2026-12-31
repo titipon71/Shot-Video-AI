@@ -72,12 +72,27 @@ shot("s11", cut(9), (s) => {
 
 // ---------- วิธีทำงาน ----------
 shot("s12", cut(10), (s) => {
-  const p = s.id, t = f1(at2(10, 2) - s.start), c = I.note(`${p}-n`, { x: 1180, y: 250, head: "ขีดข้างขวด", text: "เหลือ 5", rot: 2 });
-  return { svg: I.bottle(p, 5) + I.priceTag(`${p}-tag`), css: c.css, over: c.html, js: [`tl.fromTo("#${p}-tag", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, ${t});`, c.js(1.0)].join("\n"), push: { anchor: [46, 50] }, cues: [["glass", 0.05], ["paper", 1.0, 0.6], ["paper", t, 0.5]] };
-});
-shot("s13", cut(11), (s) => {
-  const p = s.id, c = I.note(`${p}-n`, { x: 1330, y: 330, head: "ขีดข้างขวด", text: "เหลือ 4", rot: 2 });
-  return { svg: I.bottle(p, 5) + I.penHand(`${p}-h`, 1080, I.levelY(5), null), css: c.css, over: c.html, vb: vb(180, 60, 1500), js: [`tl.fromTo("#${p}-liq", { attr: { transform: "translate(0 ${I.levelY(5)})" } }, { attr: { transform: "translate(0 ${I.levelY(4)})" }, duration: 0.7, ease: "power1.inOut" }, 0.5); tl.fromTo("#${p}-h", { y: 0 }, { y: 86, duration: 0.55, ease: "power2.inOut" }, 0.7); tl.to("#${p}-h", { x: 620, y: 300, duration: 0.6, ease: "power2.in" }, 1.7);`, c.js(1.5)].join("\n"), push: { anchor: [48, 42] }, cues: [["paper", 1.5, 0.6]] };
+  const p = s.id, t = f1(at2(10, 2) - s.start), t13 = f1(cut(11) - s.start);
+  const c1 = I.note(`${p}-n1`, { x: 1180, y: 250, head: "ขีดข้างขวด", text: "เหลือ 5", rot: 2 });
+  const c2 = I.note(`${p}-n2`, { x: 1210, y: 280, head: "ขีดข้างขวด", text: "เหลือ 4", rot: 2 });
+  return {
+    svg: I.bottle(p, 5) + I.priceTag(`${p}-tag`) + I.penHand(`${p}-h`, 1080, I.levelY(5), null),
+    css: c1.css + c2.css,
+    over: c1.html + c2.html,
+    js: [
+      `tl.set("#${p}-h", { x: 760, y: 280 }, 0);`,
+      `tl.fromTo("#${p}-tag", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, ${t});`,
+      c1.js(1.0),
+      `tl.to(["#${p}-tag", "#${p}-n1"], { opacity: 0, duration: 0.22, ease: "power1.in" }, ${t13});`,
+      `tl.to("#${p}-h", { x: 0, y: 0, duration: 0.42, ease: "power2.out" }, ${f1(t13 + 0.08)});`,
+      `tl.fromTo("#${p}-liq", { attr: { transform: "translate(0 ${I.levelY(5)})" } }, { attr: { transform: "translate(0 ${I.levelY(4)})" }, duration: 0.7, ease: "power1.inOut" }, ${f1(t13 + 0.5)});`,
+      `tl.to("#${p}-h", { y: 86, duration: 0.55, ease: "power2.inOut" }, ${f1(t13 + 0.7)});`,
+      `tl.to("#${p}-h", { x: 760, y: 300, duration: 0.6, ease: "power2.in" }, ${f1(t13 + 1.7)});`,
+      c2.js(f1(t13 + 1.5)),
+    ].join("\n"),
+    push: { anchor: [48, 46] },
+    cues: [["glass", 0.05], ["paper", 1.0, 0.6], ["paper", t, 0.5], ["paper", f1(t13 + 1.5), 0.6]],
+  };
 });
 shot("s14", cut(12), (s) => {
   const p = s.id;
@@ -93,7 +108,7 @@ shot("s16", cut(13), (s) => {
 shot("s17", cut(14), (s) => ({ svg: S.bedroom(s.id), js: S.breathJs(s.id, s.dur, 1.1, 0.05), push: { anchor: [56, 60] }, cues: [["door", 0.1], ["breath", 1.0, 0.7]] }));
 shot("s18", cut(15), (s) => ({ svg: I.feet(s.id), js: `tl.fromTo("#${s.id}-f0", { x: -260, y: -40 }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, 0.15); tl.fromTo("#${s.id}-f1", { x: 0, y: 0 }, { x: 240, y: 0, duration: 0.55, ease: "power2.inOut" }, 1.05);`, push: { anchor: [44, 66] }, cues: [["creak", 0.6], ["creak", 1.55, 1.1]] }));
 shot("s19", at2(15), (s) => ({ svg: S.bedroom(s.id, { door: false }), vb: vb(560, 380, 1000), js: S.breathJs(s.id, s.dur, 0.62, 0.075), push: { anchor: [50, 50] }, cues: [0.1, 0.72, 1.34, 1.96].map((t) => ["breath", t]) }));
-shot("s20", cut(16), (s) => ({ svg: S.bedroom(s.id, { door: false, mistN: 5 }), vb: vb(420, 60, 1420), js: [S.breathJs(s.id, s.dur, 0.62, 0.06, 1.3), S.mistJs(s.id, s.dur, 5, -420)].join("\n"), push: { anchor: [66, 40] }, cues: [["breath", 0.1], ["breath", 0.72, 0.8]] }));
+shot("s20", cut(16), (s) => ({ svg: S.bedroom(s.id, { door: false, mistN: 5 }), js: [S.breathJs(s.id, s.dur, 0.62, 0.06, 1.3), S.mistJs(s.id, s.dur, 5, -420)].join("\n"), push: { anchor: [66, 36] }, cues: [["breath", 0.1], ["breath", 0.72, 0.8]] }));
 shot("s21", cut(17), (s) => ({ svg: I.drawer(s.id), js: `tl.fromTo("#${s.id}-cash", { y: 0 }, { y: -620, duration: 0.7, ease: "power2.in" }, 1.1);`, push: { anchor: [50, 50] }, cues: [["cash", 0.25], ["cash", 0.7, 0.9], ["paper", 1.25]] }));
 shot("s22", at2(17), (s) => {
   const p = s.id, m = P.guard({ id: `${p}g`, view: "right45", pose: "hold", expression: "neutral", colors: SOCKS });
@@ -135,7 +150,7 @@ shot("s31", cut(25), (s) => {
 });
 shot("s32", cut(26), (s) => {
   const p = s.id;
-  return { svg: I.targetTable(p, [1, 2]) + I.penHand(`${p}-h`, 1290, 800, I.RED), vb: vb(760, 480, 960), js: `tl.fromTo("#${p}-h", { x: 40, y: 30 }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, 0.1); tl.to("#${p}-h", { x: 6, y: -5, duration: 0.9, ease: "sine.inOut" }, 0.7); tl.to("#${p}-h", { x: 260, y: 160, duration: 0.6, ease: "power2.in" }, 2.0);`, push: { anchor: [52, 48] } };
+  return { svg: I.targetTable(p, [1, 2]) + I.penHand(`${p}-h`, 1290, 800, I.RED), vb: vb(990, 610, 640), js: `tl.fromTo("#${p}-h", { x: 40, y: 30 }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, 0.1); tl.to("#${p}-h", { x: 6, y: -5, duration: 0.9, ease: "sine.inOut" }, 0.7); tl.to("#${p}-h", { x: 260, y: 160, duration: 0.6, ease: "power2.in" }, 2.0);`, push: { anchor: [50, 52] } };
 });
 shot("s33", cut(27), (s) => {
   const p = s.id, w = [7, -6, 4.5, -3.4, 2.4, -1.5, 0.8, 0];
@@ -174,8 +189,16 @@ shot("s40", cut(34), (s) => kaewAt(s, { expression: "neutral", pose: "tilt" }, 0
 shot("s41", cut(35), (s) => ({ ...wallTalk(s, { expression: "worried", view: "front" }, (a) => a.look(0, 0, 0).look(0.7, 1, 1.0, 0.25)), push: { anchor: [50, 30] }, vb: vb(430, 110, 1060) }));
 shot("s42", at2(35, 1, 0.45), (s) => ({ ...wallTalk(s, {}, (a) => a), vb: vb(700, 716, 640), push: { anchor: [60, 46] } }));
 shot("s43", cut(36), (s) => ({ ...wallTalk(s, { expression: "smile" }, (a) => talk(a, s, 36).pose("pocket", 0.7)), vb: vb(130, 130, 1690), cues: [["cloth", 0.8]] }));
-shot("s44", cut(37), (s) => kaewAt(s, { expression: "smile", pose: "tilt" }, 0.98, (a) => talk(a.pose("tilt2", 0.15, 0.55).look(-0.45, 0.8, 0.5), s, 37)));
-shot("s45", cut(38), (s) => kaewAt(s, { expression: "smile", pose: "tilt2" }, 1.12, (a) => talk(a.look(-0.3, 0.5, 0.1), s, 38), `tl.fromTo("#${s.id}-in", { scale: 1.0, y: 0, svgOrigin: "1040 650" }, { scale: 1.18, y: -14, duration: ${f1(s.dur)}, ease: "power1.in" }, 0);`));
+shot("s44", cut(37), (s) => {
+  const t45 = f1(cut(38) - s.start);
+  return kaewAt(
+    s,
+    { expression: "smile", pose: "tilt" },
+    0.98,
+    (a) => talk(talk(a.pose("tilt2", 0.15, 0.55).look(-0.45, 0.8, 0.5), s, 37).look(-0.3, 0.5, f1(t45 + 0.1)), s, 38),
+    `tl.fromTo("#${s.id}-in", { scale: 1.0, y: 0, svgOrigin: "1040 650" }, { scale: 1.24, y: -18, duration: ${f1(s.dur - t45)}, ease: "power1.in" }, ${t45});`
+  );
+});
 shot("s46", at2(38, 1), (s) => ({ ...wallTalk(s, { expression: "smile", pose: "pocket" }, (a) => a.express("neutral", 0.45, 0.6).express("scared", 1.35, 0.7)), vb: vb(420, 100, 1080), push: { anchor: [50, 34], rate: 0.03 } }));
 
 await buildEpisode({

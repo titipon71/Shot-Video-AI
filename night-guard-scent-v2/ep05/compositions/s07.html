@@ -15,7 +15,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 #s07-cam { filter: brightness(0.9) saturate(0.82) contrast(1.05); }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
-    <div id="s07-clip" class="clip" data-start="0" data-duration="2.11" data-track-index="1">
+    <div id="s07-clip" class="clip" data-start="0" data-duration="5.49" data-track-index="1">
       <div class="cam" id="s07-cam"><svg class="scene" data-layout-allow-occlusion xmlns="http://www.w3.org/2000/svg" viewBox="140 80 1640 922.5" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"><defs>
 <linearGradient id="s07-SKY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#080F2B"/><stop offset="0.4" stop-color="#16244F"/><stop offset="0.75" stop-color="#2C3A70"/><stop offset="1" stop-color="#46507F"/></linearGradient>
 <linearGradient id="s07-SKYDAY" x1='0' y1='0' x2='0' y2='1'><stop offset="0" stop-color="#6AA9D6"/><stop offset="0.55" stop-color="#B9D9E2"/><stop offset="1" stop-color="#F6E2BC"/></linearGradient>
@@ -79,7 +79,7 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
         <feMergeNode in="rim"/>
       </feMerge>
     </filter>
-  </defs><image href="assets/plates/277c57d0d9bb-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><defs><radialGradient id="s07-n9"><stop offset="0" stop-color="#FFF3D2" stop-opacity="0.8"/><stop offset=".5" stop-color="#FFF3D2" stop-opacity="0.32"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient></defs><ellipse id="s07-gw" cx="980" cy="590" rx="860" ry="430" fill="url(#s07-n9)" opacity=".55"/><g id="s07-nine"><image href="assets/plates/7b2f8da34582-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s07-vig-mild)" pointer-events="none"/></svg></div>
+  </defs><image href="assets/plates/277c57d0d9bb-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/><defs><radialGradient id="s07-n9"><stop offset="0" stop-color="#FFF3D2" stop-opacity="0.8"/><stop offset=".5" stop-color="#FFF3D2" stop-opacity="0.32"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient></defs><ellipse id="s07-gw" cx="980" cy="590" rx="860" ry="430" fill="url(#s07-n9)" opacity=".55"/><g id="s07-nine"><image href="assets/plates/7b2f8da34582-16.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g><path id="s07-x1" pathLength="1" d="M 430 820 Q 950 560 1510 310" fill="none" stroke="#B3262B" stroke-width="28" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1.1"/><path id="s07-x2" pathLength="1" d="M 450 320 Q 970 570 1480 830" fill="none" stroke="#B3262B" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1.1"/><g transform="translate(440 810)"><g id="s07-h"><image href="assets/plates/da35bd4aa464-16.png" x="-80" y="-370" width="1040" height="1020" preserveAspectRatio="none" decoding="sync"/></g></g><g id="s07-cov" opacity="0"><image href="assets/plates/3d0ccf86fc3f-16.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" decoding="sync"/></g><rect x="-200" y="-200" width="2320" height="1480" fill="url(#s07-vig-mild)" pointer-events="none"/></svg></div>
       <div class="vig" data-layout-allow-occlusion></div>
       <div id="s07-n"><div class="in" id="s07-n-in"><div class="h">ช่องที่ 9</div><div class="t">เลขที่ 1</div></div></div>
     </div>
@@ -87,8 +87,14 @@ svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
   <script>
   (() => {
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s07-cam", { scale: 1, transformOrigin: "52% 56%" }, { scale: 1.072, duration: 2.11, ease: "none" }, 0);
+    tl.fromTo("#s07-cam", { scale: 1, transformOrigin: "50% 52%" }, { scale: 1.143, duration: 5.49, ease: "none" }, 0);
+tl.set("#s07-h", { x: -720, y: 420 }, 0);
 tl.fromTo("#s07-gw", { opacity: .35 }, { opacity: .82, duration: 2.11, ease: "sine.inOut" }, 0);
+tl.to("#s07-n", { opacity: 0, duration: 0.16, ease: "power1.in" }, 2.11);
+tl.to("#s07-h", { x: 0, y: 0, duration: 0.16, ease: "power2.out" }, 2.11);
+tl.to("#s07-x1", { strokeDashoffset: 0, duration: 0.26, ease: "power2.inOut" }, 2.27); tl.to("#s07-h", { x: 1050, y: -500, duration: 0.26, ease: "power2.inOut" }, 2.27);
+tl.to("#s07-h", { x: 10, y: -490, duration: 0.14, ease: "power1.inOut" }, 2.57); tl.to("#s07-x2", { strokeDashoffset: 0, duration: 0.24, ease: "power2.inOut" }, 2.73); tl.to("#s07-h", { x: 1040, y: 20, duration: 0.24, ease: "power2.inOut" }, 2.73);
+tl.set("#s07-h", { opacity: 0 }, 4.13); tl.fromTo("#s07-cov", { opacity: 0, scale: 1.08, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.in" }, 4.13);
 tl.fromTo("#s07-n-in", { opacity: 0, y: -46, rotation: -4.5 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.26, ease: "power3.out" }, 0.25);
     window.__timelines = window.__timelines || {};
     window.__timelines["s07"] = tl;

@@ -51,19 +51,27 @@ shot("s05", cut(3), (s) => {
 });
 shot("s06", cut(4), (s) => {
   const p = s.id, t = rel(s, at2(4));
-  return { svg: H.mildGrade(p, `${I.targetTable(p, [1, 2, 3, 4, 5, 6, 7])}${F.ninth(p)}${I.penHand(`${p}-h`, 1290, 800, I.RED)}`), vb: vb(760, 500, 960), js: `tl.fromTo("#${p}-nine", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, ${f1(t - 0.15)}); tl.fromTo("#${p}-h", { x: -30, y: -40 }, { x: 0, y: 0, duration: ${f1(t - 0.1)}, ease: "power1.out" }, 0); tl.to("#${p}-h", { x: 330, y: 200, duration: 0.45, ease: "power3.out" }, ${t});`, push: { anchor: [58, 58], rate: 0.03 } };
+  return { svg: H.mildGrade(p, `${I.targetTable(p, [1, 2, 3, 4, 5, 6, 7])}${F.ninth(p)}${I.penHand(`${p}-h`, 1290, 800, I.RED)}`), vb: vb(980, 600, 640), js: `tl.fromTo("#${p}-nine", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, ${f1(t - 0.15)}); tl.fromTo("#${p}-h", { x: -30, y: -40 }, { x: 0, y: 0, duration: ${f1(t - 0.1)}, ease: "power1.out" }, 0); tl.to("#${p}-h", { x: 330, y: 200, duration: 0.45, ease: "power3.out" }, ${t});`, push: { anchor: [50, 54], rate: 0.03 } };
 });
-shot("s07", cut(5), (s) => withCard({ svg: H.mildGrade(s.id, F.nineClose(s.id)), vb: vb(140, 80, 1640), js: `tl.fromTo("#${s.id}-gw", { opacity: .35 }, { opacity: .82, duration: ${s.dur}, ease: "sine.inOut" }, 0);`, push: { anchor: [52, 56], rate: 0.034 } }, card(s.id, "ช่องที่ 9", "เลขที่ 1", { x: 110, y: 86, rot: -1.5 }), 0.25, 0.5));
-
-// ---------- ขีดฆ่าทิ้ง ตบสมุดปิด กวาดแสนสี่ยัดเป้ดำหนีออกหลังป้อม ----------
-shot("s08", cut(6), (s) => {
-  const p = s.id, tSlam = rel(s, at2(6));
+// ---------- ช่องที่ 9: เลขที่ 1 → ขีดฆ่าทิ้ง ตบสมุดปิด (ช็อตเดียวต่อเนื่องไม่ดีดออก) ----------
+shot("s07", cut(5), (s) => {
+  const p = s.id, t08 = rel(s, cut(6)), tSlam = rel(s, at2(6));
   const slash = `<path id="${p}-x1" pathLength="1" d="M 430 820 Q 950 560 1510 310" fill="none" stroke="${I.RED}" stroke-width="28" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1.1"/><path id="${p}-x2" pathLength="1" d="M 450 320 Q 970 570 1480 830" fill="none" stroke="${I.RED}" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1.1"/>`;
-  return { svg: H.mildGrade(p, `${F.nineClose(p)}${slash}${I.penHand(`${p}-h`, 440, 810, I.RED)}<g id="${p}-cov" opacity="0">${I.cover()}</g>`), vb: vb(120, 60, 1680),
-    js: `tl.to("#${p}-x1", { strokeDashoffset: 0, duration: 0.26, ease: "power2.inOut" }, 0.16); tl.to("#${p}-h", { x: 1050, y: -500, duration: 0.26, ease: "power2.inOut" }, 0.16);
-tl.to("#${p}-h", { x: 10, y: -490, duration: 0.14, ease: "power1.inOut" }, 0.46); tl.to("#${p}-x2", { strokeDashoffset: 0, duration: 0.24, ease: "power2.inOut" }, 0.62); tl.to("#${p}-h", { x: 1040, y: 20, duration: 0.24, ease: "power2.inOut" }, 0.62);
-tl.set("#${p}-h", { opacity: 0 }, ${f1(tSlam + 0.15)}); tl.fromTo("#${p}-cov", { opacity: 0, scale: 1.08, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.in" }, ${f1(tSlam + 0.15)});`,
-    push: { anchor: [50, 50], rate: 0.028 }, cues: [["penslash", 0.16, 1.1], ["penslash", 0.62, 1.1], ["bang", f1(tSlam + 0.25), 1.15]] };
+  return withCard({
+    svg: H.mildGrade(p, `${F.nineClose(p)}${slash}${I.penHand(`${p}-h`, 440, 810, I.RED)}<g id="${p}-cov" opacity="0">${I.cover()}</g>`),
+    vb: vb(140, 80, 1640),
+    js: [
+      `tl.set("#${p}-h", { x: -720, y: 420 }, 0);`,
+      `tl.fromTo("#${p}-gw", { opacity: .35 }, { opacity: .82, duration: ${f1(t08)}, ease: "sine.inOut" }, 0);`,
+      `tl.to("#${p}-n", { opacity: 0, duration: 0.16, ease: "power1.in" }, ${t08});`,
+      `tl.to("#${p}-h", { x: 0, y: 0, duration: 0.16, ease: "power2.out" }, ${t08});`,
+      `tl.to("#${p}-x1", { strokeDashoffset: 0, duration: 0.26, ease: "power2.inOut" }, ${f1(t08 + 0.16)}); tl.to("#${p}-h", { x: 1050, y: -500, duration: 0.26, ease: "power2.inOut" }, ${f1(t08 + 0.16)});`,
+      `tl.to("#${p}-h", { x: 10, y: -490, duration: 0.14, ease: "power1.inOut" }, ${f1(t08 + 0.46)}); tl.to("#${p}-x2", { strokeDashoffset: 0, duration: 0.24, ease: "power2.inOut" }, ${f1(t08 + 0.62)}); tl.to("#${p}-h", { x: 1040, y: 20, duration: 0.24, ease: "power2.inOut" }, ${f1(t08 + 0.62)});`,
+      `tl.set("#${p}-h", { opacity: 0 }, ${f1(tSlam + 0.15)}); tl.fromTo("#${p}-cov", { opacity: 0, scale: 1.08, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.in" }, ${f1(tSlam + 0.15)});`,
+    ].join("\n"),
+    push: { anchor: [50, 52], rate: 0.026 },
+    cues: [["penslash", f1(t08 + 0.16), 1.1], ["penslash", f1(t08 + 0.62), 1.1], ["bang", f1(tSlam + 0.25), 1.15]],
+  }, card(p, "ช่องที่ 9", "เลขที่ 1", { x: 110, y: 86, rot: -1.5 }), 0.25, 0.5);
 });
 shot("s09", cut(7), (s) => {
   const p = s.id, c = card(p, "หอบหนี", "140,000", { x: 1120, y: 74, rot: 1.5 });
@@ -164,29 +172,23 @@ shot("s18", cut(16), (s) => ({
   cues: [["breath", 0.35, 0.75]],
 }));
 
-// ---------- เสียงลากขาชิดหลัง → หอมไหมคะ → กัดฟันไม่ทัก → กฎไม่เคยกันฉันได้ตั้งแต่คืนแรก ----------
-shot("s19", cut(17), (s) => ({
-  ...H.shotS19(s.id, s.dur, tired),
-  push: { anchor: [56, 36], rate: 0.034 },
-  cues: [["sandal", 0.12, 0.85], ["drag", 0.44, 0.78], ["sandal", 0.88, 1.15], ["drag", 1.2, 1.0]],
-}));
-shot("s20", cut(18), (s) => ({
-  ...H.shotS20(s.id, s.dur, tired),
-  push: { anchor: [58, 34], rate: 0.036 },
-  cues: [["rasp", 0.15, 0.85]],
-}));
+// ---------- เสียงลากขาชิดหลัง → หอมไหมคะ (ช็อตเดียวต่อเนื่องเงาเผยเป็นแก้ว) → กัดฟันไม่ทัก → กฎไม่เคยกันฉันได้ ----------
+shot("s19", cut(17), (s) => {
+  const t20 = rel(s, cut(18));
+  return {
+    ...H.shotS19(s.id, s.dur, tired, t20),
+    push: { anchor: [56, 36], rate: 0.028 },
+    cues: [["sandal", 0.12, 0.85], ["drag", 0.44, 0.78], ["sandal", 0.88, 1.15], ["drag", 1.2, 1.0], ["rasp", f1(t20 + 0.15), 0.85]],
+  };
+});
 shot("s21", cut(19), (s) => ({
   ...H.shotS21(s.id, s.dur, tired),
   push: { anchor: [50, 44], rate: 0.036 },
 }));
 shot("s22", cut(20), (s) => ({
   ...H.shotKaewClose(s.id, s.dur, { scale: 1.62, x: 800, y: -110, vb: "480 190 960 540", grinReveal: { at: rel(s, L(20).start), duration: 0.5 } }),
-  push: { anchor: [50, 36], rate: 0.038 },
+  push: { anchor: [50, 38], rate: 0.052 },
   cues: [["rasp", 0.1, 0.82]],
-}));
-shot("s23", cut(21), (s) => ({
-  ...H.shotKaewClose(s.id, s.dur, { scale: 1.76, x: 780, y: -155, vb: "560 220 800 450", tornGrin: true }),
-  push: { anchor: [50, 38], rate: 0.04 },
 }));
 shot("s23b", at2(21), (s) => {
   const tOut = f1(rel(s, L(21).end) + 0.55);
@@ -309,14 +311,17 @@ shot("s34", cut(32), (s) => {
     push: { anchor: [56, 46], rate: 0.028 }, cues: [["sandal", 0.18, 0.65], ["drag", 0.48, 0.62], ["click", t, 1.0], ["shoe", 1.1, 0.6], ["drag", 1.45, 0.58], ["hum", f1(t + 0.05), 0.85]] };
 });
 shot("s35", cut(33), (s) => {
-  const p = s.id, m = P.newGuard({ id: `${p}g`, view: "left45", expression: "worried", look: [-0.3, 0.1] });
-  return { svg: X.boothCctv(p, m, "1140 344 600 328", { time: "02:30", behind: F.doubleGhostReflect(p, { prapOp: 0.94, kaewOp: 0.90 }), night: X.nightTags(p, [10]) }), res: 2.6,
-    js: m.act().idle(0, s.dur).express("scared", 0.3).js(), push: { anchor: [42, 46], rate: 0.036 } };
-});
-shot("s36", cut(34), (s) => {
-  const p = s.id, m = P.newGuard({ id: `${p}g`, view: "left45", expression: "scared", look: [0.1, 0.05] });
-  return { svg: X.boothCctv(p, m, "1205 354 520 284", { time: "02:30", behind: F.doubleGhostReflect(p, { prapOp: 0.98, kaewOp: 0.98 }), night: X.nightTags(p, [10]) }), res: 2.9,
-    js: m.act().idle(0, s.dur).express("shocked", 0.4).js(), push: { anchor: [56, 46], rate: 0.04 }, cues: [["rasp", 0.18, 0.78]] };
+  const p = s.id, t36 = rel(s, cut(34)), m = P.newGuard({ id: `${p}g`, view: "left45", expression: "worried", look: [-0.3, 0.1] });
+  return {
+    svg: X.boothCctv(p, m, "1140 344 600 328", { time: "02:30", behind: F.doubleGhostReflect(p, { prapOp: 0.94, kaewOp: 0.90 }), night: X.nightTags(p, [10]) }),
+    res: 2.8,
+    js: [
+      m.act().idle(0, s.dur).express("scared", 0.3).look(0.1, 0.05, t36, 0.25).express("shocked", f1(t36 + 0.4)).js(),
+      `tl.to(["#${p}-pref", "#${p}-kref"], { opacity: 0.98, duration: 0.4, ease: "sine.inOut" }, ${t36});`,
+    ].join("\n"),
+    push: { anchor: [48, 46], rate: 0.030 },
+    cues: [["rasp", f1(t36 + 0.18), 0.78]],
+  };
 });
 
 // ---------- ซอยตอนตีสอง มุมเดียวกับช็อตแรกของเรื่อง + หมอกละเอียด + ค้างจังหวะสั้นก่อนจอดำ ----------
@@ -348,7 +353,7 @@ const GRADE = {
   s01: { brightness: 0.90, saturate: 0.82, contrast: 1.05 }, s02: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
   s03: { brightness: 0.90, saturate: 0.82, contrast: 1.05 }, s04: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
   s05: { brightness: 0.90, saturate: 0.82, contrast: 1.05 }, s06: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
-  s07: { brightness: 0.90, saturate: 0.82, contrast: 1.05 }, s08: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
+  s07: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
   s09: { brightness: 0.90, saturate: 0.82, contrast: 1.05 },
   s14: { brightness: 0.72, saturate: 0.48, contrast: 1.14 }, s15: { brightness: 0.80, saturate: 0.52, contrast: 1.12 },
   s16: { brightness: 0.78, saturate: 0.48, contrast: 1.14 }, s16b: { brightness: 0.82, saturate: 0.56, contrast: 1.10 },
@@ -368,13 +373,13 @@ await buildEpisode({
   audio: (sh) => { const at = (id) => sh.find((s) => s.id === id).start; return {
     bed: [
       ["night", 0, at("s05")],
-      ["lair", at("s06"), at("s08")],
-      ["night", at("s08"), at("s14")],
+      ["lair", at("s06"), cut(6)],
+      ["night", cut(6), at("s14")],
       ["lair", at("s14"), at("s17")],
       ["lair", at("s25"), at("s27")],
       ["night", at("s30"), at("s31b")],
       ["day", at("s31b"), at("s34")],
-      ["lair", at("s34"), at("s36")],
+      ["lair", at("s34"), cut(34)],
       ["night", at("s37"), f1(L(36).end + 0.7)],
     ],
   }; },

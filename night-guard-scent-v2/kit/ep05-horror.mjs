@@ -450,16 +450,16 @@ export function shotS11(p, dur, tired) {
     </linearGradient>
   </defs>`;
 
-  const px = 935, py = 468, ps = 0.41, footY = 972;
+  const px = 960, py = 520, ps = 0.30, footY = 889;
 
-  const longShadow = `<g id="${p}-shd-g">
+  const longShadow = `<g id="${p}-shd-g"><g transform="translate(${px} ${footY}) scale(.73) translate(-935 -972)">
     <g filter="url(#${p}-b6)">
-      <path d="M 904 ${footY} L 966 ${footY} L 1068 830 L 1126 765 C 1154 736 1178 708 1196 686 C 1206 673 1194 662 1174 666 C 1150 672 1126 694 1098 726 L 1018 796 Z" fill="url(#${p}-shd)"/>
-      <path d="M 906 ${footY} L 952 ${footY} L 856 845 L 818 790 C 802 768 786 752 778 742 C 773 734 782 728 794 732 C 810 738 824 758 844 786 L 888 842 Z" fill="url(#${p}-shd)" opacity=".38"/>
+      <path d="M 904 972 L 966 972 L 1068 830 L 1126 765 C 1154 736 1178 708 1196 686 C 1206 673 1194 662 1174 666 C 1150 672 1126 694 1098 726 L 1018 796 Z" fill="url(#${p}-shd)"/>
+      <path d="M 906 972 L 952 972 L 856 845 L 818 790 C 802 768 786 752 778 742 C 773 734 782 728 794 732 C 810 738 824 758 844 786 L 888 842 Z" fill="url(#${p}-shd)" opacity=".38"/>
     </g>
-    <ellipse cx="919" cy="${footY + 2}" rx="20" ry="6" fill="#020306" opacity=".95" filter="url(#${p}-b6)"/>
-    <ellipse cx="950" cy="${footY + 2}" rx="20" ry="6" fill="#020306" opacity=".95" filter="url(#${p}-b6)"/>
-  </g>`;
+    <ellipse cx="919" cy="974" rx="20" ry="6" fill="#020306" opacity=".95" filter="url(#${p}-b6)"/>
+    <ellipse cx="950" cy="974" rx="20" ry="6" fill="#020306" opacity=".95" filter="url(#${p}-b6)"/>
+  </g></g>`;
 
   const prab = `<g id="${p}-w" filter="url(#${p}-rim-left)">
       ${place(px - 400 * ps, py, ps, g.svg)}
@@ -500,11 +500,11 @@ export function shotS11(p, dur, tired) {
     carrySwingJs(p, dur),
     fogLayerJs(p, dur),
     shakeJs(`${p}-shk`, dur, { amp: 5, step: 0.13 }),
-    `tl.fromTo(["#${p}-w", "#${p}-shd-g"], { scale: 1.04, svgOrigin: "935 972" }, { scale: 0.84, duration: ${f1(dur)}, ease: "none" }, 0);`,
+    `tl.fromTo(["#${p}-w", "#${p}-shd-g"], { scale: 1.04, svgOrigin: "${px} ${footY}" }, { scale: 0.80, duration: ${f1(dur)}, ease: "none" }, 0);`,
     `tl.fromTo("#${p}-ch", { x: -55 }, { x: 55, duration: 1.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);`,
   ].join("\n");
 
-  return { svg, vb: "190 210 1540 866.25", js };
+  return { svg, vb: "0 0 1920 1080", js };
 }
 
 // ============================================================================
@@ -753,18 +753,18 @@ function addColdSweat(g) {
 }
 
 // ============================================================================
-// SHOT 18 (s18): Realizing it's House #1 — half-lit Prab + backpack + cold breath
+// SHOT 18 (s18): Wide isolated shot in dark hall — half-lit Prab + backpack + fog
 // ============================================================================
 export function shotS18(p, dur, tired) {
   const m = addColdSweat(withBackpack(tired({ id: `${p}g`, view: "front", expression: "shocked", look: [0, 0.2], shadow: false }), "front", p));
-  const ph = prabHalfLit(p, m, { s: 1.48, x: 960, y: 112 });
+  const ph = prabHalfLit(p, m, { s: 1.04, x: 960, y: 175 });
   const svg = [
     horrorDefs(p),
     ph.defs,
     darkHallBg(p),
     ph.art,
-    wispyBreath(p, 1.48, 960, 112),
-    fogLayer(p, "front", { opacity: 0.34, y: 260, x: -60 }),
+    wispyBreath(p, 1.04, 960, 175),
+    fogLayer(p, "front", { opacity: 0.42, y: 220, x: -60 }),
     `<rect x="0" y="0" width="1920" height="1080" fill="url(#${p}-vig-heavy)"/>`,
   ].join("");
   const js = [
@@ -773,42 +773,71 @@ export function shotS18(p, dur, tired) {
     `tl.fromTo("#${p}-fog-front", { x: -60 }, { x: -240, duration: ${f1(dur)}, ease: "none" }, 0);`,
     flickerJs(`#${p}-key`, [0.8]),
   ].join("\n");
-  return { svg, vb: "270 110 1380 776.25", js };
+  return { svg, vb: "0 0 1920 1080", js };
 }
 
 // ============================================================================
-// SHOT 19 (s19): DISTINCT ANGLE — Kaew's broken-neck shadow creeping over Prab!
+// SHOT 19 (s19+s20 merged): Unbroken horror reveal — Kaew's broken-neck shadow
+// creeps behind Prab, then dissolves into Kaew right behind his shoulder!
 // ============================================================================
-export function shotS19(p, dur, tired) {
-  const m = addColdSweat(withBackpack(tired({ id: `${p}g`, view: "front", expression: "shocked", look: [0, 0], shadow: false }), "front", p));
-  const ph = prabHalfLit(p, m, { s: 1.56, x: 835, y: 165 });
-  // Eerie dim cold flashlight spill on the wall behind Prab so Kaew's broken-neck shadow reads unmistakably!
+export function shotS19(p, dur, tired, tReveal = null) {
+  const g = addColdSweat(withBackpack(tired({ id: `${p}g`, view: "front", expression: "shocked", look: [0, 0], shadow: false }), "front", p));
+  const k = P.kaew({ id: `${p}k`, view: "front", pose: "tilt3", pale: true, expression: "neutral", dread: 5 });
+  const ph = prabHalfLit(p, g, { s: 1.66, x: 740, y: 175 });
   const wallLight = `<defs><radialGradient id="${p}-wl" cx="62%" cy="46%" r="36%"><stop offset="0" stop-color="#324158" stop-opacity=".82"/><stop offset=".6" stop-color="#0E131C" stop-opacity=".30"/><stop offset="1" stop-color="#030508" stop-opacity="0"/></radialGradient></defs>
-    <rect x="0" y="0" width="1920" height="1080" fill="url(#${p}-wl)"/>`;
-  // Unmistakable broken-neck silhouette shadow (tilted head + wet hanging hair) creeping toward Prab's shoulder
+    <rect id="${p}-wlr" x="0" y="0" width="1920" height="1080" fill="url(#${p}-wl)"/>`;
   const brokenNeckShadow = `<g id="${p}-lm" filter="url(#${p}-b14)" opacity=".92">
     <path d="M 960 1120 C 965 820 1005 640 1088 555 C 1020 490 960 445 965 365 C 972 265 1070 218 1175 245 C 1278 272 1326 365 1295 452 C 1278 500 1245 526 1218 548 C 1340 620 1395 820 1410 1120 Z" fill="#010204"/>
-    <!-- Hanging hair shadow tendrils draping down from the bent head -->
     <path d="M 1005 425 C 978 525 964 620 960 720 M 1040 448 C 1018 545 1006 635 1004 735" stroke="#010204" stroke-width="26" stroke-linecap="round" fill="none"/>
   </g>`;
+  const kMask = `<defs>
+    <mask id="${p}-kaew-mask">
+      <rect x="0" y="0" width="1920" height="1080" fill="#000000"/>
+      <g filter="url(#${p}-b28)">
+        <ellipse cx="1215" cy="530" rx="195" ry="175" fill="#FFFFFF"/>
+        <ellipse cx="1060" cy="590" rx="125" ry="110" fill="#D8D8D8"/>
+        <ellipse cx="1010" cy="750" rx="115" ry="125" fill="#1E1E1E"/>
+      </g>
+    </mask>
+  </defs>`;
+  const kaewLayer = `<g id="${p}-kw" mask="url(#${p}-kaew-mask)" opacity="0">
+    <g style="filter:brightness(.74) saturate(.40) contrast(1.24)">${near(k, "", 1.48, 1040, 44)}</g>
+  </g>`;
+  const wetHairOverShoulder = `<g id="${p}-hair" opacity="0">
+    <path d="M 962 590 C 926 664 904 736 894 835" fill="none" stroke="#06080E" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 944 622 C 908 692 882 758 866 842" fill="none" stroke="#070A10" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 930 652 C 896 714 870 770 852 836" fill="none" stroke="#090C13" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M 954 606 C 920 672 900 732 888 806" fill="none" stroke="#4D5D70" stroke-width="2" stroke-linecap="round" opacity=".32"/>
+  </g>`;
+  const coldBreath = `<g id="${p}-cb" filter="url(#${p}-b14)" opacity="0"><ellipse cx="700" cy="640" rx="68" ry="28" fill="#B8CADA"/></g>`;
 
   const svg = [
     horrorDefs(p),
     ph.defs,
+    kMask,
     darkHallBg(p),
     wallLight,
     brokenNeckShadow,
+    kaewLayer,
     ph.art,
+    wetHairOverShoulder,
+    coldBreath,
     `<rect x="0" y="0" width="1920" height="1080" fill="url(#${p}-vig-heavy)"/>`,
   ].join("");
 
+  const tr = tReveal ?? f1(dur * 0.6);
   const js = [
-    m.act().idle(0, dur).look(0.85, -0.05, 1.35, 0.16).js(),
-    `tl.fromTo("#${p}-lm", { x: 260, scale: .86, opacity: 0.15, svgOrigin: "1180 760" }, { x: -45, scale: 1.06, opacity: 0.96, duration: 1.5, ease: "power2.out" }, 0.08);`,
+    g.act().idle(0, dur).look(0.9, 0, 1.35, 0.16).js(),
+    `tl.fromTo("#${p}-lm", { x: 260, scale: .86, opacity: 0.15, svgOrigin: "1180 760" }, { x: -95, scale: 1.06, opacity: 0.96, duration: 1.5, ease: "power2.out" }, 0.08);`,
     flickerJs(`#${p}-key`, [1.1]),
+    `tl.to(["#${p}-lm", "#${p}-wlr"], { opacity: 0, duration: 0.35, ease: "power1.in" }, ${tr});`,
+    `tl.fromTo("#${p}-kw", { x: 26, y: 10, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, ${tr});`,
+    `tl.to("#${p}-kw", { x: -8, y: -3, duration: ${f1(Math.max(0.5, dur - tr - 0.45))}, ease: "sine.out" }, ${f1(tr + 0.45)});`,
+    `tl.to("#${p}-hair", { opacity: 0.96, duration: 0.42, ease: "power2.out" }, ${tr});`,
+    `tl.to("#${p}-cb", { opacity: 0.20, duration: 0.45, ease: "sine.out" }, ${f1(tr + 0.2)});`,
   ].join("\n");
 
-  return { svg, vb: "160 140 1600 900", js };
+  return { svg, vb: "220 165 1500 843.75", js };
 }
 
 // ============================================================================

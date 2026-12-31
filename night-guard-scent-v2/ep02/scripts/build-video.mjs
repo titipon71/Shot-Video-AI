@@ -50,7 +50,7 @@ shot("s11", cut(9), (s) => {
 });
 shot("s12", cut(10), (s) => {
   const p = s.id, z = P.tim({ id: `${p}z`, view: "right45", expression: "worried" }), g = P.guard({ id: `${p}g`, view: "left45", pose: "hold", held: PAD });
-  return { svg: booth2(z, g), vb: vb(440, 110, 1260), js: [talk(z.act().idle(0, s.dur), s, 10).pose("explain", 1.7).js(), g.act().idle(0, s.dur).look(-0.5, 0.8, 0.9).look(-0.7, 0, 2.6).js()].join("\n"), push: { anchor: [42, 34] } };
+  return { svg: booth2(z, g), vb: vb(340, 120, 960), js: [talk(z.act().idle(0, s.dur), s, 10).pose("explain", 1.7).js(), g.act().idle(0, s.dur).look(-0.5, 0.8, 0.9).look(-0.7, 0, 2.6).js()].join("\n"), push: { anchor: [36, 36] } };
 });
 const dayNear = (m, x, k = 1.6, y = 150) => S.boothOut("b", { day: true }) + near(m, "", k, x, y);
 shot("s13", cut(11), (s) => {
@@ -81,7 +81,7 @@ shot("s18", cut(16), (s) => {
 });
 shot("s19", cut(17), (s) => {
   const p = s.id, a = P.thee({ id: `${p}a`, view: "front", expression: "happy" }), b = P.muffler(P.nuch({ id: `${p}b`, view: "left", expression: "shocked" }), "side"), t = f1(L(17).end - s.start + 0.02);
-  return { svg: window4(p, `${place(300, 150, 1.1, a.svg)}<g id="${p}-nu">${place(647, 190, 1.1, b.svg)}</g>`), vb: vb(440, 120, 1000), js: [talk(a.act().idle(0, s.dur), s, 17).express("shocked", f1(t + 0.12), 0.1).look(1, 0, f1(t + 0.5)).js(), b.act().idle(0, s.dur).pose("muffle", f1(t - 0.12), 0.22).js(), `tl.fromTo("#${p}-nu", { x: 640 }, { x: 0, duration: 0.22, ease: "power3.out" }, ${f1(t - 0.12)});`].join("\n"), push: { anchor: [40, 40] }, cues: [["cloth", f1(t - 0.02), 1.2]] };
+  return { svg: window4(p, `${place(300, 150, 1.1, a.svg)}<g id="${p}-nu">${place(647, 190, 1.1, b.svg)}</g>`), vb: vb(280, 90, 1360), js: [talk(a.act().idle(0, s.dur), s, 17).express("shocked", f1(t + 0.12), 0.1).look(1, 0, f1(t + 0.5)).js(), b.act().idle(0, s.dur).pose("muffle", f1(t - 0.12), 0.22).js(), `tl.fromTo("#${p}-nu", { x: 640 }, { x: 0, duration: 0.22, ease: "power3.out" }, ${f1(t - 0.12)});`].join("\n"), push: { anchor: [44, 42] }, cues: [["cloth", f1(t - 0.02), 1.2]] };
 });
 shot("s20", cut(18), (s) => {
   const p = s.id, t0 = 0.5, seq = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n, i) => [n, t0 + i * 0.075]);
@@ -120,20 +120,36 @@ shot("s28", cut(25), (s) => {
 shot("s29", cut(26), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, dread: 2 }, 1.0, (a) => talk(a, s, 26)), vb: vb(640, 90, 900) }));
 shot("s30", cut(27), (s) => wallTalk(s, { look: [-0.2, 1], view: "left45", expression: "neutral" }, (a) => talk(a.look(-0.8, 0.1, 1.0).look(-0.2, 1, 1.9), s, 27)));
 shot("s31", cut(28), (s) => kaewAt(s, { expression: "smile", pose: "tilt", pale: true, dread: 2 }, 1.0, (a) => talk(a.pose("tilt2", 0.08, 0.42).express("neutral", 0.32, 0.25), s, 28)));
-shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, dread: 2 }, 1.0, (a) => talk(a, s, 28)), vb: vb(730, 246, 640), push: { anchor: [48, 46], rate: 0.036 } }));
+shot("s32", at2(28, 1), (s) => ({ ...kaewAt(s, { expression: "neutral", pose: "tilt2", pale: true, dread: 2 }, 1.0, (a) => talk(a, s, 28)), vb: vb(770, 250, 560), push: { anchor: [48, 46], rate: 0.036 } }));
 shot("s33", cut(29), (s) => ({ svg: S.boothIn(s.id, { guest: X.glassSmudge(1220, 450, 0.62) }), vb: vb(500, 60, 1160), js: "", push: { anchor: [60, 44] } }));
 shot("s34", f1(L(29).start + 1.35), (s) => {
   const p = s.id, t = rel(s, L(30).start + 0.1);
   return { svg: I.petalDesk(p, 1) + I.penHand(`${p}-h`, 1130, 790, null), vb: vb(460, 330, 1240), js: `tl.fromTo("#${p}-h", { x: 900, y: 120 }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, ${f1(t - 0.35)}); tl.to("#${p}-h", { x: 980, y: 60, duration: 0.55, ease: "power2.in" }, ${f1(t + 0.35)});\n${[0, 1, 2, 3].map((i) => `tl.to("#${p}-pt${i}", { x: ${880 - i * 30}, y: ${40 + i * 26}, duration: 0.5, ease: "power2.in" }, ${f1(t + 0.42 + [0, 0.1, 0.05, 0.14][i])});`).join("\n")}`, push: { anchor: [58, 62] }, cues: [["cloth", f1(t + 0.4), 0.8]] };
 });
-// รอยนิ้วชื้นบนกระจก: มือเช็ดฝั่งนอกไม่ออก → แตะฝั่งในป้อมเป็นรอยเปียกเย็น
+// รอยนิ้วชื้นบนกระจก: ช็อตเดียวต่อเนื่อง มือเช็ดฝั่งนอกไม่ออก → ดึงกลับแล้วมือฝั่งในเช็ดออกเป็นรอยเปียกเย็น
 shot("s34b", cut(31), (s) => {
-  const p = s.id;
-  return { svg: X.boothGlassClose(p, { outsideHand: I.penHand(`${p}-ho`, 820, 560, null) }), vb: vb(240, 80, 1440), js: `tl.fromTo("#${p}-ho", { x: -120, y: 260 }, { x: 0, y: 0, duration: 0.42, ease: "power2.out" }, 0.06); tl.to("#${p}-ho", { x: 260, y: -24, duration: 0.5, ease: "sine.inOut" }, 0.52); tl.to("#${p}-ho", { x: 18, y: 14, duration: 0.46, ease: "sine.inOut" }, 1.06);`, push: { anchor: [50, 44], rate: 0.026 }, cues: [["cloth", 0.52, 0.65], ["cloth", 1.06, 0.55]] };
-});
-shot("s34c", at2(31, 1), (s) => {
-  const p = s.id;
-  return { svg: X.boothGlassClose(p, { insideHand: I.penHand(`${p}-hi`, 800, 535, null), wipe: true }), vb: vb(440, 160, 1080), js: `tl.fromTo("#${p}-hi", { x: 220, y: 360 }, { x: 0, y: 0, duration: 0.36, ease: "power2.out" }, 0.08); tl.to("#${p}-hi", { x: 340, y: 14, duration: 0.58, ease: "power1.inOut" }, 0.52); tl.to(["#${p}-wp", "#${p}-wr"], { strokeDashoffset: 0, duration: 0.58, ease: "power1.inOut" }, 0.52); tl.to("#${p}-hi", { x: 480, y: 340, duration: 0.36, ease: "power2.in" }, 1.48);`, push: { anchor: [50, 46], rate: 0.036 }, cues: [["cloth", 0.54, 0.9], ["rasp", 1.35, 0.42]] };
+  const p = s.id, tIn = rel(s, at2(31, 1));
+  return {
+    svg: X.boothGlassClose(p, {
+      outsideHand: I.penHand(`${p}-ho`, 820, 560, null),
+      insideHand: I.penHand(`${p}-hi`, 800, 535, null),
+      wipe: true,
+    }),
+    vb: vb(300, 100, 1320),
+    js: [
+      `tl.set("#${p}-hi", { x: 560, y: 420 }, 0);`,
+      `tl.fromTo("#${p}-ho", { x: -160, y: 280 }, { x: 0, y: 0, duration: 0.38, ease: "power2.out" }, 0.06);`,
+      `tl.to("#${p}-ho", { x: 260, y: -24, duration: 0.44, ease: "sine.inOut" }, 0.48);`,
+      `tl.to("#${p}-ho", { x: 18, y: 14, duration: 0.4, ease: "sine.inOut" }, 0.96);`,
+      `tl.to("#${p}-ho", { x: -320, y: 340, opacity: 0, duration: 0.32, ease: "power2.in" }, ${f1(Math.max(1.38, tIn - 0.25))});`,
+      `tl.to("#${p}-hi", { x: 0, y: 0, duration: 0.36, ease: "power2.out" }, ${f1(tIn + 0.08)});`,
+      `tl.to("#${p}-hi", { x: 340, y: 14, duration: 0.58, ease: "power1.inOut" }, ${f1(tIn + 0.52)});`,
+      `tl.to(["#${p}-wp", "#${p}-wr"], { strokeDashoffset: 0, duration: 0.58, ease: "power1.inOut" }, ${f1(tIn + 0.52)});`,
+      `tl.to("#${p}-hi", { x: 560, y: 380, duration: 0.36, ease: "power2.in" }, ${f1(tIn + 1.48)});`,
+    ].join("\n"),
+    push: { anchor: [50, 46], rate: 0.028 },
+    cues: [["cloth", 0.48, 0.65], ["cloth", 0.96, 0.55], ["cloth", f1(tIn + 0.54), 0.9], ["rasp", f1(tIn + 1.35), 0.42]],
+  };
 });
 
 // ---------- หลังที่ห้า ----------

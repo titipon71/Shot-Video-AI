@@ -1,4 +1,5 @@
 import { applyKaewDread, parseDread } from "./kaew-dread.mjs";
+import { applyKaewHang } from "./kaew-hang.mjs";
 import { applyTornGrin } from "./kaew-grin.mjs";
 // ตัวละครของเรื่อง รปภ.กะดึก: สีเสื้อผ้า เครื่องแบบ และของในมือ วางทับ shared/cast โดยไม่แก้ไฟล์กลาง
 import { createMan, POSES } from "../../shared/cast/man.mjs";
@@ -151,9 +152,9 @@ function baseKaew(o) {
 }
 const defaultKaew = (o) => applyKaewDread(baseKaew, o);
 /** expression: "tornGrin" adds an eerie wide grin and crescent eyes; optional grinReveal animates it. */
-export const kaew = (o = {}) => o.expression === "tornGrin"
+export const kaew = (o = {}) => applyKaewHang(o.expression === "tornGrin"
   ? applyTornGrin(defaultKaew, o, parseDread(o.dread))
-  : defaultKaew(o);
+  : defaultKaew(o), o);
 export const thee = (o) => createCast("chubby", o);
 export const nuch = (o) => createCast("ponytail", o);
 export const tim = (o) => createCast("auntie", o);

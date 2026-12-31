@@ -6,6 +6,6 @@
     "build": "node scripts/build-video.mjs && python ../scripts/make-audio.py --ep 2",
     "dev": "npx --yes hyperframes@0.10.75 preview",
     "check": "npx --yes hyperframes@0.10.75 check",
-    "render": "npx --yes hyperframes@0.10.75 render -o renders/ep02.mp4 -f 30 --quiet"
+    "render": "npx --yes hyperframes@0.10.75 render -o renders/ep02.mp4 -f 30 --browser-gpu --workers 3 --quiet"
   }
 }

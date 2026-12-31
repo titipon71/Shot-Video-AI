@@ -7,6 +7,8 @@ import * as X from "../../kit/extras.mjs";
 import * as H1 from "../../kit/house1.mjs";
 import * as F from "../../kit/finale.mjs";
 import * as H from "../../kit/ep05-horror.mjs";
+import { jumpScare } from "../../kit/jump-scare.mjs";
+import { readFileSync, writeFileSync } from "node:fs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LN = readLines(ROOT);
 const CAPS = {
@@ -384,3 +386,42 @@ await buildEpisode({
     ],
   }; },
 });
+
+// ---------- ภาพหลอก (jump scare) ก่อนแก้วพูด "ไม่ต้องทักก็ได้ค่ะ" ----------
+// วางช่วงปูพื้นกับภาพหลอกไว้ท้าย s21 และต้น s22 ก่อนเสียงแก้วเริ่ม (72.93) โดยไม่เลื่อนเสียง ซับ หรือความยาวตอน
+// ภาพหลอกอยู่ใน overlay เพราะคร่อมรอยต่อ s21 → s22 (72.81)
+{
+  const FPS = 30, HIT = 2180 / FPS, FRAMES = 8, BUILD = 0.8;
+  const J = jumpScare("ep05js", { at: HIT, build: BUILD, frames: FRAMES, fps: FPS, intensity: 1, face: "kaewTornGrin", flash: "white", flashFrames: 1 });
+  const ovPath = join(ROOT, "compositions/overlay.html");
+  let ov = readFileSync(ovPath, "utf8");
+  if (!ov.includes('id="ep05js"')) {
+    ov = ov.replace("</style>", J.css + "\n  </style>");
+    ov = ov.replace("\n    </div>\n  </div>\n  <script>", "\n      " + J.html + "\n    </div>\n  </div>\n  <script>");
+    ov = ov.replace('window.__timelines["overlay"] = tl;', J.js + '\n    window.__timelines["overlay"] = tl;');
+    writeFileSync(ovPath, ov);
+  }
+  const shotStart = (id) => JSON.parse(readFileSync(join(ROOT, "assets/audio/cues.json"), "utf8")).shots.find((x) => x[0] === id)[1];
+  const addJs = (id, lines) => {
+    const f = join(ROOT, "compositions/" + id + ".html");
+    let h = readFileSync(f, "utf8");
+    if (h.includes("/* jump-scare */")) return;
+    h = h.replace('window.__timelines["' + id + '"] = tl;', "/* jump-scare */\n" + lines.join("\n") + '\n    window.__timelines["' + id + '"] = tl;');
+    writeFileSync(f, h);
+  };
+  // กล้องค่อยๆ เคลื่อนเข้าในช่วงปูพื้น (ท้าย s21) ใช้ #s21-clip เพื่อไม่ชนกับ push-in ของ #s21-cam
+  const s21 = shotStart("s21");
+  addJs("s21", [
+    'tl.fromTo("#s21-clip", { scale: 1, transformOrigin: "46% 42%" }, { scale: 1.09, duration: ' + f1(J.timing.hit - J.timing.buildStart) + ', ease: "power1.in", immediateRender: false }, ' + f1(J.timing.buildStart - s21) + ");",
+  ]);
+  // กลับเข้าฉากแล้วภาพยังสั่นค้างสั้นๆ
+  const s22 = shotStart("s22");
+  const settle = [];
+  for (let i = 0; i < 5; i++) {
+    const k = 1 - i / 5, dx = (i % 2 ? 1 : -1) * 16 * k, dy = (i % 3 === 0 ? -1 : 1) * 9 * k;
+    settle.push('tl.set("#s22-clip", { x: ' + f1(dx) + ", y: " + f1(dy) + " }, " + f1(J.timing.end - s22 + i / FPS) + ");");
+  }
+  settle.push('tl.set("#s22-clip", { x: 0, y: 0 }, ' + f1(J.timing.end - s22 + 5 / FPS) + ");");
+  addJs("s22", settle);
+  console.log("jump scare", J.timing);
+}

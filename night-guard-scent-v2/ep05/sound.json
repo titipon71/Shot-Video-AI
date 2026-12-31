@@ -45,5 +45,8 @@
   ["s31", "s31b"],
   ["s32", "s33"],
   ["s34", "s37"]
+ ],
+ "jumpScares": [
+  { "at": 72.666667, "build": 0.8, "hold": 0.266667, "duckDb": -30, "stingDb": 6, "sting": "boom" }
  ]
 }

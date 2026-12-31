@@ -280,7 +280,176 @@ for name, a, b in CUE["bed"]:
         if not os.path.exists(cf): np.save(cf, bed(name, b - a, ch + 1).astype(np.float32))
         seg = at_level(np.load(cf).astype(np.float64), lvl); ni = int(0.5 * SR); no = int(0.09 * SR); seg[:ni] *= np.linspace(0, 1, ni); seg[-no:] *= np.linspace(1, 0, no); place(buf, seg, a)
 print(f"เพลงคลอเสร็จ {time.time() - T0:.0f}s")
+# ---------------- ภาพหลอก (jump scare): เปิดใช้เมื่อ sound.json มี "jumpScares" เท่านั้น ----------------
+# แต่ละรายการ: { "at": วินาทีของเฟรมแรกที่ภาพหลอกขึ้น, "build": ช่วงปูพื้นก่อนหน้า (วิ), "hold": ความยาวภาพหลอก (วิ),
+#               "duckDb": ลดเพลงคลอ+บรรยากาศลงกี่ dB (ค่าเริ่ม -30), "stingDb": ระดับเสียงกระแทก (ค่าเริ่ม +6),
+#               "sting": "boom" (ค่าเริ่ม), "door", "piano", "swell", "breath" หรือ "screech" (เสียงเดิม)}
+def jumpscare_sting(d=0.42):
+    """เสียงซอกรีดแหลมแบบกรีดร้องที่บิดเบือน เริ่มทันทีที่ตัวอย่างแรก แล้วมีแรงกระแทกต่ำรองอยู่ข้างใต้"""
+    r = np.random.default_rng(72); t = tt(d)
+    f0 = 1180 + 1450 * (1 - np.exp(-t * 11)) + 110 * np.sin(2 * np.pi * 21 * t) * np.exp(-t * 2.5) + 45 * np.sin(2 * np.pi * 57 * t)
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(h * ph + 0.3 * h) / h ** 0.8 for h in range(1, 17))
+    x += band(r.standard_normal(len(t)), 2800, 9500) * 0.45          # เสียงคันชักครูดสาย
+    x += 0.9 * band(x, 2100, 4300)                                     # ย่านฟอร์แมนต์แบบเสียงกรีด
+    x *= np.minimum(1, t / 0.0025) * np.exp(-np.maximum(0, t - 0.05) * 13.0)
+    x = np.tanh(x * 2.4)
+    thump = np.sin(2 * np.pi * np.cumsum(48 + 70 * np.exp(-t * 28)) / SR) * np.exp(-t * 13) * 1.1
+    click = band(r.standard_normal(len(t)), 700, 6500) * np.exp(-t * 260) * 0.9
+    y = x * 0.85 + thump + click
+    nr = int(0.05 * SR); y[-nr:] *= np.linspace(1, 0, nr)
+    return y
+
+
+def jumpscare_soft(kind, hold=8 / 30):
+    """เสียงกระแทกแบบเน้นย่านต่ำ-กลาง คืนค่า (เสียงนำก่อนตัดภาพ, เสียงตั้งแต่เฟรมตัดภาพ)
+    เสียงทั้งหมดจบก่อนภาพกลับเข้าฉาก เพื่อไม่บังคำแรกของตัวละคร"""
+    r = np.random.default_rng(2180)
+    d = max(0.08, float(hold))
+    t = tt(d)
+    n = len(t)
+    def nz(lo, hi):
+        x = band(r.standard_normal(n), lo, hi, order=8)
+        return x / (np.sqrt(np.mean(x ** 2)) or 1)
+    def tone(f0, f1, rate):
+        f = f1 + (f0 - f1) * np.exp(-t * rate)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR)
+    def env(k): return np.exp(-t * k)
+    def room(x, amount=0.25, decay=0.055, hi=1400):
+        irt = tt(0.20)
+        ir = r.standard_normal(len(irt)) * np.exp(-irt / decay)
+        ir = band(ir, 80, hi, order=8)
+        ir[:int(0.006 * SR)] = 0
+        ir /= np.sqrt(np.sum(ir ** 2)) or 1
+        wet = fftconvolve(x, ir)[:n]
+        return x + amount * wet
+
+    pre = np.zeros(0)
+    if kind == "boom":
+        sub = tone(105, 43, 19) * env(7.5)
+        body = (0.70 * tone(230, 115, 15) * env(10) + 0.55 * np.sin(2 * np.pi * 246 * t) * env(13)
+                + 0.36 * np.sin(2 * np.pi * 365 * t) * env(17) + 0.22 * np.sin(2 * np.pi * 512 * t) * env(22))
+        hit = nz(150, 1100) * env(42) * 0.48
+        y = room(np.tanh(1.4 * (0.95 * sub + body + hit)), 0.38, 0.065, 1100)
+    elif kind == "door":
+        wood = (0.85 * tone(145, 78, 28) * env(15)
+                + 0.65 * np.sin(2 * np.pi * 173 * t) * env(19)
+                + 0.48 * np.sin(2 * np.pi * 281 * t + .4) * env(25)
+                + 0.32 * np.sin(2 * np.pi * 437 * t + 1.1) * env(32)
+                + 0.20 * np.sin(2 * np.pi * 682 * t) * env(45))
+        crack = nz(180, 1600) * env(55) * 0.65
+        sub = tone(90, 50, 20) * env(12) * 0.65
+        rattle = np.zeros(n)
+        for delay, amp, freq in [(0.034, .34, 390), (0.067, .42, 610), (0.101, .30, 470),
+                                 (0.132, .25, 720), (0.158, .18, 530), (0.184, .12, 640)]:
+            q = np.maximum(0, t - delay)
+            gate = (t >= delay).astype(float) * np.minimum(1, q / .002)
+            rattle += amp * gate * np.exp(-q * 75) * (
+                np.sin(2 * np.pi * freq * q) + .55 * np.sin(2 * np.pi * freq * 1.73 * q)
+                + .35 * np.sin(2 * np.pi * freq * 2.31 * q))
+        y = room(np.tanh(1.3 * (wood + crack + sub + rattle)), .22, .045, 1300)
+    elif kind == "piano":
+        y = np.zeros(n)
+        # คลัสเตอร์ไม่ประสานกัน: A1, Bb1, Eb2, G2, Ab2, D3
+        for midi, amp in [(33, .65), (34, .48), (39, .55), (43, .48), (44, .43), (50, .55), (51, .38)]:
+            f0 = 440 * 2 ** ((midi - 69) / 12)
+            for h in range(1, 19):
+                f = f0 * h * np.sqrt(1 + .00035 * h * h)
+                if f > 2200: break
+                a = amp / h ** 1.05 * (1.0 if f >= 110 else .65)
+                y += a * np.sin(2 * np.pi * f * t + .17 * h) * env(3.2 + .65 * h)
+        y /= np.max(np.abs(y)) or 1
+        y += nz(120, 1200) * env(100) * .18
+        y += tone(85, 48, 20) * env(13) * .35
+        y = room(y, .32, .065, 1500)
+    elif kind == "swell":
+        pd = .30
+        pt = tt(pd)
+        u = pt / pd
+        pn = r.standard_normal(len(pt))
+        layers = [band(pn, lo, hi, 6) for lo, hi in [(100, 350), (300, 750), (700, 1600)]]
+        layers = [x / (np.sqrt(np.mean(x ** 2)) or 1) for x in layers]
+        air = layers[0] * (1 - .45 * u) + layers[1] * (.25 + .65 * u) + layers[2] * (.8 * u ** 2)
+        humf = 65 + 75 * u ** 2
+        hum = np.sin(2 * np.pi * np.cumsum(humf) / SR) + .4 * np.sin(4 * np.pi * np.cumsum(humf) / SR)
+        pre = (.65 * air + .35 * hum) * u ** 2.2
+        pre = band(pre, 45, 1900, 12)
+        pre *= np.minimum(1, pt / .015)
+        pre[-int(.004 * SR):] *= np.linspace(1, 0, int(.004 * SR))
+        sub = tone(115, 46, 17) * env(8)
+        body = (.65 * tone(240, 120, 18) + .25 * np.sin(2 * np.pi * 310 * t)) * env(14)
+        muffled = nz(100, 750) * env(20) * .65
+        y = room(np.tanh(1.25 * (sub + body + muffled)), .32, .06, 1000)
+    elif kind == "breath":
+        # เสียงสูดลมหายใจกระซิบ: ฟอร์แมนต์ต่ำ-กลาง ไม่ใช้เสียงเสียดสีแหลม
+        breath = (.70 * nz(350, 700) + .85 * nz(700, 1200) + .55 * nz(1200, 1800) + .15 * nz(1800, 2300))
+        shape = np.minimum(1, t / .018) * np.exp(-np.maximum(0, t - .055) * 10)
+        texture = .82 + .18 * np.sin(2 * np.pi * 29 * t) ** 2
+        voiced = .12 * (tone(132, 105, 9) + .45 * tone(264, 210, 9)) * shape
+        soft = (tone(100, 48, 18) * env(12) + .45 * tone(210, 140, 16) * env(20))
+        y = room((breath * .48 * shape * texture + voiced) + .65 * soft, .22, .05, 1600)
+    else:
+        raise SystemExit(f"jumpScares: ไม่รู้จักเสียงแบบ {kind}")
+
+    y = band(y, 30, 2200, order=16)
+    y[:int(.002 * SR)] *= np.linspace(0, 1, int(.002 * SR))
+    # จบเสียงให้หมดก่อนกลับเข้าฉากและก่อนเริ่มเสียงพูด
+    fs = int(n * .68)
+    y[fs:] *= .5 + .5 * np.cos(np.linspace(0, np.pi, n - fs))
+    y[0] = 0
+    y[-1] = 0
+    return pre, y
+
+JS = SND.get("jumpScares", [])
+js_stings = []
+for j in JS:
+    at = float(j["at"]); build = float(j.get("build", 0.8)); hold = float(j.get("hold", 8 / 30))
+    duck = db(float(j.get("duckDb", -30)))
+    b0 = at - build; b1 = at; e1 = at + hold
+    tarr = np.arange(N) / SR
+    env = np.ones(N)
+    m1 = (tarr >= b0) & (tarr < b1)
+    u = (tarr[m1] - b0) / max(build, 1e-6)
+    env[m1] = 1 - (1 - duck) * (u ** 1.6)            # ค่อยๆ เงียบลง แล้วดิ่งช่วงท้าย
+    env[(tarr >= b1) & (tarr < e1)] = duck            # ระหว่างภาพหลอกยังเงียบอยู่ข้างใต้เสียงกระแทก
+    m2 = (tarr >= e1) & (tarr < e1 + 0.06)           # กลับมาเต็มเร็วๆ ก่อนเสียงพูดเริ่ม
+    env[m2] = duck + (1 - duck) * (tarr[m2] - e1) / 0.06
+    for buf in beds + amb: buf *= env
+    kind = j.get("sting", "boom")
+    if kind == "screech":
+        pre, y = np.zeros(0), jumpscare_sting()
+    elif kind in ("boom", "door", "piano", "swell", "breath"):
+        pre, y = jumpscare_soft(kind, hold)
+    else:
+        raise SystemExit(f"jumpScares: ไม่รู้จักเสียงแบบ {kind} (ใช้ boom, door, piano, swell, breath หรือ screech)")
+    js_stings.append((at, kind, pre, y, float(j.get("stingDb", 6.0))))
+
 L, R = (beds[i] + amb[i] + fx[i] + voice for i in (0, 1))
+if js_stings:
+    vpk = float(np.abs(voice).max())
+    for at, kind, pre, y, rel_db in js_stings:
+        if kind == "screech":
+            y = y / (np.abs(y).max() or 1) * vpk * db(rel_db)
+        else:
+            # ปรับความดังให้แต่ละแบบใกล้เคียงกัน โดยให้น้ำหนักย่านกลางมากกว่าซับเบส
+            # stingDb = 6 คือระดับมาตรฐานของผลเดิม เปลี่ยนค่านี้เพื่อเพิ่ม/ลดเสียงกระแทก
+            f = np.fft.rfftfreq(len(y), 1 / SR)
+            weight = (f / np.sqrt(f ** 2 + 180 ** 2)) * (1 / np.sqrt(1 + (f / 3000) ** 2))
+            weighted = np.fft.irfft(np.fft.rfft(y) * weight, len(y))
+            level = float(np.sqrt(np.mean(weighted[:int(.22 * SR)] ** 2))) or 1
+            trim = db(-1.5) if kind == "breath" else 1.0
+            g = vpk * db(rel_db - 6.0 - 10.0) / level * trim
+            # จำกัดยอดก่อนเข้าลิมิตเตอร์เดิม เพื่อไม่ให้เสียงกระแทกที่สูงมากไปกดเสียงอื่น
+            peak = float(np.max(np.abs(y))) * g
+            ceiling = vpk * db(rel_db)
+            if peak > ceiling: g *= ceiling / peak
+            y = y * g
+            if len(pre):
+                pre = pre / (np.max(np.abs(pre)) or 1) * np.max(np.abs(y)) * db(-10)
+        for buf in (L, R):
+            if len(pre): place(buf, pre, at - len(pre) / SR)
+            place(buf, y, at)
+
 for _ in range(5):
     I0, TP0, _l = ffmeasure(L, R); gain = TARGET_I - I0
     if TP0 + gain <= TARGET_TP - CODEC_MARGIN_DB: break

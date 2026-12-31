@@ -268,6 +268,8 @@ tl.to("#s21g-eyeb", { attr: {"transform":"scale(1 1)"}, duration: 0.1, ease: "po
 tl.to("#s21-key", { opacity: 0.35, duration: 0.06, ease: "steps(1)" }, 0.6); tl.to("#s21-key", { opacity: 1, duration: 0.07, ease: "steps(1)" }, 0.66); tl.to("#s21-key", { opacity: 0.53, duration: 0.05, ease: "steps(1)" }, 0.73); tl.to("#s21-key", { opacity: 1, duration: 0.08, ease: "steps(1)" }, 0.78);
 tl.to("#s21-key", { opacity: 0.35, duration: 0.06, ease: "steps(1)" }, 1.9); tl.to("#s21-key", { opacity: 1, duration: 0.07, ease: "steps(1)" }, 1.96); tl.to("#s21-key", { opacity: 0.53, duration: 0.05, ease: "steps(1)" }, 2.03); tl.to("#s21-key", { opacity: 1, duration: 0.08, ease: "steps(1)" }, 2.08);
     window.__timelines = window.__timelines || {};
+    /* jump-scare */
+tl.fromTo("#s21-clip", { scale: 1, transformOrigin: "46% 42%" }, { scale: 1.09, duration: 0.8, ease: "power1.in", immediateRender: false }, 4.08);
     window.__timelines["s21"] = tl;
   })();
   </script>

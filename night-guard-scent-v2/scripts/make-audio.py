@@ -450,6 +450,34 @@ if js_stings:
             if len(pre): place(buf, pre, at - len(pre) / SR)
             place(buf, y, at)
 
+# ---------------- จอกล้องวงจรปิดซ่า: เปิดใช้เมื่อ sound.json มี "cctvStatic" เท่านั้น ----------------
+# แต่ละรายการ: { "at": วินาทีที่เริ่มช่วงสัญญาณเสีย, "dur": ความยาว (วิ), "db": ระดับเทียบจุดสูงสุดของเสียงพูด (ค่าเริ่ม -17),
+#               "loss": true ถ้าช่วงนั้นมีสัญญาณหลุด (เสียงต่ำลงและมีเสียงฮัมไฟจางๆ) }
+# เสียงซ่ากรองเหลือย่านต่ำ-กลาง (ประมาณ 180–1900 Hz) ไม่มีเสียงแหลม ขอบขึ้นลงสั้นๆ กันเสียงคลิก
+CS = SND.get("cctvStatic", [])
+if CS:
+    vpk_cs = float(np.abs(voice).max()) or 1.0
+    rcs = np.random.default_rng(3304)
+    for c in CS:
+        at = float(c["at"]); d = max(0.05, float(c.get("dur", 0.12)))
+        n = int(round(d * SR)); t = np.arange(n) / SR
+        x = rcs.standard_normal(n)
+        x = band(x, 180, 1900, order=8)
+        # เม็ดซ่ากระตุกเป็นช่วงสั้นๆ ให้เหมือนสัญญาณหลุดเป็นจังหวะ
+        grain = 0.72 + 0.28 * np.sin(2 * np.pi * 47 * t + rcs.uniform(0, 6.28)) ** 2
+        x *= grain
+        if c.get("loss"):
+            x = band(x, 120, 1200, order=8) * 0.9 + 0.18 * np.sin(2 * np.pi * 100 * t) * np.exp(-t * 6)
+        x = band(x, 90, 2100, order=12)
+        na = max(1, int(0.006 * SR)); nr = max(1, int(0.025 * SR))
+        x[:na] *= np.linspace(0, 1, na); x[-nr:] *= np.linspace(1, 0, nr)
+        rms_x = float(np.sqrt(np.mean(x ** 2))) or 1
+        # ระดับ RMS ต่ำกว่าจุดสูงสุดของเสียงพูดตามค่า db
+        x = x / rms_x * vpk_cs * db(float(c.get("db", -17)))
+        pk = float(np.max(np.abs(x)))
+        if pk > vpk_cs * db(-8): x *= vpk_cs * db(-8) / pk
+        for buf in (L, R): place(buf, x, at)
+
 for _ in range(5):
     I0, TP0, _l = ffmeasure(L, R); gain = TARGET_I - I0
     if TP0 + gain <= TARGET_TP - CODEC_MARGIN_DB: break

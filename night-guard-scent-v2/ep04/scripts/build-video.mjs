@@ -5,6 +5,7 @@ import { readLines, buildEpisode } from "../../kit/episode.mjs";
 import { kit, f1, S, I, P, place, vb, near } from "../../kit/shots.mjs";
 import * as X from "../../kit/extras.mjs";
 import * as H1 from "../../kit/house1.mjs";
+import { cctvStatic } from "../../kit/cctv-static.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LN = readLines(ROOT);
 const CAPS = {
@@ -31,16 +32,45 @@ const go = (p, a, b, t, d) => `tl.fromTo("#${p}-cur", { x: ${a[0]}, y: ${a[1]} }
 
 // ---------- ต่อจากตอน 3: ภาพกล้องเดิมซ้ำๆ ----------
 const leaner = (p, o = {}) => P.guard({ id: `${p}g`, view: "left45", expression: "smile", look: [-0.7, 0.1], ...o });
+
+// ---------- จอกล้องวงจรปิดซ่า: สลับภาพมี/ไม่มีแก้วในกระจกข้างหลังปราบ (s01–s02) ----------
+// เวลาเป็นวินาทีของตอน · ช่วงแรกแก้วโผล่แค่ 2–3 เฟรมระหว่างสัญญาณเสีย แล้วถี่และนานขึ้น จบด้วยเห็นแก้วชัดก่อนตัดไปฉากโทรศัพท์
+const fr = (f) => f / 30;
+const CCTV_STATIC = {
+  fps: 30,
+  bursts: [
+    { at: fr(19), frames: 3 },
+    { at: fr(34), frames: 3 },
+    { at: fr(49), frames: 4 },
+    { at: fr(64), frames: 4 },
+    { at: fr(80), frames: 5, loss: 1 },
+    { at: fr(97), frames: 5, loss: 1 },
+    { at: fr(113), frames: 4 },
+    { at: fr(125), frames: 3, loss: 1 },
+  ],
+  shows: [
+    { at: fr(19), frames: 3 },
+    { at: fr(34), frames: 3 },
+    { at: fr(49), frames: 5 },
+    { at: fr(64), frames: 6 },
+    { at: fr(80), frames: 8 },
+    { at: fr(97), frames: 10 },
+    { at: fr(113), frames: 10 },
+    { at: fr(128), frames: 14, hold: true },
+  ],
+};
 shot("s01", 0, (s) => {
   const p = s.id, m = leaner(p), a = m.act().idle(0, s.dur), at = [0.5, 1.0, 1.5];
   a.say(0.05, 0.4).say(0.62, 0.9).say(1.12, 1.4).say(1.62, 1.95);
   const lines = `<g id="${p}-rw" opacity="0"><rect x="170" y="44" width="1580" height="862" fill="#BFF5D8" opacity=".16"/>${[150, 330, 420, 600, 760].map((y, i) => `<rect x="170" y="${y}" width="1580" height="${[14, 34, 10, 46, 20][i]}" fill="#DFFFEE" opacity="${[0.5, 0.25, 0.6, 0.2, 0.4][i]}"/>`).join("")}<path d="M 1010 420 L 900 490 L 1010 560 Z M 1120 420 L 1010 490 L 1120 560 Z" fill="#E9FFF3"/></g>`;
+  const CS1 = cctvStatic(p, { ...CCTV_STATIC, shotStart: s.start, dur: s.dur, kaewOpacity: 0.92 });
   const tags = [1, 2, 3, 4].map((n, i) => `<g id="${p}-rt${i}" opacity="${i ? 0 : 1}"><text x="226" y="178" font-family="Kanit" font-weight="600" font-size="40" fill="#9FD9BA">ดูซ้ำรอบที่ ${n}</text></g>`).join("");
-  return { svg: X.boothCctv(p, m, "860 236 1040 567", { petals: true, behind: X.kaewReflect(p, { opacity: 0.92, dread: 4, dreadMask: false }), night: tags + lines }), res: 1.7, js: [a.js(), ...at.map((q, i) => `tl.set("#${p}-rw", { opacity: 1 }, ${f1(q - 0.1)}); tl.fromTo("#${p}-rw", { y: -30 }, { y: 40, duration: 0.18, ease: "none", immediateRender: false }, ${f1(q - 0.1)}); tl.set("#${p}-rw", { opacity: 0 }, ${f1(q + 0.08)}); tl.set("#${p}-rt${i}", { opacity: 0 }, ${q}); tl.set("#${p}-rt${i + 1}", { opacity: 1 }, ${q}); tl.set("#${p}-lean", { x: ${[-10, 8, 0][i]} }, ${q});`)].join("\n"), push: { anchor: [48, 44] }, cues: at.map((q) => ["click", f1(q - 0.1), 0.9]) };
+  return { svg: X.boothCctv(p, m, "860 236 1040 567", { petals: true, behind: X.kaewReflect(p, { opacity: 0.92, dread: 4, dreadMask: false }), night: tags + lines }) + CS1.svg, res: 1.7, js: [a.js(), CS1.js, ...at.map((q, i) => `tl.set("#${p}-rw", { opacity: 1 }, ${f1(q - 0.1)}); tl.fromTo("#${p}-rw", { y: -30 }, { y: 40, duration: 0.18, ease: "none", immediateRender: false }, ${f1(q - 0.1)}); tl.set("#${p}-rw", { opacity: 0 }, ${f1(q + 0.08)}); tl.set("#${p}-rt${i}", { opacity: 0 }, ${q}); tl.set("#${p}-rt${i + 1}", { opacity: 1 }, ${q}); tl.set("#${p}-lean", { x: ${[-10, 8, 0][i]} }, ${q});`)].join("\n"), push: { anchor: [48, 44] }, cues: at.map((q) => ["click", f1(q - 0.1), 0.9]) };
 });
 shot("s02", at2(1), (s) => {
   const p = s.id, m = leaner(p, { expression: "happy" }), b = tired({ id: `${p}b`, view: "back" });
-  return { svg: `<rect x="-20" y="-20" width="1960" height="1120" fill="#181B23"/><g transform="translate(330 30) scale(.86)">${X.boothCctv(p, m, "920 260 920 502", { petals: true, behind: X.kaewReflect(p, { opacity: 0.96, dread: 4, dreadMask: false }) })}</g><g style="filter:brightness(.34) saturate(.6) hue-rotate(20deg)">${place(700 - 400 * 1.5, 250, 1.5, b.svg)}</g><path d="M 560 560 C 590 420 800 420 834 560" stroke="#7CF0B4" stroke-width="0" fill="none"/>`, res: 1.7, js: [m.act().idle(0, s.dur).js(), b.act().idle(0, s.dur).js()].join("\n"), push: { anchor: [64, 42], rate: 0.032 } };
+  const CS2 = cctvStatic(p, { ...CCTV_STATIC, shotStart: s.start, dur: s.dur, kaewOpacity: 0.96 });
+  return { svg: `<rect x="-20" y="-20" width="1960" height="1120" fill="#181B23"/><g transform="translate(330 30) scale(.86)">${X.boothCctv(p, m, "920 260 920 502", { petals: true, behind: X.kaewReflect(p, { opacity: 0.96, dread: 4, dreadMask: false }) })}${CS2.svg}</g><g style="filter:brightness(.34) saturate(.6) hue-rotate(20deg)">${place(700 - 400 * 1.5, 250, 1.5, b.svg)}</g><path d="M 560 560 C 590 420 800 420 834 560" stroke="#7CF0B4" stroke-width="0" fill="none"/>`, res: 1.7, js: [m.act().idle(0, s.dur).js(), b.act().idle(0, s.dur).js(), CS2.js].join("\n"), push: { anchor: [64, 42], rate: 0.032 } };
 });
 
 // ---------- เฮียชัยทวงเงิน ----------
